@@ -1,0 +1,182 @@
+# Get source code
+ - [Download](https://github.com/bigbangcore/BigBang/releases) release version
+ - Or git clone [repo](https://github.com/bigbangcore/BigBang.git)
+
+# Build
+- [Ubuntu16.04/18.04](#ubuntu16041804)
+- [CentOS 6.5](#centos-65)
+- [CentOS 7](#centos-7)
+- [MacOSX](#macosx)
+- [Windows](#windows)
+
+==========================================================
+
+## Ubuntu16.04/18.04
+
+### Required tools and libraries
+```
+sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libsodium-dev
+
+# ubuntu16.04
+sudo apt install -y libssl-dev
+# ubuntu18.04
+sudo apt install -y libssl1.0-dev
+
+# download protobuf 3.3.0 and build it
+wget https://github.com/protocolbuffers/protobuf/releases/download/v3.3.0/protobuf-cpp-3.3.0.tar.gz
+tar -xzvf protobuf-cpp-3.3.0.tar.gz
+cd protobuf-3.3.0
+./configure --prefix=/usr
+make -j8
+sudo make install
+```
+
+### Ubuntu Build
+```shell
+cd BigBang
+./INSTALL.sh
+bigbang -help
+```
+
+## CentOS 7
+
+### Required tools and libraries
+```
+sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+sudo yum install -y git cmake3 openssl-devel readline-devel libsodium-devel gcc gcc-c++ 
+sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
+
+# download protobuf 3.3.0 and build it
+wget https://github.com/protocolbuffers/protobuf/releases/download/v3.3.0/protobuf-cpp-3.3.0.tar.gz
+tar -xzvf protobuf-cpp-3.3.0.tar.gz
+cd protobuf-3.3.0
+./configure --prefix=/usr --libdir=/usr/lib64
+make -j8
+sudo make install
+```
+
+#### boost (version >= 1.58.0). If there is no boost or older version, you must download and compile from source ---> [Download](https://www.boost.org/users/download/)
+```shell
+# compile
+cd boost
+./bootstrap.sh
+sudo ./b2 install
+```
+
+### CentOS Build
+```shell
+cd BigBang
+./INSTALL.sh
+bigbang -help
+```
+
+## CentOS 6.5
+
+### Required tools and libraries
+ - sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
+ - sudo yum install -y git cmake3 openssl-devel readline-devel 
+ - sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
+
+#### protobuf (version >= 3.3.0)
+ - wget https://github.com/protocolbuffers/protobuf/releases/download/v3.3.0/protobuf-cpp-3.3.0.tar.gz
+ - tar -xzvf protobuf-cpp-3.3.0.tar.gz
+ - cd protobuf-3.3.0
+ - ./configure --prefix=/usr --libdir=/usr/lib64
+ - make -j8
+ - sudo make install
+
+#### libsodium-devel (version >= 1.0.8)
+ - sudo rpm -Uvh http://repo.iotti.biz/CentOS/6/noarch/lux-release-6-3.noarch.rpm
+ - yum update -y
+ - sudo yum install -y libsodium-devel
+
+#### boost (version >= 1.58.0). If there is no boost or older version, you must download and compile from source ---> [Download](https://www.boost.org/users/download/)
+ - wget https://sourceforge.net/projects/boost/files/boost/1.58.0/boost_1_58_0.tar.gz/download -O boost_1_58_0.tar.gz
+ - tar -xzf boost_1_58_0.tar.gz
+ - cd boost_1_58_0
+ - ./bootstrap.sh
+ - sudo ./b2 install
+
+#### GCC
+ - sudo yum install centos-release-scl-rh
+ - sudo yum install -y devtoolset-7-gcc devtoolset-7-gcc-c++
+ - echo "source /opt/rh/devtoolset-7/enable" >> /etc/bashrc
+ - source /etc/bashrc
+
+#### python2.7
+ - yum install centos-release-scl-rh
+ - yum install python27-python
+ - echo "source /opt/rh/python27/enable" >> /etc/bashrc
+
+### CentOS Build
+```shell
+cd BigBang
+./INSTALL.sh
+bigbang-help
+```
+
+## MacOSX
+
+### Required libraries
+```
+brew install cmake pkg-config openssl boost libsodium readline protobuf
+```
+
+#### cmake (version >= 3.5.1)
+ - Test cmake version :
+  ```
+  cmake --version
+  ```
+
+#### openssl (version >= 1.0)
+ - Test openssl version : 
+  ```
+  `brew --prefix openssl`/bin/openssl version
+  ```
+ - If "no OPENSSL_ROOT_DIR" error occured, set enviroment variable : 
+  ```
+  echo "export OPENSSL_ROOT_DIR=`brew --prefix openssl`" >> ~/.bash_profile && . ~/.bash_profile
+  ```
+
+#### boost (version >= 1.58.0)
+ - Test boost version : 
+  ```
+  grep "#define BOOST_VERSION" ${BOOST_ROOT}/include/boost/version.hpp
+  ```
+ - If "no BOOST_ROOT" error occured, set enviroment variable : 
+  ```
+  echo "export BOOST_ROOT=`brew --prefix boost`" >> ~/.bash_profile && . ~/.bash_profile
+  ```
+
+#### sodium (version >= 1.0.8)
+ - Test sodium version : 
+  ```
+  pkg-config --exists libsodium && pkg-config --version libsodium
+  ```
+ - If `no sodium` error occured, set enviroment variable : 
+  ```
+  echo "export PKG_CONFIG_PATH=`brew --prefix libsodium`/lib/pkgconfig:\${PKG_CONFIG_PATH}" >> ~/.bash_profile && . ~/.bash_profile
+  ```
+
+#### readline (version >= 6.0)
+ - Test readline version :
+  ```
+  grep "#define RL_READLINE_VERSION" `brew --prefix readline`/include/readline/readline.h
+  ```
+ - If occured error "rl_xxxx", try :
+  ```
+  brew link --force readline
+  ```
+
+### protobuf (version >= 3.3.0)
+ - Test protobuf version :
+  ```
+  protoc --version
+  ```
+
+### MacOSX Build
+```shell
+cd BigBang
+./INSTALL.sh
+bigbang -help
+```
