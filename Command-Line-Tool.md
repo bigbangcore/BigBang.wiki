@@ -48,47 +48,47 @@ Commands:
   help                                  List commands, or get help for a command.
   stop                                  Stop bigbang server.
   version                               Get bigbang server version.
-  getpeercount                          Returns the number of connections to other nodes.
-  listpeer                              Returns data about each connected network node.
-  addnode                               Attempts add a node into the addnode list.
-  removenode                            Attempts remove a node from the addnode list.
-  getforkcount                          Returns the number of forks.
-  listfork                              If true list of all forks, or subscribed forks
-  getgenealogy                          Returns the list of ancestry and subline.
-  getblocklocation                      Returns the location with given block.
-  getblockcount                         Returns the number of blocks in the given fork, includes extended block and vacant block
-  getblockhash                          Returns a list of block hash in fork at specific height.
-  getblock                              Returns details of a block with given block-hash.
-  gettxpool                             Get transaction pool info
-  gettransaction                        Get transaction info
-  sendtransaction                       Submits raw transaction (serialized, hex-encoded) to local node and network.
-  getforkheight                         Returns the number of height in the given fork.
-  listkey                               Returns Object that has pubkey as keys, associated status as values.
-  getnewkey                             Returns a new pubkey for receiving payments.
-  encryptkey                            Changes the passphrase for <oldpassphrase> to <passphrase>
-  lockkey                               Removes the encryption key from memory, locking the key.
+  getpeercount                          Return the number of connections to other nodes.
+  listpeer                              Return data about each connected network node.
+  addnode                               Attempt to add a node into the addnode list.
+  removenode                            Attempt to remove a node from the addnode list.
+  getforkcount                          Return the number of forks.
+  listfork                              If true, list of all forks, or subscribed forks
+  getgenealogy                          Return the list of ancestry and subline.
+  getblocklocation                      Return the location with given block.
+  getblockcount                         Return the number of blocks in the given fork, includes extended block and vacant block
+  getblockhash                          Return a list of block hash in the fork at a specific height.
+  getblock                              Return details of a block with given block-hash.
+  gettxpool                             Get transaction pool information
+  gettransaction                        Get transaction information
+  sendtransaction                       Submit raw transaction (serialized, hex-encoded) to local node and network.
+  getforkheight                         Return the number of height in the given fork.
+  listkey                               Return Object that has pubkey as keys, associated status as values.
+  getnewkey                             Return a new public key for receiving payments.
+  encryptkey                            Change the passphrase for <oldpassphrase> to <passphrase>
+  lockkey                               Remove the encryption key from memory, locking the key.
   unlockkey                             Unlock the key.
-  importprivkey                         Adds a private key (as returned by dumpprivkey) to your wallet.
-  importkey                             Reveals the serialized key corresponding to <pubkey>.
-  exportkey                             Reveals the serialized key corresponding to <pubkey>.
-  addnewtemplate                        Returns encoded address for the given template id.
-  importtemplate                        Returns encoded address for the given template.
-  exporttemplate                        Returns encoded address for the given template.
+  importprivkey                         Add a private key (as returned by dumpprivkey) to your wallet.
+  importkey                             Reveal the serialized key corresponding to <pubkey>.
+  exportkey                             Reveal the serialized key corresponding to <pubkey>.
+  addnewtemplate                        Return encoded address for the given template id.
+  importtemplate                        Return encoded address for the given template.
+  exporttemplate                        Return encoded address for the given template.
   validateaddress                       Return information about <address>.
   resyncwallet                          Resync wallet's transactions.
-  getbalance                            Get balance of address.
+  getbalance                            Get balance of an address.
   listtransaction                       Returns transactions list.
   sendfrom                              Send a transaction.
   createtransaction                     Create a transaction.
   signtransaction                       Sign a transaction.
   signmessage                           Sign a message with the private key of an pubkey
-  listaddress                           List all of addresses from pub keys and template ids
-  exportwallet                          Export all of keys and templates from wallet to a specified file in json format.
-  importwallet                          Import keys and templates from archived file in json format to wallet.
+  listaddress                           List all of the addresses from pub keys and template ids
+  exportwallet                          Export all of keys and templates from wallet to a specified file in JSON format.
+  importwallet                          Import keys and templates from an archived file to the wallet in JSON format.
   makeorigin                            Return hex-encoded block.
   verifymessage                         Verify a signed message
   makekeypair                           Make a public/private key pair.
-  getpubkeyaddress                      Returns encoded address for the given pubkey.
+  getpubkeyaddress                      Returns encoded address for the given public key.
   gettemplateaddress                    Returns encoded address for the given template id.
   maketemplate                          Returns encoded address for the given template id.
   decodetransaction                     Return a JSON object representing the serialized, hex-encoded transaction.
