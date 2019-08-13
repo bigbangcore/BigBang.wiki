@@ -1,0 +1,188 @@
+# Command Line Tool Document
+
+## Introduction
+This is BigBang command line tool manual, includes command and options.
+ - [bigbang client](#bigbang-client) launch a RPC client. 
+   It supports `command` and `console` models.
+   + Type `bigbang-cli COMMAND` to launch the `command` model, and exit while return.
+   + Type `bigbang-cli` to launch the `console` model, and then type commands one by one.
+ - [bigbang server](#bigbang-server) launch a bigbang blockchain node on P2P.
+ - [bigbang miner](#bigbang-miner) launch a miner of POW. It depends on a [bigbang server](#bigbang-server).
+
+
+## bigbang client
+```
+Usage:
+        bigbang-cli (OPTIONS) COMMAND
+
+Run bigbang RPC client
+
+Options:
+  -help                                 Get more information
+  -daemon                               Run server in background
+  -debug                                Run in debug mode
+  -datadir=<path>                       Root directory of resources
+  -conf=<file>                          Configuration file name
+  -testnet                              Use the test network
+  -nowallet                             Launch server without wallet
+  -version                              Get bigbang version
+  -purge                                Purge database and blockfile
+  -rpcport=port                         Listen for JSON-RPC connections on <port> (default: 9902 or testnet: 9904))
+  -rpclisten                            Accept RPC IPv4 and IPv6 connections (default: 0)
+  -rpclisten4                           Accept RPC IPv4 connections (default: 0)
+  -rpclisten6                           Accept RPC IPv6 connections (default: 0)
+  -rpcuser=<user>                       <user> name for JSON-RPC connections
+  -rpcpassword=<password>               <password> for JSON-RPC connections
+  -rpcssl                               Use OpenSSL (https) for JSON-RPC connections or not (default false)
+  -norpcsslverify                       Verify SSL or not (default yes)
+  -rpccafile=<file.crt>                 SSL CA file name (default ca.crt)
+  -rpccertfile=<file.crt>               Server certificate file (default: server.crt)
+  -rpcpkfile=<file.pem>                 Server private key (default: server.pem)
+  -rpcciphers=<ciphers>                 Acceptable ciphers (default: TLSv1+HIGH:!SSLv2:!aNULL:!eNULL:!AH:!3DES:@STRENGTH)
+  -statdata                             Enable statistical data or not (default false)
+  -rpclog                               Enable write RPC log (default true)
+  -rpchost=<ip>                         Send commands to node running on <ip> (default: 127.0.0.1)
+  -rpctimeout=<time>                    Connection timeout <time> seconds (default: 120)
+
+Commands:
+  help                                  List commands, or get help for a command.
+  stop                                  Stop bigbang server.
+  version                               Get bigbang server version.
+  getpeercount                          Returns the number of connections to other nodes.
+  listpeer                              Returns data about each connected network node.
+  addnode                               Attempts add a node into the addnode list.
+  removenode                            Attempts remove a node from the addnode list.
+  getforkcount                          Returns the number of forks.
+  listfork                              If true list of all forks, or subscribed forks
+  getgenealogy                          Returns the list of ancestry and subline.
+  getblocklocation                      Returns the location with given block.
+  getblockcount                         Returns the number of blocks in the given fork, includes extended block and vacant block
+  getblockhash                          Returns a list of block hash in fork at specific height.
+  getblock                              Returns details of a block with given block-hash.
+  gettxpool                             Get transaction pool info
+  gettransaction                        Get transaction info
+  sendtransaction                       Submits raw transaction (serialized, hex-encoded) to local node and network.
+  getforkheight                         Returns the number of height in the given fork.
+  listkey                               Returns Object that has pubkey as keys, associated status as values.
+  getnewkey                             Returns a new pubkey for receiving payments.
+  encryptkey                            Changes the passphrase for <oldpassphrase> to <passphrase>
+  lockkey                               Removes the encryption key from memory, locking the key.
+  unlockkey                             Unlock the key.
+  importprivkey                         Adds a private key (as returned by dumpprivkey) to your wallet.
+  importkey                             Reveals the serialized key corresponding to <pubkey>.
+  exportkey                             Reveals the serialized key corresponding to <pubkey>.
+  addnewtemplate                        Returns encoded address for the given template id.
+  importtemplate                        Returns encoded address for the given template.
+  exporttemplate                        Returns encoded address for the given template.
+  validateaddress                       Return information about <address>.
+  resyncwallet                          Resync wallet's transactions.
+  getbalance                            Get balance of address.
+  listtransaction                       Returns transactions list.
+  sendfrom                              Send a transaction.
+  createtransaction                     Create a transaction.
+  signtransaction                       Sign a transaction.
+  signmessage                           Sign a message with the private key of an pubkey
+  listaddress                           List all of addresses from pub keys and template ids
+  exportwallet                          Export all of keys and templates from wallet to a specified file in json format.
+  importwallet                          Import keys and templates from archived file in json format to wallet.
+  makeorigin                            Return hex-encoded block.
+  verifymessage                         Verify a signed message
+  makekeypair                           Make a public/private key pair.
+  getpubkeyaddress                      Returns encoded address for the given pubkey.
+  gettemplateaddress                    Returns encoded address for the given template id.
+  maketemplate                          Returns encoded address for the given template id.
+  decodetransaction                     Return a JSON object representing the serialized, hex-encoded transaction.
+  getwork                               Get mint work
+  submitwork                            Submit mint work
+  querystat                             Query statistical data
+```
+`COMMAND` usage, to see [[JSON RPC]]
+
+## bigbang server
+```
+Usage:
+        bigbang-server (OPTIONS)
+
+Run bigbang server
+
+Options:
+  -help                                 Get more information
+  -daemon                               Run server in background
+  -debug                                Run in debug mode
+  -datadir=<path>                       Root directory of resources
+  -conf=<file>                          Configuration file name
+  -testnet                              Use the test network
+  -nowallet                             Launch server without wallet
+  -version                              Get bigbang version
+  -purge                                Purge database and blockfile
+  -addfork=<forkid>                     Add a supported fork
+  -addgroup=<forkid of group leader>    Add a supported fork group
+  -vssmpaddress=<address>               VSSMP address
+  -vssmpkey=<key>                       VSSMP key
+  -cryptonightaddress=<address>         POW cryptonight address
+  -cryptonightkey=<key>                 POW cryptonight key
+  -listen                               Accept IPv4 and IPv6 connections from outside (default: 0)
+  -listen4                              Accept IPv4 connections from outside (default: 0)
+  -listen6                              Accept IPv6 connections from outside (default: 0)
+  -port=<port>                          Listen for connections on <port> (default: 9901 or testnet: 9903)
+  -gateway=<ip>:<port>                  The form of <ip>:<port> of address of gateway(<ip> can be IPv4 or IPv6, default <port>: 9901, IPv6 format: [ip]:port)
+  -maxconnections=<n>                   Maintain at most <n> connections to peers (default: 125)
+  -timeout=<n>                          Specify connection timeout (in milliseconds)
+  -addnode=<address>:<port>             Add a node to connect to and attempt to keep the connection open(<address> can be IPv4 or IPv6 or domain name, default <port>: 9901, IPv6 format: [ip]:port)
+  -connect=<address>:<port>             Connect only to the specified node(<address> can be IPv4 or IPv6 or domain name, default <port>: 9901, IPv6 format: [ip]:port)
+  -confidentAddress=<address>           Trust node address(<address> can be IPv4 or IPv6)
+  -dnseed=<address>:<port>              DNSeed address list(<address> can be IPv4 or IPv6 or domain name, default <port>: 9906, IPv6 format: [ip]:port)
+  -rpcport=port                         Listen for JSON-RPC connections on <port> (default: 9902 or testnet: 9904))
+  -rpclisten                            Accept RPC IPv4 and IPv6 connections (default: 0)
+  -rpclisten4                           Accept RPC IPv4 connections (default: 0)
+  -rpclisten6                           Accept RPC IPv6 connections (default: 0)
+  -rpcuser=<user>                       <user> name for JSON-RPC connections
+  -rpcpassword=<password>               <password> for JSON-RPC connections
+  -rpcssl                               Use OpenSSL (https) for JSON-RPC connections or not (default false)
+  -norpcsslverify                       Verify SSL or not (default yes)
+  -rpccafile=<file.crt>                 SSL CA file name (default ca.crt)
+  -rpccertfile=<file.crt>               Server certificate file (default: server.crt)
+  -rpcpkfile=<file.pem>                 Server private key (default: server.pem)
+  -rpcciphers=<ciphers>                 Acceptable ciphers (default: TLSv1+HIGH:!SSLv2:!aNULL:!eNULL:!AH:!3DES:@STRENGTH)
+  -statdata                             Enable statistical data or not (default false)
+  -rpclog                               Enable write RPC log (default true)
+  -rpcmaxconnections=<num>              Set max connections to <num> (default: 5)
+  -rpcallowip=<ip>                      Allow JSON-RPC connections from specified <ip> address
+  -chklvl=<n>                           Set storage check level (default: 0, range=0-3)
+  -chkdpth=<n>                          Set storage check depth (default: 1440, range=0-n)
+```
+
+## bigbang miner
+```
+Usage:
+        bigbang-miner (OPTIONS)
+
+Run bigbang miner
+
+Options:
+  -help                                 Get more information
+  -daemon                               Run server in background
+  -debug                                Run in debug mode
+  -datadir=<path>                       Root directory of resources
+  -conf=<file>                          Configuration file name
+  -testnet                              Use the test network
+  -nowallet                             Launch server without wallet
+  -version                              Get bigbang version
+  -purge                                Purge database and blockfile
+  -rpcport=port                         Listen for JSON-RPC connections on <port> (default: 9902 or testnet: 9904))
+  -rpclisten                            Accept RPC IPv4 and IPv6 connections (default: 0)
+  -rpclisten4                           Accept RPC IPv4 connections (default: 0)
+  -rpclisten6                           Accept RPC IPv6 connections (default: 0)
+  -rpcuser=<user>                       <user> name for JSON-RPC connections
+  -rpcpassword=<password>               <password> for JSON-RPC connections
+  -rpcssl                               Use OpenSSL (https) for JSON-RPC connections or not (default false)
+  -norpcsslverify                       Verify SSL or not (default yes)
+  -rpccafile=<file.crt>                 SSL CA file name (default ca.crt)
+  -rpccertfile=<file.crt>               Server certificate file (default: server.crt)
+  -rpcpkfile=<file.pem>                 Server private key (default: server.pem)
+  -rpcciphers=<ciphers>                 Acceptable ciphers (default: TLSv1+HIGH:!SSLv2:!aNULL:!eNULL:!AH:!3DES:@STRENGTH)
+  -statdata                             Enable statistical data or not (default false)
+  -rpclog                               Enable write RPC log (default true)
+  -rpchost=<ip>                         Send commands to node running on <ip> (default: 127.0.0.1)
+  -rpctimeout=<time>                    Connection timeout <time> seconds (default: 120)
+```
