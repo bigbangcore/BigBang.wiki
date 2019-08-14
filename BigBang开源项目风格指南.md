@@ -1,4 +1,4 @@
-# Bigbang 开源项目风格指南
+# BigBang 开源项目风格指南
 
 ## 目录
  - [前言](#前言)
@@ -9,7 +9,7 @@
  - [代码](#代码)
 
 ## 前言
-本文旨在让[Bigbang](https://github.com/bigbangcore/BigBang)项目的源码贡献者更好的参与到项目中。指南参照了项目原有代码风格、[Google开源项目风格指南](https://zh-google-styleguide.readthedocs.io/en/latest/google-cpp-styleguide/headers/)、参与者交流习惯等。内容包括Github上的交流、代码的编写及提交。
+本文旨在让[BigBang](https://github.com/bigbangcore/BigBang)项目的源码贡献者更好的参与到项目中。指南参照了项目原有代码风格、[Google开源项目风格指南](https://zh-google-styleguide.readthedocs.io/en/latest/google-cpp-styleguide/headers/)、参与者交流习惯等。内容包括Github上的交流、代码的编写及提交。
 
 指南的授权协议是[CC-By 3.0](https://creativecommons.org/licenses/by/3.0/)。
 
