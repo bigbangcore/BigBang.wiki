@@ -190,6 +190,7 @@ bigbang -help
  - choose http://cygwin.mirror.constant.com (if this not works,add http://mirrors.aliyun.com and choose it)as the download site
   ```
   package choose as follows(click to choose the default version): 
+  ```
  - cmake 3.14.5-1
  - gcc-g++ 7.4.0-1
  - libboost-devel 1.66.0-1
