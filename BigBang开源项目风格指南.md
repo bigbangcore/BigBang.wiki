@@ -124,7 +124,7 @@
  - 如果编写平台特有代码需用宏来隔开：
    + Linux宏`__linux__`。
    + MacOS宏`__APPLE__`。
-   + Windows宏`__WIN64__`。
+   + Windows宏`__CYGWIN__`。
  - 编译器需支持uint128_t类型
 
  
