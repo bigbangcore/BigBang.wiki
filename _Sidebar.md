@@ -2,7 +2,7 @@
 
 ## Quick Start
  - [[source installation]]
- - [[Take a tour of Bigbang]]
+ - [[Take a tour of BigBang]]
 
 ## Reference
  - [[JSON RPC]]
