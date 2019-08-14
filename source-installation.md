@@ -209,7 +209,7 @@ cd Bigbang
 mkdir build
 cd build
 cmake ..
-make
+make bigbang
 cd src
 ./bigbang -help
 ```
