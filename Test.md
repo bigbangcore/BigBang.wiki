@@ -1,5 +1,5 @@
 一、新节点接入bigbang网络的方法：
-1）方法一：通过DNSeed接入bigbang网络，缺省情况程序中内置了多个DNSeed服务器地址，程序启动后会根据内置DNSeed地址，连接DNSeed服务器，从DNSeed服务器获得其它节点的地址列表，然后程序再与这些节点连接，从而接入bigbang网络；如果内置的DNSeed服务器不能正常使用，还可以在配置文件中添加可用DNSeed服务器地址，程序从可用DNSeed服务器中获取节点地址列表，然后连接节点接入bigbang网络。
+1）方法一：通过DNSeed接入bigbang网络，缺省情况程序中内置了多个DNSeed服务器地址，程序启动后会根据内置DNSeed地址，连接DNSeed服务器，从DNSeed服务器获得其它节点的地址列表，然后程序再与这些节点连接，从而接入bigbang网络；如果内置的DNSeed服务器不能正常使用，还可以在配置文件中添加可用DNSeed服务器地址，程序从可用DNSeed服务器中获取节点地址列表，然后连接节点接入bigbang网络。<br>
 添加DNSeed服务器地址配置参数的方法：在bigbang.conf配置文件中，添加dnseed参数，该参数包括DNSeed服务器的IP地址和端口号（IPV4的格式为：ip:port，IPV6的格式为：[ip]:port），如果没有配置端口，则使用缺省DNSeed服务器的端口，缺省端口为9906。<br>
 <br>
 
