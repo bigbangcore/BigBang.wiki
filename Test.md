@@ -1,9 +1,9 @@
 一、新节点接入bigbang网络的方法：<br>
-1）方法一：通过DNSeed接入bigbang网络，缺省情况程序中内置了多个DNSeed服务器地址，程序启动后会根据内置DNSeed地址，连接DNSeed服务器，从DNSeed服务器获得其它节点的地址列表，然后程序再与这些节点连接，从而接入bigbang网络；如果内置的DNSeed服务器不能正常使用，还可以在配置文件中添加可用DNSeed服务器地址，程序从可用DNSeed服务器中获取节点地址列表，然后连接节点接入bigbang网络。<br>
+方法一：通过DNSeed接入bigbang网络，缺省情况程序中内置了多个DNSeed服务器地址，程序启动后会根据内置DNSeed地址，连接DNSeed服务器，从DNSeed服务器获得其它节点的地址列表，然后程序再与这些节点连接，从而接入bigbang网络；如果内置的DNSeed服务器不能正常使用，还可以在配置文件中添加可用DNSeed服务器地址，程序从可用DNSeed服务器中获取节点地址列表，然后连接节点接入bigbang网络。<br>
 添加DNSeed服务器地址配置参数的方法：在bigbang.conf配置文件中，添加dnseed参数，该参数包括DNSeed服务器的IP地址和端口号（IPV4的格式为：ip:port，IPV6的格式为：[ip]:port），如果没有配置端口，则使用缺省DNSeed服务器的端口，缺省端口为9906。<br>
 <br>
 
-2）方法二：需要有可信的节点地址列表，直接在配置文件中添加节点的地址，程序连接这些地址的节点，通过这些节点接入bigbang网络；程序会通过与节点握手过程中交换地址，再发现其它的节点，从而可以拓展可连接节点表。<br>
+方法二：需要有可信的节点地址列表，直接在配置文件中添加节点的地址，程序连接这些地址的节点，通过这些节点接入bigbang网络；程序会通过与节点握手过程中交换地址，再发现其它的节点，从而可以拓展可连接节点表。<br>
 添加连接节点地址的方法：在bigbang.conf配置文件中，添加addnode参数，该参数包括节点的IP地址和端口号（IPV4的格式为：ip:port，IPV6的格式为：[ip]:port），如果没有配置端口，则使用缺省端口号，缺省端口号为9901；可以在配置文件中添加多行该参数，每行为一个节点的地址和端口。<br>
 <br>
 
@@ -46,13 +46,13 @@ h）querystat：查询本机出块统计和P2P同步统计，可以查询P2P同�
 
 5）钱包测试方法：<br>
 添加私钥及地址到钱包的方法：<br>
-a）方法一：getnewkey：生成一组新的私钥、公钥、地址；<br>
+方法一：getnewkey：生成一组新的私钥、公钥、地址；<br>
 例：getnewkey 123<br>
 <br>
-b）方法二：importprivkey：导入私钥，并同时生成公钥、地址；<br>
+方法二：importprivkey：导入私钥，并同时生成公钥、地址；<br>
 例：importprivkey fba4da790a0cb8accfe5f668b75d5a7b14b696e6f4a153cc4877307d3a575f49 123<br>
 <br>
-c）方法三：importwallet：将之前导出的钱包，通过该命令可导入到当前钱包中；<br>
+方法三：importwallet：将之前导出的钱包，通过该命令可导入到当前钱包中；<br>
 例：importwallet /home/wallet.dat<br>
 <br>
 钱包查询操作：<br>
