@@ -180,3 +180,34 @@ cd BigBang
 ./INSTALL.sh
 bigbang -help
 ```
+## Windows
+
+### Required tools and libraries
+ - Cygwin [download](https://cygwin.com/) (setup-x86_64.exe)
+
+#### cygwin install 
+ - run setup-x86_64.exe and remain default options to next steps
+ - choose http://cygwin.mirror.constant.com (if this not works,add http://mirrors.aliyun.com and choose it)as the download site
+  ```
+  package choose as follows(click to choose the default version): 
+ - cmake 3.14.5-1
+ - gcc-g++ 7.4.0-1
+ - libboost-devel 1.66.0-1
+ - libprotobuf-devel 3.7.1-1
+ - libreadline-devel 7.0.3-3
+ - libsodium-devel 1.0.18-1
+ - libssl-devel 1.1.1c-1
+ - make 4.2.1-2
+ - python2 2.7.16-1
+
+### Windows Build
+  open Cygwin64 Terminal and compile
+```shell
+cd Bigbang
+mkdir build
+cd build
+cmake ..
+make
+cd src
+./bigbang -help
+```
