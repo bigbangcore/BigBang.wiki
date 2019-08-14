@@ -1,6 +1,7 @@
 # Get source code
- - [Download](https://github.com/bigbangcore/BigBang/releases) release version
- - Or git clone [repo](https://github.com/bigbangcore/BigBang.git)
+```
+git clone https://github.com/bigbangcore/BigBang.git
+```
 
 # Build
 - [Ubuntu16.04/18.04](#ubuntu16041804)
