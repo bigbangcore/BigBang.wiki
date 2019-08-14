@@ -7,5 +7,5 @@
  - [[JSON RPC]]
  - [[Command Line Tool]]
 
-## Workflow
+## Collaborator
  - [[Test]]
