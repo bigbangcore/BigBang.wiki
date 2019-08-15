@@ -2710,12 +2710,20 @@ Query statistical data
  3. If no public key address, [getpubkeyaddress](#getpubkeyaddress)
  4. [Create DPOS](#create-dpos)
  5. [Create fork](#create-fork)
- 6. 添加跨链交易模板
+ 6. Create Exchange template: [Create template](#create-template)(`type` = **"Exchange"**, `fork` = **BLOCK HASH** in step 1), will return a **TEMPLATE ADDRESS**
 ```
+ - **Note**
+ * addr_m:Address of the main wallet participating in cross-chain transactions "1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm"  
+ * addr_s:Another wallet address involved in cross-chain transactions "1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h"  
+ * height_m:The locked block height on a specific fork of the Block Chain  
+ * height_s:The locked block height on a specific fork of the Block Chain  
+ * fork_m:The fork_m hash "92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"  
+ * fork_s:The fork_s hash "557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783" 
+
  >> bigbang addnewtemplate exchange "{\"addr_m\":\"1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm\",\"addr_s\":\"1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h\",\"height_m\":400,\"height_s\":410,\"fork_m\":\"92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f\",\"fork_s\":\"557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783\"}"  
  << 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
 ```
- 7. 交易双方朝跨链交易模板地址转账，Token转出地址可以是任意有Token的地址，记得后面要带fork参数-f来指定所操作的是哪一条支链
+ 7. Transactors transfer money to the template address of cross-chain transactions,remember to take the fork parameter -f later to specify which branch chain to operate on
 ```
  >> bigbang sendfrom 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 13.345 1 -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"  
  << 5ce76b63c1d8b3cc62db8b794c51988daa2b45b50043a0099c6975125e19ed05  
@@ -2723,34 +2731,34 @@ Query statistical data
  >> bigbang sendfrom 1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 9.875 1 -f="557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783"  
  << 5ce76b9825f8a09616c709fc2298cde2ed95631d85e74659a38529c7d5174083
 ```
- 8. 验证跨链交易模板，查看各项信息是否正常
+ 8. Verify the Exchange template to see if the information is normal
 ```
  >> bigbang validateaddress 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
 ```
- 9. 使用公钥对模板地址进行签名，此时钱包必须处于打开状态，否则签名不成功。-a这个参数表示是对地址的签名。
+ 9. The exchange template address will be signed with the public key, and the wallet must be unlocked at this time, otherwise the signature is unsuccessful. -a represents the signature for the address.
 ```
- - 下边是主签名
+ - the main signature
  >> bigbang signmessage da915f7d9e1b1f6ed99fd816ff977a7d1f17cc95ba0209eef770fb9d00638b49 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 -a
  << 1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103
- - 下边是从签名
+ - the other signature
  >> bigbang signmessage 5a8c3b6c9c82508f47084f3d2b55ed29ffbf3ab4f5709f9fca2e6052ac191de2 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 -a
  << a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c
 ```
- 10. 相互验证对方的签名，返回true表示信息无误，-a参数表示该签名是针对地址的
+ 10. Verify each other's signature and return true to indicate that the information is correc.-a represents the signature for the address.
 ```
  >> bigbang verifymessage 5a8c3b6c9c82508f47084f3d2b55ed29ffbf3ab4f5709f9fca2e6052ac191de2 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c -a  
 
  >> bigbang verifymessage da915f7d9e1b1f6ed99fd816ff977a7d1f17cc95ba0209eef770fb9d00638b49 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103 -a  
 ```
- 11. 从跨链交易模板上将Token转走
+ 11. Transfer Token from the exchange template to the specified wallet address
 ```
- * 命令：./bigbang sendfrom "模板地址" "钱包地址" "要转走的Token" "交易费" "-sm:主签名 " "-ss:从签名" "-f:交易对方的Token所在的支链hash"
- * 注意：将跨链交易模板地址中的钱转走的时候，要注意的一点是——交易费需要在模板地址余额中扣除 
- - 用户M操作
+ * command:bigbang sendfrom "exchange templete address" "wallet address" "Tokens" "fees" "-sm:main signature" "-ss:the other signature" "-f:the fork of the trading object located"
+ * note:When transferring tokens from the exchange template address, it should be noted that transaction costs need to be deducted from the template address balance. 
+ - User m:
  >> bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h 13.345 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f" 
  << 5ce79ba78b44f8710710c8e35b8d3b725c2f994d4038b74fda84f0b061c01a76
- 
- - 用户S操作
+
+ - User s:
  >> bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 8.875 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783"  
  << 5ce79c872d1aee489291fd97270639a4631014334feb37a5df7fcb27904c0b9f
 ```
