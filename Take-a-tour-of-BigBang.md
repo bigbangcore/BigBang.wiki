@@ -1,6 +1,6 @@
 # Take a tour of BigBang
 
-After you have finished the process of the installation of BigBang, Now you can try to use BigBang simply.
+After you have finished [the process of the installation](https://github.com/bigbangcore/BigBang/wiki/source-installation) of BigBang, Now you can try to use BigBang simply.
 
 Okay, Let's get started with BigBang in this pleasant tour.
 
@@ -190,9 +190,14 @@ sendfrom [owner address] [fork template address] [amount tokens] -f=[gensis fork
 sendfrom 1n6wqm3vp519h5ahqcy19gvvggb1cxc7jb3vtzfjv16xj478srfp9x65x 20c0f7rj0m4k6c0203kzyh9a8v5ky9waewp83cwv7a2qwp6bm3ra4wvp0 1000000 -f=e96f1d8ec9bdc8e3b56a992f183d5c384603edabe655e4e839fdee9ec57b2abf -d=010000ff00d6545dd6d3228da12947579f5077b89aa226434d4033bc3f7a66d15e5573dcb429c5f10000000000000000000000000000000000000000000000000000000000000000878001000000e106666f726b2d31e20d666f726b2d312d73796d626f6c4301a4002d310100000000a540420f0000000000a664000000000000008700000000e82101a9b97a0f76285312aa376782986f7082c2ceb0f258f7afbe5b09bb221d19c3ecc9bf2a7bc59eeefd39e8e455e6abed0346385c3d182f996ab5e3c8bdc98e1d6fe98a1e0000000100000100d6545d0000000000000000000000000000000000000000000000000000000000000000000000000001a9b97a0f76285312aa376782986f7082c2ceb0f258f7afbe5b09bb221d19c3ec002d310100000000000000000000000006666f726b2d3100004033f251bbbdad05d8c171cfda8e9f18f021a0dd0f1e7408bd34181d01267daad71c87a405210d9a806b0cf02e833cd76a8b690f1c31b12b0857821713eff22d04
 ```
 
-It will display transaction id returned by sendfrom, you can check the transaction util the transaction confirmed.
+It will display transaction id returned by **sendfrom**, you can check the transaction util the transaction confirmed.
 
 Finally, you can run **listfork -a** to list all of fork, you will find your fork you created.
 
 ### 2.2 Run mutiply BigBang nodes on mutiply physics machine
 
+
+
+## 3. Tour finished
+
+Now, you can access [this page](https://github.com/bigbangcore/BigBang/wiki/Open-Beta) to start your fresh journey. :)
