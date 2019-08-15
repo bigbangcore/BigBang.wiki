@@ -150,7 +150,7 @@ It will display the json below when it success:
 
 #### 2.1.4 Create a new fork from specific block
 
-Multi-fork chain model of the BigBang looks like a Git that you can create a fork from specific fork to improve the work of your company or yours.
+Multi-fork chain model of the BigBang looks like a Git that you can create a fork from specific commit id to improve the work of your company or yours.
 
 - Make Origin to create the meta information about the fork, it includes you want to fork from specific block, owner publick key, amount, fork name and symbol and so forth.
 
