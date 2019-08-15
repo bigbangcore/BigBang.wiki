@@ -7,7 +7,7 @@
  - [代码](#代码)
 
 ## 前言
-本文旨在让[BigBang](https://github.com/bigbangcore/BigBang)项目的源码贡献者更好的参与到项目中。指南参照了项目原有代码风格、[Google开源项目风格指南](https://zh-google-styleguide.readthedocs.io/en/latest/google-cpp-styleguide/headers/)、参与者交流习惯等。内容包括Github上的交流、代码的编写及提交。
+本文旨在让[Bigbang](https://github.com/bigbangcore/BigBang)项目的源码贡献者更好的参与到项目中。指南参照了项目原有代码风格、[Google开源项目风格指南](https://zh-google-styleguide.readthedocs.io/en/latest/google-cpp-styleguide/headers/)、参与者交流习惯等。内容包括Github上的交流、代码的编写及提交。
 
 指南的授权协议是[CC-By 3.0](https://creativecommons.org/licenses/by/3.0/)。
 
@@ -25,14 +25,14 @@
    + 如果是针对某个issue的改动，应标注该issue的链接。
    + 显而易见的代码改动可以只有标题
    + 复杂的bug需要在PR或对应的issue描述bug的产生原因和修复思路
-   + 新增的功能需要在开发文档中描述新功能的设计并附上文档链接。
+   + 新增的功能需要在开发文档中描述新功能的设计并附上文档链接。开发文档放在`doc`文件夹下。
  - PR的审核者应包括代码相关人员（github默认功能），复杂的代码变动应指定两名以上的审核者。
  - 审核者如果对PR有疑问，在RP后面增加注释。如果代码出现以下情况坚决不予合并：
    + 描述或设计与代码不符。
    + 代码除了描述的部分外，还提交了额外的内容。
    + 代码风格不符合本文的[代码](#代码)风格约定。
    + 存在无意义或有歧义的commit。
- - 从开发主分支同步到子分支时，建议用git merge rebase或git pull -r。
+ - 从开发主分支同步到子分支时，建议用`git merge rebase`或`git pull -r`。
 
 ## Wiki
 [Wiki](https://github.com/bigbangcore/BigBang/wiki)是关于项目的内容展示，除了开发文档之外的内容都在这里。
@@ -45,7 +45,7 @@
  - Commit只能使用英文。
  - Commit应准确的表达代码变动的内容。
  - 每一个Commit最好只做一件事情。
- - 如果commit的内容需要修改或合并，应通过git rebase在提交PR之前修改。
+ - 如果commit的内容需要修改或合并，应通过`git rebase`在提交PR之前修改。
 
 ## 开发文档
 每个新功能的开发需对应一份开发文档，开发文档存放在代码的doc目录下。
@@ -68,7 +68,7 @@
    ```
  - 编译时应打开`-Werror`选项，即将警告当成错误处理。
 ### 头文件
- - \#define保护，命名格式是全大写的`<PATH>_<FILE>_H`。
+ - \#define保护，命名格式是全大写的`<PATH>_<FILE>_H`。`<PATH>`是相对于`src`的路径。
    例如`src/common/template/delegate.h`可按如下方式保护：
    ```
    #ifndef COMMON_TEMPLATE_DELEGATE_H
@@ -76,7 +76,7 @@
    ...
    #endif // COMMON_TEMPLATE_DELEGATE_H
    ```
- - 头文件中除了inline函数和模版，只有类和函数的声明。实现放在.cpp中。
+ - 头文件中除了**inline函数**和**模版**，只有类和函数的**声明**。实现放在.cpp中。
 ### 变量
  - 变量的命名是小写开头、带前缀的驼峰式结构。
  - 整型的前缀是`n`，如`int nCount`。
@@ -97,18 +97,18 @@
  - 如果类的使用可以通过移动来改进性能，应提供移动构造函数和赋值函数。
 ### 指针
  - 被多个线程共用的指针或很难控制生存周期的指针对象，应使用智能指针。
- - 空指针一律使用nullptr。
+ - 空指针一律使用`nullptr`。
 ### 模版
  - 不鼓励模版元编程，除非开发者完全明确这所带来的代码编译量级。
 ### auto
- - 在不影响可读性的情况下，可以用auto绕过繁琐的类型名。
+ - 在不影响可读性的情况下，可以用`auto`绕过繁琐的类型名。
 ### Boost
  - 优先选择标准库，而后考虑Boost库，不鼓励造轮子。
  - 只使用Boost中被认可的库。
 ### 命名空间
  - 头文件中不能使用`using namespace`来解除整个命名空间。
  - cpp文件中鼓励使用别名的方式来重定义过长的命名空间。
- - 在cpp中建议使用匿名空间或static来约定函数或变量的作用域。
+ - 在cpp中建议使用匿名空间或`static`来约定函数或变量的作用域。
 ### 注释
  - 每个文件顶部都有copyright的注释，和其他文件保持一致即可。
  - 头文件中声明的函数和类都应注释。由于历史原因，暂不执行这一条，以后拟使用doxygen的注释方式。
@@ -124,7 +124,7 @@
  - 如果编写平台特有代码需用宏来隔开：
    + Linux宏`__linux__`。
    + MacOS宏`__APPLE__`。
-   + Windows宏`__CYGWIN__`。
- - 编译器需支持uint128_t类型
+   + Windows宏`__WIN64__`。
+ - 编译器需支持`__uint128_t`类型
 
  
