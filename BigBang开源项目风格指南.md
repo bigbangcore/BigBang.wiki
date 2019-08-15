@@ -1,3 +1,5 @@
+[英文版](https://github.com/bigbangcore/BigBang/wiki/BigBang-Open-source-Style-Guides)
+
 ## 目录
  - [前言](#前言)
  - [Issue](#issue)
