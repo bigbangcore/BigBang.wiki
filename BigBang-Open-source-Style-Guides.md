@@ -1,3 +1,5 @@
+[中文版](https://github.com/bigbangcore/BigBang/wiki/BigBang%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E9%A3%8E%E6%A0%BC%E6%8C%87%E5%8D%97)
+
 ## Catalog
  - [Introduction](#introduction)
  - [Issue](#issue)
