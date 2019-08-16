@@ -37,8 +37,8 @@ rpclisten4 # rpc server listen
 rpcallowip=*.*.*.* # rpc ip white list. At this time,enable rpc client with any ip address to request rpc server
 addgroup=e96f1d8ec9bdc8e3b56a992f183d5c384603edabe655e4e839fdee9ec57b2abf # genesis fork in test network, please change genesis if you are in real network
 dbname=bigbang
-port=9901 # P2P listen port
-rpcport=9902 # rpc listen port
+port=9903 # P2P listen port
+rpcport=9904 # rpc listen port
 testnet # enbale test network, if you want to configure real network please remove this option
 ```
 
