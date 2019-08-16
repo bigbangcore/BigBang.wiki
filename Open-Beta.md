@@ -86,6 +86,7 @@ c）getbalance：查询交易后的余额，刚交易后，会显示未确认的
 <br>
 
 四、接入bigbang网络的节点配置<br>
+在用户目录下，即~目录，新建目录：.bigbang，并在该目录下新建配置文件bigbang.conf，在该配置文件中添加如下配置：<br>
 测试配置例子：<br>
 cryptonightaddress=<br>
 cryptonightkey=<br>
@@ -95,11 +96,11 @@ gateway=<br>
 testnet<br>
 <br>
 参数说明：<br>
-cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，该参数可以不填写，则不参与POW挖矿，如果填写了该参数，则参与POW挖矿；<br>
-listen4：监控IPV4地址；<br>
-dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175；<br>
-gateway：指本节点的对外服务的地址，如果其它节点要连接本节点，是连接该地址；如果节点服务器在公网上，则填写本机IP地址，如果节点不在公网上，而是在内网，则需要填写节点对应的公网IP地址，并且需要在路由器上映射9903端口到本节点主机上；<br>
-testnet：为测试网络参数，表示接入的是测试网络；<br>
+cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，该参数可以不填写，则不参与POW挖矿，如果填写了该参数，则参与POW挖矿（选填）；<br>
+listen4：监控IPV4地址（必填）；<br>
+dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175（必填）；<br>
+gateway：指本节点的对外服务的地址，如果其它节点要连接本节点，是连接该地址；如果节点服务器在公网上，则填写本机IP地址，如果节点不在公网上，而是在内网，则需要填写节点对应的公网IP地址，并且需要在路由器上映射9903端口到本节点主机上（必填）；<br>
+testnet：为测试网络参数，表示接入的是测试网络（必填）；<br>
 <br>
 <br>
 1）配置POW挖矿的参数：<br>
@@ -130,4 +131,9 @@ e）花费奖励TOKEN，需要先解锁钱包地址对应的公钥，即参数cr
 listkey：查询钱包中的公钥<br>
 unlock：解锁公钥，如：unlock 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583 123<br>
 sendfrom：生成交易，源地址为POW挖矿模板地址，目的地址可以任意；<br>
+<br>
+<br>
+2）配置参数后，运行bigbang程序：<br>
+方法一：前端运行，命令：bigbang<br>
+方法二：后台运行，命令：bigbang -daemon<br>
 <br>
