@@ -84,3 +84,50 @@ c）getbalance：查询交易后的余额，刚交易后，会显示未确认的
 3）提问题者可以选择自已处理问题，也可以只提问题，由其它人员处理问题；<br>
 4）如果提交的代码是为解决某个issues中的问题，则在提交代码的commit中，需要添加issues的编号，编号前加#，如：#33，这样在issues可以查看到对应的commit，也可以在commit中查看到对应的issues问题；<br>
 <br>
+
+四、接入bigbang网络的节点配置<br>
+测试配置例子：<br>
+cryptonightaddress=<br>
+cryptonightkey=<br>
+listen4<br>
+dnseed=18.138.93.175<br>
+gateway=<br>
+testnet<br>
+<br>
+参数说明：<br>
+cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，该参数可以不填写，则不参与POW挖矿，如果填写了该参数，则参与POW挖矿；<br>
+listen4：监控IPV4地址；<br>
+dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175；<br>
+gateway：指本节点的对外服务的地址，如果其它节点要连接本节点，是连接该地址；如果节点服务器在公网上，则填写本机IP地址，如果节点不在公网上，而是在内网，则需要填写节点对应的公网IP地址，并且需要在路由器上映射9903端口到本节点主机上；<br>
+testnet：为测试网络参数，表示接入的是测试网络；<br>
+<br>
+<br>
+1）配置POW挖矿的参数：<br>
+cryptonightaddress：该参数为奖励可花费的地址，花费奖励TOKEN需要使用该地址对应的私钥才可以花费；<br>
+cryptonightkey：挖矿私钥，用于矿工打包签名的私钥；<br>
+<br>
+a）生成私钥、公钥、地址的方法：<br>
+运行bigbang -debug；<br>
+运行bigbang-cli；<br>
+输入命令makkeypair，则会输出私钥和公钥，保存这两个；<br>
+输入命令getpubkeyaddress，把前面生成的公钥，即pubkey，作为参数执行该命令，可得到对应的地址，如：getpubkeyaddress 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583<br>
+<br>
+b）按照生成私钥、公钥、地址的方法，生成两组私钥及公钥和地址，将一组的地址填写到参数cryptonightaddress里，一组的私钥填写到参数cryptonightkey里；<br>
+<br>
+c）如果要在钱包中查询POW挖矿奖励的TOKEN，则需要在钱包中添加POW挖矿模板地址，添加命令及参数如下：<br>
+命令格式：addnewtemplate mint '{"mint": "挖矿公钥", "spent": "钱包地址"}' <br>
+参数说明：<br>
+      挖矿公钥：是cryptonightkey参数的私钥对应的公钥；<br>
+      钱包地址：与cryptonightaddress参数一至；<br>
+<br>
+d）如果要花费奖励TOKEN，则需要导入奖励的钱包地址，即参数cryptonightaddress的地址对应的私钥需要导入钱包，方法如下：<br>
+命令格式：importprivkey 私钥 设置密码<br>
+参数说明：<br>
+       私钥：参数cryptonightaddress的地址对应的私钥；<br>
+       设置密码：地址的加锁密码，在花费之前需要解锁地址，才可以花费，解锁地址时需要输入该密码；<br>
+<br>
+e）花费奖励TOKEN，需要先解锁钱包地址对应的公钥，即参数cryptonightaddress的地址对应的公钥，然后才要以使用sendfrom生成交易，而该命令的源地址为POW挖矿模板地址，方法如下：<br>
+listkey：查询钱包中的公钥<br>
+unlock：解锁公钥，如：unlock 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583 123<br>
+sendfrom：生成交易，源地址为POW挖矿模板地址，目的地址可以任意；<br>
+<br>
