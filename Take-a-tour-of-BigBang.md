@@ -2,7 +2,7 @@
 
 After you have finished [the process of the installation](https://github.com/bigbangcore/BigBang/wiki/source-installation) of BigBang. Now you can try to use BigBang simply.
 
-Okay, Let's get started with BigBang on this pleasant tour.
+Okay, Let's get started with BigBang on this pleasant journey.
 
 ## 1. Create a world that accommodates Bigbang
 
