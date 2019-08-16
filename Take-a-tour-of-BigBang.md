@@ -62,7 +62,7 @@ It will show all of configurable items.
 bigbang -debug -daemon -datadir=[you created folder in 1.1 section]
 
 # example
-bigbang -debug -daemon -datadir=/home/[user-name]/bigbang >> ~/bigbang.log
+bigbang -debug -daemon -datadir=/home/[user-name]/bigbang >> ~/bigbang.log 2>&1
 ```
 
 #### 2.1.2 Entry Bigbang CLI of RPC Client
@@ -190,6 +190,57 @@ Finally, you can run **listfork -a** to list all of fork, you will find your for
 
 ### 2.2 Run multiply BigBang nodes on multiply physics machine
 
+The operations of the section is nearly all the same like **2.1 section**.
+
+The difference is that some of nodes run on the P2P distributed enviroment. So you need create connections of the P2P network.
+
+#### 2.2.1 Create and Run a Bigbang node on another physics machine
+
+- Create another configure file and connect to the other node
+
+```conf
+cryptonightaddress=1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm
+cryptonightkey=9f1e445c2a8e74fabbb7c53e31323b2316112990078cbd8d27b2cd7100a1648d
+vssmpaddress=1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm
+vssmpkey=c00f1c287f0d9c0931b1b3f540409e8f7ad362427df4a75286992cb9200096b1
+rpcmaxconnections=200
+maxconnections=200
+listen4 # listen in P2P network layer
+rpclisten4 # rpc server listen
+rpcallowip=*.*.*.* # rpc ip white list. At this time,enable rpc client with any ip address to request rpc server
+addgroup=e96f1d8ec9bdc8e3b56a992f183d5c384603edabe655e4e839fdee9ec57b2abf # genesis fork in test network, please change genesis if you are in real network
+dbname=bigbang
+port=9901 # P2P listen port
+rpcport=9902 # rpc listen port
+testnet # enbale test network, if you want to configure real network please remove this option
+addnode=192.168.1.112:9901 # the other Bigbang node ip and listen port, you need change to meet your network
+```
+
+- Run node
+
+```bash
+bigbang -debug -daemon -datadir=/home/[user-name]/bigbang >> ~/bigbang.log 2>&1
+```
+
+If you did not find any error in .log file. You will find that the node is synchronizing blocks of other nodes.
+
+#### 2.2.2 Entry Bigbang CLI of RPC Client
+
+Run command as follows:
+
+```bash
+bigbang-cli
+```
+
+#### 2.2.3 Try to check your transaction
+
+Check your transaction sent on the other node
+
+```bash
+gettransaction [transaction id you sent before]
+```
+
+If the node is synchronized from the other node, you will see the information of transaction you sent before.
 
 ## 3. Tour finished
 
