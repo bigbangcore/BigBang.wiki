@@ -4,6 +4,6 @@ BigBang is a *multi-branch*, *high-performance* blockchain. *Unlimited branch* g
 BigBang Wiki contains **Quick Start**, **Reference** and **Workflow** parts. They will show how to use BigBang.
 
  - BigBang Website: https://www.bigbangcore.com
- - BigBang Whitepaper: 
+ - BigBang Whitepaper: https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper.pdf
  - Quick Start: [[Take a tour of BigBang]]
  - Collaborator: Create an [issue](https://github.com/bigbangcore/BigBang/issues), or contribute code by complying with [[BigBang Open source Style Guides]] or [[Bigbang开源项目风格指南]]
