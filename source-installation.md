@@ -20,16 +20,16 @@ sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-confi
 
 # ubuntu16.04
 sudo apt install -y libssl-dev
-# ubuntu18.04
-sudo apt install -y libssl1.0-dev
 
-# download protobuf 3.3.0 and build it
-wget https://github.com/protocolbuffers/protobuf/releases/download/v3.3.0/protobuf-cpp-3.3.0.tar.gz
-tar -xzvf protobuf-cpp-3.3.0.tar.gz
-cd protobuf-3.3.0
+wget https://github.com/protocolbuffers/protobuf/releases/download/v3.0.0/protobuf-cpp-3.0.0.tar.gz
+tar -xzvf protobuf-cpp-3.0.0.tar.gz
+cd protobuf-3.0.0
 ./configure --prefix=/usr
 make -j8
 sudo make install
+
+# ubuntu18.04
+sudo apt install -y libssl1.0-dev libprotobuf-dev protobuf-compiler
 ```
 
 ### Ubuntu Build
@@ -47,10 +47,10 @@ sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch
 sudo yum install -y git cmake3 openssl-devel readline-devel libsodium-devel gcc gcc-c++ 
 sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
 
-# download protobuf 3.3.0 and build it
-wget https://github.com/protocolbuffers/protobuf/releases/download/v3.3.0/protobuf-cpp-3.3.0.tar.gz
-tar -xzvf protobuf-cpp-3.3.0.tar.gz
-cd protobuf-3.3.0
+# download protobuf 3.0.0 and build it
+wget https://github.com/protocolbuffers/protobuf/releases/download/v3.0.0/protobuf-cpp-3.0.0.tar.gz
+tar -xzvf protobuf-cpp-3.0.0.tar.gz
+cd protobuf-3.0.0
 ./configure --prefix=/usr --libdir=/usr/lib64
 make -j8
 sudo make install
@@ -78,10 +78,10 @@ bigbang -help
  - sudo yum install -y git cmake3 openssl-devel readline-devel 
  - sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
 
-#### protobuf (version >= 3.3.0)
- - wget https://github.com/protocolbuffers/protobuf/releases/download/v3.3.0/protobuf-cpp-3.3.0.tar.gz
- - tar -xzvf protobuf-cpp-3.3.0.tar.gz
- - cd protobuf-3.3.0
+#### protobuf (version >= 3.0.0)
+ - wget https://github.com/protocolbuffers/protobuf/releases/download/v3.0.0/protobuf-cpp-3.0.0.tar.gz
+ - tar -xzvf protobuf-cpp-3.0.0.tar.gz
+ - cd protobuf-3.0.0
  - ./configure --prefix=/usr --libdir=/usr/lib64
  - make -j8
  - sudo make install
@@ -169,7 +169,7 @@ brew install cmake pkg-config openssl boost libsodium readline protobuf
   brew link --force readline
   ```
 
-### protobuf (version >= 3.3.0)
+### protobuf (version >= 3.0.0)
  - Test protobuf version :
   ```
   protoc --version
