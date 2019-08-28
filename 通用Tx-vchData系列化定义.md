@@ -1,4 +1,4 @@
-适用Tx必须同时满足以下要求
+使用Tx必须同时满足以下要求
 1. nType = TX_TOKEN
 2. sendTo 地址类型为pubkey，或者TemplateId = TEMPLATE_WEIGHTED / TEMPLATE_MULTISIG
 3. vchData 不为空
