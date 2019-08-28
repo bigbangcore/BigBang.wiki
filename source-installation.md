@@ -16,7 +16,7 @@ git clone https://github.com/bigbangcore/BigBang.git
 
 ### Required tools and libraries
 ```
-sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libsodium-dev
+sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libsodium-dev libncurses5-dev
 
 # ubuntu16.04
 sudo apt install -y libssl-dev
@@ -44,7 +44,7 @@ bigbang -help
 ### Required tools and libraries
 ```
 sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-sudo yum install -y git cmake3 openssl-devel readline-devel libsodium-devel gcc gcc-c++ 
+sudo yum install -y git cmake3 openssl-devel readline-devel libsodium-devel gcc gcc-c++ ncurses-devel
 sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
 
 # download protobuf 3.0.0 and build it
@@ -75,7 +75,7 @@ bigbang -help
 
 ### Required tools and libraries
  - sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
- - sudo yum install -y git cmake3 openssl-devel readline-devel 
+ - sudo yum install -y git cmake3 openssl-devel readline-devel ncurses-devel
  - sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
 
 #### protobuf (version >= 3.0.0)
@@ -120,7 +120,7 @@ bigbang-help
 
 ### Required libraries
 ```
-brew install cmake pkg-config openssl boost libsodium readline protobuf
+brew install cmake pkg-config openssl boost libsodium readline protobuf ncurses
 ```
 
 #### cmake (version >= 3.5.1)
