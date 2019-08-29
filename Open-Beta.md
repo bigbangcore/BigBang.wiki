@@ -8,7 +8,8 @@
 <br>
 
 二、测试方法：<br>
-1）配置好相关参数后，启动bigbang程序；<br>
+1）下载程序并安装，配置好相关参数后，启动bigbang程序；<br>
+下载地址：https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0<br>
 2）再启动bigbang-cli程序，该程序为RPC客户端程序，用于操作RPC命令；<br>
 3）首先使用listpeer命令查询与其它节点的连接情况，如果有节点已连接，则会显示节点连接信息；<br>
 例：listpeer<br>
