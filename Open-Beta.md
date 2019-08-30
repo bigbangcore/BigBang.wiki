@@ -87,7 +87,7 @@ c）getbalance：查询交易后的余额，刚交易后，会显示未确认的
 <br>
 
 四、接入bigbang网络的节点配置<br>
-在用户目录下，即~目录，新建目录：.bigbang，并在该目录下新建配置文件bigbang.conf，在该配置文件中添加如下配置：<br>
+在用户目录下，即home目录下的用户目录，新建目录：.bigbang，并在该目录下新建配置文件bigbang.conf，在该配置文件中添加如下配置：<br>
 测试配置例子：<br>
 cryptonightaddress=<br>
 cryptonightkey=<br>
