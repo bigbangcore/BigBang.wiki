@@ -18,6 +18,8 @@ mac: 解压后，可直接运行程序，数据及配置文件保存目录为：
 注：配置方法请参见第四节接入bigbang网络的节点配置。<br>
 <br>
 2）再启动bigbang-cli程序，该程序为RPC客户端程序，用于操作RPC命令；<br>
+启动方法：bigbang-cli -rpcport=9904<br>
+<br>
 3）首先使用listpeer命令查询与其它节点的连接情况，如果有节点已连接，则会显示节点连接信息；<br>
 例：listpeer<br>
 <br>
