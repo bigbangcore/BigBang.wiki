@@ -13,6 +13,7 @@
 * linux：解压后，直接运行程序即可启动，如果在后面带-debug参数，则会显示更多日志信息，如果带-daemon参数，则为后台运行。<br>
 * windows：解压后，可直接运行程序，程序会在程序所在目录的上级目录，创建home目录以及home目录下的用户目录，在用户目录下保存数据文件，及配置文件和日志文件；程序后面带的参数与linux的方法相同。<br>
 * mac：解压后，可直接运行程序，数据及配置文件保存目录为：~/Library/Application/Support/BigBang。<br>
+<br>
 注：配置方法请参见第四节接入bigbang网络的节点配置。<br>
 <br>
 2）再启动bigbang-cli程序，该程序为RPC客户端程序，用于操作RPC命令；<br>
@@ -22,31 +23,31 @@
 例：listpeer<br>
 <br>
 4）使用以下命令查询当前链的情况：<br>
-* a）listfork：查询所有分支列表，至少有一条信息，即为主链信息，如果有多条分支链，则会显示分支链的相关信息；<br>
+a）listfork：查询所有分支列表，至少有一条信息，即为主链信息，如果有多条分支链，则会显示分支链的相关信息；<br>
 例：listfork<br>
 <br>
-1. b）getforkheight：查询链的当前块高度，不带参数时，查询主链的块高度，如果带-f参数，则查询指定分支链的块高度；<br>
+b）getforkheight：查询链的当前块高度，不带参数时，查询主链的块高度，如果带-f参数，则查询指定分支链的块高度；<br>
 例：<br>
 getforkheight<br>
 getforkheight -f=22b00c5fe28282af339ec6eb85f5b8667ff462b366b37e784f1eed7dbf1cc6ef<br>
 <br>
-* c）getblockhash：查询指定高度的块HASH，参数为高度值，如果带-f参数，则查询指定分支链的块HASH；<br>
+c）getblockhash：查询指定高度的块HASH，参数为高度值，如果带-f参数，则查询指定分支链的块HASH；<br>
 例：<br>
 getblockhash 2<br>
 getblockhash 2 -f=22b00c5fe28282af339ec6eb85f5b8667ff462b366b37e784f1eed7dbf1cc6ef<br>
 <br>
-* d）getblock：查询指定块HASH的块信息，包括块的共识类型，奖励交易HASH，块中包含的交易HASH表等；<br>
+d）getblock：查询指定块HASH的块信息，包括块的共识类型，奖励交易HASH，块中包含的交易HASH表等；<br>
 例：getblock 845326d3787c0fa3d55303caaacd3e79a045cb2ce6e24fe02718b81dc9869fff<br>
 <br>
-* e）gettransaction：查询指定交易HASH的交易信息，参数为交易HASH；<br>
+e）gettransaction：查询指定交易HASH的交易信息，参数为交易HASH；<br>
 例：gettransaction 5d53affee90a2dcffcd3a1ed263f272044585449dd28c81fd4f59cbfe97f4b06<br>
 <br>
-* f）gettxpool：查询当前交易池中的待打块的交易数量，如果带-f参数，则查询指定分支链的交易池；<br>
+f）gettxpool：查询当前交易池中的待打块的交易数量，如果带-f参数，则查询指定分支链的交易池；<br>
 例：<br>
 gettxpool<br>
 gettxpool -f=22b00c5fe28282af339ec6eb85f5b8667ff462b366b37e784f1eed7dbf1cc6ef<br>
 <br>
-* h）querystat：查询本机出块统计和P2P同步统计，可以查询P2P同步统计信息，了解与其它节点的同步情况；以分钟为统计间隔，可查询最近一天的统计数据。<br>
+h）querystat：查询本机出块统计和P2P同步统计，可以查询P2P同步统计信息，了解与其它节点的同步情况；以分钟为统计间隔，可查询最近一天的统计数据。<br>
 例：<br>
 查询本机出块统计：querystat maker<br>
 查询P2P同步统计：querystat p2psyn<br>
@@ -54,13 +55,13 @@ gettxpool -f=22b00c5fe28282af339ec6eb85f5b8667ff462b366b37e784f1eed7dbf1cc6ef<br
 
 5）钱包测试方法：<br>
 添加私钥及地址到钱包的方法：<br>
-* 方法一：getnewkey：生成一组新的私钥、公钥、地址；<br>
+方法一：getnewkey：生成一组新的私钥、公钥、地址；<br>
 例：getnewkey 123<br>
 <br>
-* 方法二：importprivkey：导入私钥，并同时生成公钥、地址；<br>
+方法二：importprivkey：导入私钥，并同时生成公钥、地址；<br>
 例：importprivkey fba4da790a0cb8accfe5f668b75d5a7b14b696e6f4a153cc4877307d3a575f49 123<br>
 <br>
-* 方法三：importwallet：将之前导出的钱包，通过该命令可导入到当前钱包中；<br>
+方法三：importwallet：将之前导出的钱包，通过该命令可导入到当前钱包中；<br>
 例：importwallet /home/wallet.dat<br>
 <br>
 钱包查询操作：<br>
