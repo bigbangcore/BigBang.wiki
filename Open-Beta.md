@@ -10,6 +10,11 @@
 二、测试方法：<br>
 1）下载程序并安装，配置好相关参数后，启动bigbang程序；<br>
 下载地址：https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0<br>
+linux: 解压后，直接运行程序即可启动，如果在后面带-debug参数，则会显示更多日志信息，如果带-daemon参数，则为后台运行。<br>
+windows: 解压后，可直接运行程序，程序会在程序所在目录的上级目录，创建home目录以及home目录下的用户目录，在用户目录下保存数据文件，及配置文件和日志文件；程序后面带的参数与linux的方法相同。<br>
+mac: 解压后，可直接运行程序。<br>
+注：配置方法请参见第四节接入bigbang网络的节点配置。<br>
+<br>
 2）再启动bigbang-cli程序，该程序为RPC客户端程序，用于操作RPC命令；<br>
 3）首先使用listpeer命令查询与其它节点的连接情况，如果有节点已连接，则会显示节点连接信息；<br>
 例：listpeer<br>
