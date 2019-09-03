@@ -14,6 +14,10 @@
 * windows：解压后，可直接运行程序，程序会在程序所在目录的上级目录，创建home目录以及home目录下的用户目录，在用户目录下保存数据文件，及配置文件和日志文件；程序后面带的参数与linux的方法相同。<br>
 * mac：解压后，可直接运行程序，数据及配置文件保存目录为：~/Library/Application/Support/BigBang。<br>
 <br>
+客户端程序获得方法：<br>
+将bigbang程序拷贝一份，文件名为bigbang-cli，操作方法：<br>
+cp bigbang bigbang-cli<br>
+<br>
 注：配置方法请参见第四节接入bigbang网络的节点配置。<br>
 <br>
 2）再启动bigbang-cli程序，该程序为RPC客户端程序，用于操作RPC命令；<br>
