@@ -1,6 +1,8 @@
 ## 0. 在配置文件中添加以下内容
 
 ```
+#path=./.bigbang
+#name=bigbang.conf
 #设置种子节点IP地址
 dnseed=18.138.93.175
 #设置使用测试网络
