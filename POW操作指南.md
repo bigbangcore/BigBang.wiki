@@ -1,17 +1,3 @@
-## 0. 在配置文件中添加以下内容
-
-```
-#path=./.bigbang
-#name=bigbang.conf
-#设置种子节点IP地址
-dnseed=18.138.93.175
-#设置使用测试网络
-testnet
-#可以直接连接以下主节点，或者注释掉它们使用dnseed自动适配
-addnode=18.139.37.48  #新加坡服务器节点
-addnode=18.182.192.156  #东京服务器节点
-addnode=18.138.93.175  #新加坡服务器节点
-```
 ## 1. 根据您的操作系统，下载相应版本的可执行程序
 
 ```
@@ -33,14 +19,21 @@ addnode=18.138.93.175  #新加坡服务器节点
 ```
 
 ## 3. 此时会在系统根目录下生成.bigbang文件夹，在.bigbang文件夹下新建bigbang.conf文件，添加配置项，如下：
-
+* 注：windows操作系统中.bigbang目录在当前可执行程序所在目录的上级目录的honme文件夹中
 ```
 cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
 cryptonightkey=514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b
 listen4 
+#设置种子节点IP地址
 dnseed=18.138.93.175 
-gateway=127.0.0.1 
+#gateway默认不提供，则只能同步数据而不能对外提供服务
+#gateway=127.0.0.1 
+#设置使用测试网络
 testnet
+#可以直接连接以下主节点，或者注释掉它们使用dnseed自动适配
+addnode=18.139.37.48  #新加坡服务器节点
+addnode=18.182.192.156  #东京服务器节点
+addnode=18.138.93.175  #新加坡服务器节点
 ```
 
 * ### 参数说明：
