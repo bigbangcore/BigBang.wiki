@@ -201,7 +201,7 @@ addnewtemplate fork '{"redeem": "1hr00vyf9kgk6m1xberqfq6jpxq1rhfbkmftg22ywph9sp4
 <br>
 **3）sendfrom：从分支所有者的地址向分支模板地址转入TOKEN，分支所有者的地址为makeorigin命令中的owner参数值。<br>**
 命令格式：<br>
-sendfrom <owner-address> <fork-template-address> <amount> (-f=parent-fork-hash) (-d=fork-data)<br>
+sendfrom owner-address fork-template-address amount -f=parent-fork-hash -d=fork-data<br>
 <br>
 参数说明：<br>
 owner-address：分支所有者的地址，与makeorigin命令中的owner参数一至。<br>
