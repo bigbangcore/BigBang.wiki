@@ -6,6 +6,7 @@
 
 ## 2. 运行可执行程序
 使用命令./bigbang makekeypair生成公私钥对，使用命令“.bigbang getpubkeyaddress $pubkey”获得钱包地址，备用
+* 注：windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同
 
 ```
 ./bigbang makekeypair
@@ -18,10 +19,14 @@
  15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28--------公钥地址
 ```
 
-## 3. 此时会在系统根目录下生成.bigbang文件夹，在.bigbang文件夹下新建bigbang.conf文件，添加配置项，如下：
-* 注：windows操作系统中.bigbang目录在当前可执行程序所在目录的上级目录的honme文件夹中
+## 3. 手动创建配置文件
+* 启动程序后，会在系统根目录下生成.bigbang文件夹，在.bigbang文件夹下新建bigbang.conf文件，添加如下配置项：
+（* 注：windows操作系统中.bigbang目录在当前可执行程序所在目录的上级目录的honme文件夹中）
+
 ```
+#公钥地址
 cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
+#私钥
 cryptonightkey=514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b
 listen4 
 #设置种子节点IP地址
