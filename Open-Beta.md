@@ -147,7 +147,7 @@ d）如果要花费奖励TOKEN，则需要导入奖励的钱包地址，即参�
        私钥：参数cryptonightaddress的地址对应的私钥；<br>
        设置密码：地址的加锁密码，在花费之前需要解锁地址，才可以花费，解锁地址时需要输入该密码；<br>
 <br>
-e）花费奖励TOKEN，需要先解锁钱包地址对应的公钥，即参数cryptonightaddress的地址对应的公钥，然后才要以使用sendfrom生成交易，而该命令的源地址为POW挖矿模板地址，方法如下：<br>
+e）花费奖励TOKEN，需要先解锁钱包地址对应的公钥，即参数cryptonightaddress的地址对应的公钥，然后才可以使用sendfrom生成交易，而该命令的源地址为POW挖矿模板地址，方法如下：<br>
 listkey：查询钱包中的公钥<br>
 unlock：解锁公钥，如：unlock 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583 123<br>
 sendfrom：生成交易，源地址为POW挖矿模板地址，目的地址可以任意；<br>
