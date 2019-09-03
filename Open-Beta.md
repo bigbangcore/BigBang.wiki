@@ -150,3 +150,69 @@ sendfrom：生成交易，源地址为POW挖矿模板地址，目的地址可以
 方法一：前端运行，命令：bigbang<br>
 方法二：后台运行，命令：bigbang -daemon<br>
 <br>
+### 五、创建分支方法：<br>
+1）makeorigin：创建分支数据，包括分支的相关参数。<br>
+命令格式：<br>
+makeorigin <"prev"> <"owner"> <$amount$> <"name"> <"symbol"> <$reward$> <halvecycle> (-i|-noi*isolated*) (-p|-nop*private*) (-e|-noe*enclosed*)<br>
+<br>
+参数说明：<br>
+prev：新分支前一块HASH，从该块之后分叉。（必填）<br>
+owner：新分支所有者的地址，或者新分支抵押地址，需要从该地址转抵押TOKEN到分支模板地址。（必填）<br>
+amount：新分支初始TOKEN数。（必填）<br>
+name：新分支名称。（必填）<br>
+symbol：新分支符号。（必填）<br>
+reward：为新分支出块的矿工奖励的TOKEN数，出分支主块才有奖励，而子块没有奖励。（必填）<br>
+halvecycle：奖励折半方案，如果值为0，则按固定方式奖励，即出每个主块的奖励TOKEN数一样；如果值大于0，则为奖励折半块数（高度），高度每增加该数后，奖励TOKEN数将减半，而初始奖励TOKEN为reward这个参数值。（必填）<br>
+-i|-noi*isolated*：是否为独立分支，缺省为true。（选填）<br>
+-p|-nop*private*： 是否为私有分支，缺省为false。（选填）<br>
+-e|-noe*enclosed* ： 是否继承父分支，缺省为false。（选填）<br>
+<br>
+命令输出：<br>
+hash：分支HASH。<br>
+hex：分支起源BLOCK数据。<br>
+<br>
+例：<br>
+命令：<br>
+makeorigin e96f1d8ec9bdc8e3b56a992f183d5c384603edabe655e4e839fdee9ec57b2abf 1hr00vyf9kgk6m1xberqfq6jpxq1rhfbkmftg22ywph9sp41t5qznwstq 50000 testfork001 testfork001 30 0<br>
+<br>
+输出分支HASH：<br>
+{<br>
+    "hash" : "432cd4026a26f84f357767f1b22b0989c4cd2749f6269e021a7f29ed53e58925",<br>
+    "hex" : "010000ffc06f585abf2a7bc59eeefd39e8e455e6abed0346385c3d182f996ab5e3c8bdc98e1d6fe900000000000000000000000000000000000000000000000000000000000000008a8001000000e10b74657374666f726b303031e20b74657374666f726b3030314301a400743ba40b000000a580c3c90100000000a664000000000000008700000000e821018e000df9e99c266a07ab762efb9a56edc388bd73a3f5010bdcb4539b103a2dffc9bf2a7bc59eeefd39e8e455e6abed0346385c3d182f996ab5e3c8bdc98e1d6fe98a0000000001000001c06f585a00000000000000000000000000000000000000000000000000000000000000000000000000018e000df9e99c266a07ab762efb9a56edc388bd73a3f5010bdcb4539b103a2dff00743ba40b00000000000000000000000b74657374666f726b303031000040a5738486cf019842b2a1a03202e1559efd3d5cd4544d9f024712f2bceb47b8640b7ac7f81cedf25cdb7fecd65cc68662483881b1c40c0365bb975c3116e0d803"<br>
+}<br>
+<br>
+2）addnewtemplate：添加分支模板地址。<br>
+命令格式：<br>
+addnewtemplate fork '{"redeem": "owner-address", "fork": "makeorigin-result"}'<br>
+<br>
+参数说明：<br>
+owner-address：为新分支所有者的地址，与makeorigin命令中的owner参数一至。<br>
+makeorigin-result：指makeorigin输出hash参数值，为新分支HASH值。<br>
+<br>
+命令输出模板地址。<br>
+<br>
+例：<br>
+命令：<br>
+addnewtemplate fork '{"redeem": "1hr00vyf9kgk6m1xberqfq6jpxq1rhfbkmftg22ywph9sp41t5qznwstq", "fork": "432cd4026a26f84f357767f1b22b0989c4cd2749f6269e021a7f29ed53e58925"}'<br>
+<br>
+输出分支模板地址：<br>
+20c03ga3kkkp7tg5vm0t8vngn1h51vsw7e0qpfh3j103j8z89eayvw5j6<br>
+<br>
+3）sendfrom：从分支所有者的地址向分支模板地址转入TOKEN，分支所有者的地址为makeorigin命令中的owner参数值。<br>
+命令格式：<br>
+sendfrom <owner-address> <fork-template-address> <amount> (-f=parent-fork-hash) (-d=fork-data)<br>
+<br>
+参数说明：<br>
+owner-address：分支所有者的地址，与makeorigin命令中的owner参数一至。<br>
+fork-template-address：分支模板地址，由addnewtemplate命令输出的地址。<br>
+amount：转入TOKEN数，即抵押TOKEN数。<br>
+-f=parent-fork-hash：父分支HASH。<br>
+-d=fork-data：由makeorigin命令输出的数据，即输出参数hex的值。<br>
+<br>
+例：<br>
+命令：<br>
+sendfrom 1hr00vyf9kgk6m1xberqfq6jpxq1rhfbkmftg22ywph9sp41t5qznwstq 20c03ga3kkkp7tg5vm0t8vngn1h51vsw7e0qpfh3j103j8z89eayvw5j6 20000 -f=e96f1d8ec9bdc8e3b56a992f183d5c384603edabe655e4e839fdee9ec57b2abf -d=010000ffc06f585abf2a7bc59eeefd39e8e455e6abed0346385c3d182f996ab5e3c8bdc98e1d6fe900000000000000000000000000000000000000000000000000000000000000008a8001000000e10b74657374666f726b303031e20b74657374666f726b3030314301a400743ba40b000000a580c3c90100000000a664000000000000008700000000e821018e000df9e99c266a07ab762efb9a56edc388bd73a3f5010bdcb4539b103a2dffc9bf2a7bc59eeefd39e8e455e6abed0346385c3d182f996ab5e3c8bdc98e1d6fe98a0000000001000001c06f585a00000000000000000000000000000000000000000000000000000000000000000000000000018e000df9e99c266a07ab762efb9a56edc388bd73a3f5010bdcb4539b103a2dff00743ba40b00000000000000000000000b74657374666f726b303031000040a5738486cf019842b2a1a03202e1559efd3d5cd4544d9f024712f2bceb47b8640b7ac7f81cedf25cdb7fecd65cc68662483881b1c40c0365bb975c3116e0d803<br>
+<br>
+输出交易HASH：<br>
+5d6e1051cf9518edebad13dd96b1a2b5b0acef664bc7ac7252cc4c9da0da74fd<br>
+<br>
