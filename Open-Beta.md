@@ -1,4 +1,4 @@
-一、新节点接入bigbang网络的方法：<br>
+### 一、新节点接入bigbang网络的方法：<br>
 * 方法一：通过DNSeed接入bigbang网络，缺省情况程序中内置了多个DNSeed服务器地址，程序启动后会根据内置DNSeed地址，连接DNSeed服务器，从DNSeed服务器获得其它节点的地址列表，然后程序再与这些节点连接，从而接入bigbang网络；如果内置的DNSeed服务器不能正常使用，还可以在配置文件中添加可用DNSeed服务器地址，程序从可用DNSeed服务器中获取节点地址列表，然后连接节点接入bigbang网络。<br>
 添加DNSeed服务器地址配置参数的方法：在bigbang.conf配置文件中，添加dnseed参数，该参数包括DNSeed服务器的IP地址和端口号（IPV4的格式为：ip:port，IPV6的格式为：[ip]:port），如果没有配置端口，则使用缺省DNSeed服务器的端口，缺省端口为9906。<br>
 <br>
@@ -7,7 +7,7 @@
 添加连接节点地址的方法：在bigbang.conf配置文件中，添加addnode参数，该参数包括节点的IP地址和端口号（IPV4的格式为：ip:port，IPV6的格式为：[ip]:port），如果没有配置端口，则使用缺省端口号，缺省端口号为9901；可以在配置文件中添加多行该参数，每行为一个节点的地址和端口。<br>
 <br>
 
-二、测试方法：<br>
+### 二、测试方法：<br>
 1）下载程序并安装，配置好相关参数后，启动bigbang程序；<br>
 下载地址：https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0<br>
 * linux：解压后，直接运行程序即可启动，如果在后面带-debug参数，则会显示更多日志信息，如果带-daemon参数，则为后台运行。<br>
@@ -87,14 +87,14 @@ c）getbalance：查询交易后的余额，刚交易后，会显示未确认的
 注：命令的详细使用说明，可以使用：help 命令名，查看命令使用说明；<br>
 <br>
 
-三、测试问题上报方法：<br>
+### 三、测试问题上报方法：<br>
 1）将测试过程中发现的问题，提交到github的issues中；<br>
 2）每条issues需要简洁明了的描述问题的主题，并详细描述问题的相关内容，包括：测试环境，测试方法，问题现象等；<br>
 3）提问题者可以选择自已处理问题，也可以只提问题，由其它人员处理问题；<br>
 4）如果提交的代码是为解决某个issues中的问题，则在提交代码的commit中，需要添加issues的编号，编号前加#，如：#33，这样在issues可以查看到对应的commit，也可以在commit中查看到对应的issues问题；<br>
 <br>
 
-四、接入bigbang网络的节点配置<br>
+### 四、接入bigbang网络的节点配置<br>
 在用户目录下，即home目录下的用户目录，新建目录：.bigbang，并在该目录下新建配置文件bigbang.conf，在该配置文件中添加如下配置：<br>
 测试配置例子：<br>
 testnet<br>
