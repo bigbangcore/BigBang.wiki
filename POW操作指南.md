@@ -5,10 +5,11 @@
 ```
 
 ## 2. 运行可执行程序
-使用命令./bigbang makekeypair生成公私钥对，使用命令“.bigbang getpubkeyaddress $pubkey”获得钱包地址，备用
+使用命令./bigbang makekeypair生成两组公私钥对，使用命令“.bigbang getpubkeyaddress $pubkey”，通过其中一组密钥的公钥获得相应的公钥地址，备用
 * 注：windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同
 
 ```
+# 用作配置文件中cryptonightaddress参数得密钥对
 ./bigbang makekeypair
 {
     "privkey" : "514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b",
@@ -16,7 +17,16 @@
 }
 
 ./bigbang getpubkeyaddress 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f
- 15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28--------公钥地址
+ 15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28--------公钥地址，用作cryptonightaddress参数
+
+
+
+# 用作配置文件中cryptonightkey参数的密钥对
+./bigbang makekeypair
+{
+    "privkey" : "2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0",---私钥，用作cryptonightkey参数
+    "pubkey" : "e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541"
+}
 ```
 
 ## 3. 手动创建配置文件
@@ -27,7 +37,7 @@
 #公钥地址
 cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
 #私钥
-cryptonightkey=514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b
+cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
 listen4 
 #设置种子节点IP地址
 dnseed=18.138.93.175 
@@ -61,11 +71,19 @@ testnet：为测试网络参数，表示接入的是测试网络
 ### 5. 将私钥导入钱包，这样操作后才能使用钱包
 
 ```
-./bigbang importprivkey 514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b 123456
--14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f--------公钥
+./bigbang importprivkey 2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0 123456
+--e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541
+
+./bigbang getpubkeyaddress 514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b
+--17dkxs4sf4tytv2c85r7a27shwpp20z843n9d85evddpmqys5818k8exj
 
 ./bigbang listkey
 [
+    {
+        "key" : "e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541",
+        "version" : 1,
+        "locked" : true
+    },
     {
         "key" : "14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f",
         "version" : 1,
@@ -77,8 +95,8 @@ testnet：为测试网络参数，表示接入的是测试网络
 ### 6. POW挖矿
 
 ```
-./bigbang addnewtemplate mint '{"mint": "14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f", "spent": "15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28"}'
--20g01fmn3mwtg3vpfgvyg7bd0caa0aq2grsftr26mam18cmeftkxsesa8----挖矿模板地址
+./bigbang addnewtemplate mint '{"mint": "e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541", "spent": "15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28"}'
+-20g08xexyx0hakeg3sfa7ve6y3skpv19gt15mg3f784q6ejqp5a67xa7q----挖矿模板地址
 
 ```
 
@@ -86,7 +104,7 @@ testnet：为测试网络参数，表示接入的是测试网络
 
 ```
 
-./bigbang getbalance -a=20g01fmn3mwtg3vpfgvyg7bd0caa0aq2grsftr26mam18cmeftkxsesa8
+./bigbang getbalance -a=20g08xexyx0hakeg3sfa7ve6y3skpv19gt15mg3f784q6ejqp5a67xa7q
 
 ```
 
@@ -96,11 +114,11 @@ testnet：为测试网络参数，表示接入的是测试网络
 * ./bigbang unlockkey $pubkey $pwd
 
 eg：
-./bigbang unlockkey bd63f3bf38e75f3b11fee4533514fac853caa0e00bb481e703ad1d1e92eae95b 123456
-Unlock key successfully: bd63f3bf38e75f3b11fee4533514fac853caa0e00bb481e703ad1d1e92eae95b
+./bigbang unlockkey e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541 123456
+Unlock key successfully: e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541
 
 ./bigbang sendfrom $from $to $amount $fee
 eg:
-./bigbang sendfrom 20g01fmn3mwtg3vpfgvyg7bd0caa0aq2grsftr26mam18cmeftkxsesa8 20c03ddhd7j5345n1w31cq7aqes79hxw300jzye1pd741q48jh4rmtjfx 100 5
+./bigbang sendfrom 20g08xexyx0hakeg3sfa7ve6y3skpv19gt15mg3f784q6ejqp5a67xa7q 20c03ddhd7j5345n1w31cq7aqes79hxw300jzye1pd741q48jh4rmtjfx 100 5
 
 ```
