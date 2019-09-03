@@ -121,6 +121,7 @@ mpvsskey=<br>
 * cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，该参数可以不填写，则不参与POW挖矿，如果填写了该参数，则参与POW挖矿，配置方法参见“配置POW挖矿的参数”。（选填）<br>
 * mpvssaddress和mpvsskey：为DPOS挖矿的相关参数，该参数可以不填写，则不参与DPOS挖矿，如果填写了该参数，则参与DPOS挖矿，配置方法同POW相同。（选填）<br>
 <br>
+注：如果不采用dnseed方式接入网络，即采用直接连接节点方式，则需要将dnseed参数删除或注释，并添加addnode参数，该参数包括节点的IP和端口，可以添加多行该参数，即添加多个节点。<br>
 <br>
 1）配置POW挖矿的参数：<br>
 cryptonightaddress：该参数为奖励可花费的地址，花费奖励TOKEN需要使用该地址对应的私钥才可以花费；<br>
