@@ -29,7 +29,7 @@ addnode=18.138.93.175  #新加坡服务器节点
 }
 
 ./bigbang getpubkeyaddress 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f
--15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28--------公钥地址
+ 15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28--------公钥地址
 ```
 
 ## 3. 此时会在系统根目录下生成.bigbang文件夹，在.bigbang文件夹下新建bigbang.conf文件，添加配置项，如下：
@@ -57,7 +57,7 @@ testnet：为测试网络参数，表示接入的是测试网络
 
 ```
 ./bigbang getblockcount
--3209
+- 3209
 ```
 
 ### 5. 将私钥导入钱包，这样操作后才能使用钱包
