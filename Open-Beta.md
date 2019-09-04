@@ -130,7 +130,7 @@ cryptonightkey：挖矿私钥，用于矿工打包签名的私钥；<br>
 a）生成私钥、公钥、地址的方法：<br>
 运行bigbang -debug；<br>
 运行bigbang-cli；<br>
-输入命令makkeypair，则会输出私钥和公钥，保存这两个；<br>
+输入命令makekeypair，则会输出私钥和公钥，保存这两个；<br>
 输入命令getpubkeyaddress，把前面生成的公钥，即pubkey，作为参数执行该命令，可得到对应的地址，如：getpubkeyaddress 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583<br>
 <br>
 b）按照生成私钥、公钥、地址的方法，生成两组私钥及公钥和地址，将一组的地址填写到参数cryptonightaddress里，一组的私钥填写到参数cryptonightkey里；<br>
