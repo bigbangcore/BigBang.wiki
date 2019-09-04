@@ -161,7 +161,7 @@ sendfrom：生成交易，源地址为POW挖矿模板地址，目的地址可以
 ### 五、创建分支方法：<br>
 **1）makeorigin：创建分支数据，包括分支的相关参数。<br>**
 命令格式：<br>
-makeorigin <"prev"> <"owner"> <$amount$> <"name"> <"symbol"> <$reward$> <halvecycle> (-i|-noi*isolated*) (-p|-nop*private*) (-e|-noe*enclosed*)<br>
+makeorigin <"prev"> <"owner"> <$amount$> <"name"> <"symbol"> <$reward$> <"halvecycle"> (-i|-noi*isolated*) (-p|-nop*private*) (-e|-noe*enclosed*)<br>
 <br>
 参数说明：<br>
 prev：新分支前一块HASH，从该块之后分叉。（必填）<br>
