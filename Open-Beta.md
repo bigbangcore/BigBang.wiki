@@ -79,7 +79,6 @@ sendfrom：生成交易，源地址为POW挖矿模板地址，目的地址可以
 将bigbang程序拷贝一份，文件名为bigbang-cli，操作方法：<br>
 cp bigbang bigbang-cli<br>
 <br>
-注：配置方法请参见第四节接入bigbang网络的节点配置。<br>
 <br>
 2）再启动bigbang-cli程序，该程序为RPC客户端程序，用于操作RPC命令；<br>
 启动方法：bigbang-cli -rpcport=9904<br>
