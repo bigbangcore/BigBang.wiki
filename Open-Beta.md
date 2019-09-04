@@ -7,7 +7,68 @@
 添加连接节点地址的方法：在bigbang.conf配置文件中，添加addnode参数，该参数包括节点的IP地址和端口号（IPV4的格式为：ip:port，IPV6的格式为：[ip]:port），如果没有配置端口，则使用缺省端口号，缺省端口号为9901；可以在配置文件中添加多行该参数，每行为一个节点的地址和端口。<br>
 <br>
 
-### 二、测试方法：<br>
+### 二、接入bigbang网络的节点配置<br>
+在用户目录下，即home目录下的用户目录，新建目录：.bigbang，并在该目录下新建配置文件bigbang.conf，在该配置文件中添加如下配置：<br>
+测试配置例子：<br>
+testnet<br>
+listen4<br>
+statdata<br>
+dnseed=18.138.93.175<br>
+gateway=<br>
+cryptonightaddress=<br>
+cryptonightkey=<br>
+mpvssaddress=<br>
+mpvsskey=<br>
+<br>
+参数说明：<br>
+* testnet：为测试网络参数，表示接入的是测试网络（必填）；<br>
+* listen4：监控IPV4地址（必填）；<br>
+* statdata：统计数据开关，缺省为false，如果有此参数，则可以查询统计数据（选填）；<br>
+* dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175（必填）；<br>
+* gateway：指本节点的对外服务的地址，如果其它节点要连接本节点，是连接该地址；如果不填写该参数，则不对外提供服务；如果节点服务器在公网上（服务器上的IP就是公网IP），则填写本机IP地址；如果节点不在公网上，而是在内网，则需要填写节点对应的公网IP地址，并且需要在路由器上映射9903端口到本节点主机上；如果服务器为云服务器，可能公网IP不在服务器上，即服务器上是内网IP，则公网IP需要向云服务器营运商获取，该参数需要填写云服务器营运商分配的公网IP，如果云服务器营运商没有全部开放端口，还需要开通（或映射）9903端口。（选填）。注：如果不填写该参数，则需要删除该参数或注释该参数。<br>
+注：查询自已的公网IP的方法之一：在浏览器上打开ip138.com，找到“您的IP地址是"后面的为公网IP。<br>
+* cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，该参数可以不填写，则不参与POW挖矿，如果填写了该参数，则参与POW挖矿，配置方法参见“配置POW挖矿的参数”。（选填）<br>
+* mpvssaddress和mpvsskey：为DPOS挖矿的相关参数，该参数可以不填写，则不参与DPOS挖矿，如果填写了该参数，则参与DPOS挖矿，配置方法同POW相同。（选填）<br>
+<br>
+注：如果不采用dnseed方式接入网络，即采用直接连接节点方式，则需要将dnseed参数删除或注释，并添加addnode参数，该参数包括节点的IP和端口，可以添加多行该参数，即添加多个节点。<br>
+<br>
+1）配置POW挖矿的参数：<br>
+cryptonightaddress：该参数为奖励可花费的地址，花费奖励TOKEN需要使用该地址对应的私钥才可以花费；<br>
+cryptonightkey：挖矿私钥，用于矿工打包签名的私钥；<br>
+<br>
+a）生成私钥、公钥、地址的方法：<br>
+运行bigbang -debug；<br>
+运行bigbang-cli；<br>
+输入命令makekeypair，则会输出私钥和公钥，保存这两个；<br>
+输入命令getpubkeyaddress，把前面生成的公钥，即pubkey，作为参数执行该命令，可得到对应的地址，如：getpubkeyaddress 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583<br>
+<br>
+b）按照生成私钥、公钥、地址的方法，生成两组私钥及公钥和地址，将一组的地址填写到参数cryptonightaddress里，一组的私钥填写到参数cryptonightkey里；<br>
+<br>
+c）如果要在钱包中查询POW挖矿奖励的TOKEN，则需要在钱包中添加POW挖矿模板地址，添加命令及参数如下：<br>
+命令格式：addnewtemplate mint '{"mint": "挖矿公钥", "spent": "钱包地址"}' <br>
+参数说明：<br>
+      挖矿公钥：是cryptonightkey参数的私钥对应的公钥；<br>
+      钱包地址：与cryptonightaddress参数一至；<br>
+<br>
+d）如果要花费奖励TOKEN，则需要导入奖励的钱包地址，即参数cryptonightaddress的地址对应的私钥需要导入钱包，方法如下：<br>
+命令格式：importprivkey 私钥 设置密码<br>
+参数说明：<br>
+       私钥：参数cryptonightaddress的地址对应的私钥；<br>
+       设置密码：地址的加锁密码，在花费之前需要解锁地址，才可以花费，解锁地址时需要输入该密码；<br>
+<br>
+e）花费奖励TOKEN，需要先解锁钱包地址对应的公钥，即参数cryptonightaddress的地址对应的公钥，然后才可以使用sendfrom生成交易，而该命令的源地址为POW挖矿模板地址，方法如下：<br>
+listkey：查询钱包中的公钥<br>
+unlock：解锁公钥，如：unlock 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583 123<br>
+sendfrom：生成交易，源地址为POW挖矿模板地址，目的地址可以任意；<br>
+<br>
+<br>
+2）配置参数后，运行bigbang程序：<br>
+方法一：前端运行，命令：bigbang<br>
+方法二：后台运行，命令：bigbang -daemon<br>
+<br>
+
+
+### 三、测试方法：<br>
 1）下载程序并安装，配置好相关参数后，启动bigbang程序；<br>
 下载地址：https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0<br>
 * linux：解压后，直接运行程序即可启动，如果在后面带-debug参数，则会显示更多日志信息，如果带-daemon参数，则为后台运行。<br>
@@ -91,74 +152,7 @@ c）getbalance：查询交易后的余额，刚交易后，会显示未确认的
 注：命令的详细使用说明，可以使用：help 命令名，查看命令使用说明；<br>
 <br>
 
-### 三、测试问题上报方法：<br>
-1）将测试过程中发现的问题，提交到github的issues中；<br>
-2）每条issues需要简洁明了的描述问题的主题，并详细描述问题的相关内容，包括：测试环境，测试方法，问题现象等；<br>
-3）提问题者可以选择自已处理问题，也可以只提问题，由其它人员处理问题；<br>
-4）如果提交的代码是为解决某个issues中的问题，则在提交代码的commit中，需要添加issues的编号，编号前加#，如：#33，这样在issues可以查看到对应的commit，也可以在commit中查看到对应的issues问题；<br>
-<br>
-
-### 四、接入bigbang网络的节点配置<br>
-在用户目录下，即home目录下的用户目录，新建目录：.bigbang，并在该目录下新建配置文件bigbang.conf，在该配置文件中添加如下配置：<br>
-测试配置例子：<br>
-testnet<br>
-listen4<br>
-statdata<br>
-dnseed=18.138.93.175<br>
-gateway=<br>
-cryptonightaddress=<br>
-cryptonightkey=<br>
-mpvssaddress=<br>
-mpvsskey=<br>
-<br>
-参数说明：<br>
-* testnet：为测试网络参数，表示接入的是测试网络（必填）；<br>
-* listen4：监控IPV4地址（必填）；<br>
-* statdata：统计数据开关，缺省为false，如果有此参数，则可以查询统计数据（选填）；<br>
-* dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175（必填）；<br>
-* gateway：指本节点的对外服务的地址，如果其它节点要连接本节点，是连接该地址；如果不填写该参数，则不对外提供服务；如果节点服务器在公网上（服务器上的IP就是公网IP），则填写本机IP地址；如果节点不在公网上，而是在内网，则需要填写节点对应的公网IP地址，并且需要在路由器上映射9903端口到本节点主机上；如果服务器为云服务器，可能公网IP不在服务器上，即服务器上是内网IP，则公网IP需要向云服务器营运商获取，该参数需要填写云服务器营运商分配的公网IP，如果云服务器营运商没有全部开放端口，还需要开通（或映射）9903端口。（选填）。注：如果不填写该参数，则需要删除该参数或注释该参数。<br>
-注：查询自已的公网IP的方法之一：在浏览器上打开ip138.com，找到“您的IP地址是"后面的为公网IP。<br>
-* cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，该参数可以不填写，则不参与POW挖矿，如果填写了该参数，则参与POW挖矿，配置方法参见“配置POW挖矿的参数”。（选填）<br>
-* mpvssaddress和mpvsskey：为DPOS挖矿的相关参数，该参数可以不填写，则不参与DPOS挖矿，如果填写了该参数，则参与DPOS挖矿，配置方法同POW相同。（选填）<br>
-<br>
-注：如果不采用dnseed方式接入网络，即采用直接连接节点方式，则需要将dnseed参数删除或注释，并添加addnode参数，该参数包括节点的IP和端口，可以添加多行该参数，即添加多个节点。<br>
-<br>
-1）配置POW挖矿的参数：<br>
-cryptonightaddress：该参数为奖励可花费的地址，花费奖励TOKEN需要使用该地址对应的私钥才可以花费；<br>
-cryptonightkey：挖矿私钥，用于矿工打包签名的私钥；<br>
-<br>
-a）生成私钥、公钥、地址的方法：<br>
-运行bigbang -debug；<br>
-运行bigbang-cli；<br>
-输入命令makekeypair，则会输出私钥和公钥，保存这两个；<br>
-输入命令getpubkeyaddress，把前面生成的公钥，即pubkey，作为参数执行该命令，可得到对应的地址，如：getpubkeyaddress 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583<br>
-<br>
-b）按照生成私钥、公钥、地址的方法，生成两组私钥及公钥和地址，将一组的地址填写到参数cryptonightaddress里，一组的私钥填写到参数cryptonightkey里；<br>
-<br>
-c）如果要在钱包中查询POW挖矿奖励的TOKEN，则需要在钱包中添加POW挖矿模板地址，添加命令及参数如下：<br>
-命令格式：addnewtemplate mint '{"mint": "挖矿公钥", "spent": "钱包地址"}' <br>
-参数说明：<br>
-      挖矿公钥：是cryptonightkey参数的私钥对应的公钥；<br>
-      钱包地址：与cryptonightaddress参数一至；<br>
-<br>
-d）如果要花费奖励TOKEN，则需要导入奖励的钱包地址，即参数cryptonightaddress的地址对应的私钥需要导入钱包，方法如下：<br>
-命令格式：importprivkey 私钥 设置密码<br>
-参数说明：<br>
-       私钥：参数cryptonightaddress的地址对应的私钥；<br>
-       设置密码：地址的加锁密码，在花费之前需要解锁地址，才可以花费，解锁地址时需要输入该密码；<br>
-<br>
-e）花费奖励TOKEN，需要先解锁钱包地址对应的公钥，即参数cryptonightaddress的地址对应的公钥，然后才可以使用sendfrom生成交易，而该命令的源地址为POW挖矿模板地址，方法如下：<br>
-listkey：查询钱包中的公钥<br>
-unlock：解锁公钥，如：unlock 2389e7bf07c3af2aa27cab4e52781225614bfb11056232257de6bf7130331583 123<br>
-sendfrom：生成交易，源地址为POW挖矿模板地址，目的地址可以任意；<br>
-<br>
-<br>
-2）配置参数后，运行bigbang程序：<br>
-方法一：前端运行，命令：bigbang<br>
-方法二：后台运行，命令：bigbang -daemon<br>
-<br>
-
-### 五、创建分支方法：<br>
+### 四、创建分支方法：<br>
 **1）makeorigin：创建分支数据，包括分支的相关参数。<br>**
 命令格式：<br>
 makeorigin <"prev"> <"owner"> <$amount$> <"name"> <"symbol"> <$reward$> <"halvecycle"> (-i|-noi*isolated*) (-p|-nop*private*) (-e|-noe*enclosed*)<br>
@@ -223,4 +217,11 @@ sendfrom 1hr00vyf9kgk6m1xberqfq6jpxq1rhfbkmftg22ywph9sp41t5qznwstq 20c03ga3kkkp7
 <br>
 输出交易HASH：<br>
 5d6e1051cf9518edebad13dd96b1a2b5b0acef664bc7ac7252cc4c9da0da74fd<br>
+<br>
+
+### 五、测试问题上报方法：<br>
+1）将测试过程中发现的问题，提交到github的issues中；<br>
+2）每条issues需要简洁明了的描述问题的主题，并详细描述问题的相关内容，包括：测试环境，测试方法，问题现象等；<br>
+3）提问题者可以选择自已处理问题，也可以只提问题，由其它人员处理问题；<br>
+4）如果提交的代码是为解决某个issues中的问题，则在提交代码的commit中，需要添加issues的编号，编号前加#，如：#33，这样在issues可以查看到对应的commit，也可以在commit中查看到对应的issues问题；<br>
 <br>
