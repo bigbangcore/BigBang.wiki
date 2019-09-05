@@ -9,7 +9,7 @@
 * 注：windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同
 
 ```
-# 用作配置文件中cryptonightaddress参数得密钥对
+# 生成一对公钥与私钥，用作下方配置文件中cryptonightaddress参数得密钥对
 ./bigbang makekeypair
 {
     "privkey" : "514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b",
@@ -21,7 +21,7 @@
 
 
 
-# 用作配置文件中cryptonightkey参数的密钥对
+# 生成另一对公钥与私钥，用作下方配置文件中cryptonightkey参数的密钥对
 ./bigbang makekeypair
 {
     "privkey" : "2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0",---私钥，用作cryptonightkey参数
