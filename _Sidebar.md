@@ -1,9 +1,9 @@
 # Navigation
 
 ## Quick Start
- - [[source installation]]
+ - [[Source Installation]]
  - [[Take a tour of BigBang]]
- - [[POW操作指南]]
+ - [[PoW操作指南]]
 
 ## Reference
  - [[JSON RPC]]
