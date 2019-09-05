@@ -74,7 +74,7 @@ testnet：为测试网络参数，表示接入的是测试网络
 ./bigbang importprivkey 2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0 123456
 --e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541
 
-./bigbang.exe importprivkey 514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b 123456
+./bigbang importprivkey 514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b 123456
 --14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f
 
 ./bigbang listkey
