@@ -20,8 +20,6 @@
 ./bigbang getpubkeyaddress 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f
  15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28---公钥对应地址，用作cryptonightaddress参数
 
-
-
 # 再生成一对公钥与私钥，用作下方配置文件中cryptonightkey参数的密钥对
 ./bigbang makekeypair
 {
