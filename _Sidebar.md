@@ -13,4 +13,4 @@
 ## Collaborator
  - [[BigBang Open-source Style Guides]]
  - [[BigBang开源项目风格指南]]
- - [[Open Beta]]
+ - [[Common test command document]]
