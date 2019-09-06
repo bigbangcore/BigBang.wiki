@@ -9,6 +9,7 @@
  - [[JSON RPC]]
  - [[Command Line Tool]]
  - [[通用Tx vchData系列化定义]]
+ - [[出块奖励分布]]
 
 ## Collaborator
  - [[BigBang Open-source Style Guides]]
