@@ -206,6 +206,7 @@ bigbang -help
 ### Windows Build
   open Cygwin64 Terminal and compile
 ```shell
+git clone https://github.com/bigbangcore/BigBang.git
 cd Bigbang
 mkdir build
 cd build
