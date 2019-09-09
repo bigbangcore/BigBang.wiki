@@ -201,6 +201,7 @@ bigbang -help
  - libssl-devel 1.1.1c-1
  - make 4.2.1-2
  - python2 2.7.16-1
+ - git 2.21.0-1
 
 ### Windows Build
   open Cygwin64 Terminal and compile
