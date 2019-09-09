@@ -214,5 +214,5 @@ cd build
 cmake ..
 make bigbang
 cd src/bigbang
-./bigbang -help
+./bigbang help
 ```
