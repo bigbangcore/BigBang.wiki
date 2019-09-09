@@ -208,7 +208,7 @@ bigbang -help
 ```shell
 git clone https://github.com/bigbangcore/BigBang.git
 
-cd Bigbang
+cd BigBang
 mkdir build
 cd build
 cmake ..
