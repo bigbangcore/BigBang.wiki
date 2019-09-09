@@ -113,7 +113,7 @@ bigbang -help
 ```shell
 cd BigBang
 ./INSTALL.sh
-bigbang-help
+bigbang -help
 ```
 
 ## MacOSX
