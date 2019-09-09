@@ -1,8 +1,7 @@
 ## 1. 根据您的操作系统，下载相应版本的可执行程序
 
-```
 可执行程序下载地址：https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0
-```
+
 
 ## 2. 运行可执行程序
 使用命令./bigbang makekeypair生成两组公私钥对，使用命令“.bigbang getpubkeyaddress $pubkey”，通过其中一组密钥的公钥获得相应的公钥地址，备用
