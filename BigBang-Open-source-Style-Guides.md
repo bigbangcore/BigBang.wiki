@@ -69,7 +69,7 @@ Every new feature should be related to one development document. They are in the
     }
     ...
    ```
-### 头文件
+### Header File
  - The \#define guard，The format of the symbol name should be `<PATH>_<FILE>_H`, and the `<PATH>` is relative to `src`.
    For example, `src/common/template/delegate.h`：
    ```
