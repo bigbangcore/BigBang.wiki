@@ -4,19 +4,19 @@
  2） 可执行程序下载地址：https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0  
  3） windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同  
 
-## 2. 运行可执行程序，使用命令./bigbang makekeypair再额外生成两组密钥备用  
+## 2. 运行可执行程序，生成两组备用密钥  
 说明：  
  1） 用于DPOS出块模板创建和相应钱包的使用  
  2） 使用命令./bigbang makekeypair生成两组公私钥对，使用命令“.bigbang getpubkeyaddress $pubkey”，通过公钥获得相应的公钥地址
 ```
-密钥组一（花钱的）：
+密钥组一（花钱的，用于花费）：
 {
     "privkey" : "e7382046309d5a623bd87a75b666b088f53b8f86fa87a27d1aaafb5b174ca9f1",
     "pubkey" : "8e0594f219d5ffa30cc938fa9c26c76e0bfa3655fe91b67ee1b1891bee5dbb7f",
     "pubkeyaddress" : "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"
 }
 
-密钥组二（赚钱的）：
+密钥组二（赚钱的，用于挖矿）：
 {
     "privkey" : "57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d",
     "pubkey" : "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941",
@@ -37,10 +37,12 @@ listen4
 statdata
 # 填写DNSEED地址，如果没有DNSEED，需要填写addnode参数  
 dnseed=18.138.93.175
+
 # gateway默认不提供，则只能同步数据而不能对外提供服务
 # gateway=
 # 添加P2P节点地址，如果采用DNSEED方式，可以不用填写该参数
 # addnode=
+
 # POW挖矿参数：奖励花费地址（花钱的--公钥地址--钱包地址）
 cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
 # POW挖矿参数：POW挖矿打包签名的私钥（赚钱的--私钥）
