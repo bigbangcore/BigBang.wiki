@@ -55,6 +55,7 @@ mpvssaddress=1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
 mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 
 ```
+* 注意：如果在同一台主机上配置多个DPOS节点，需要每个节点的配置中port和rpcport参数不同
 
 ## 4. 完成配置后，重新启动程序，数据开始自动同步
 ## 5. 添加DPOS挖矿模板地址
@@ -69,11 +70,18 @@ mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 说明：用户向DPOS挖矿模板地址转入TOKEN即为投票，转入的源地址{$from}需要是DPOS挖矿模板地址中的owner参数对应的值  
 命令：sendfrom <DPOS挖矿模板地址中的owner参数>  <DPOS挖矿模板地址>  <投票TOKEN>
 示例：sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
+
+注意： 
+1) 节点需要配置DPOS挖矿参数，即mpvssaddress和mpvsskey，为了安全起见，这两参数应对应不同的私钥  
+2) 需要向DPOS挖矿参数对应的DPOS模板地址转入TOKEN，TOKEN转出方必须是mpvssaddress参数的值，接收方为DPOS挖矿模板地址  
+3) 转入的TOKEN数量，决定出块的权重，与总TOKEN数量的比值为权重，如果权重越大，则出DPOS块的机率就越大，如果权重较小，则出DPOS块的机率较小  
+4) 总TOKEN数量为链总共发行的TOKEN数，随块高增涨而增加，可根据TOKEN发布规则计算出某块高的总TOKEN数量  
+5) 第一阶段为POW出块，经过一定高度（公测过程中时长为7天，即过了7天（10080高度），实际正式上线后时常为3个月）之后，就可以出DPOS块（根据权重决定是否出DPOS块）  
 ```
 
 ## 7. Q&A  
 ```
-1) POW出块到多少高度，DPOS可以开始出块？  
+1) POW出块到多少高度，DPOS可以开始出块？这是基于什么原理设置的？    
 
 2) DPOS节点需要获得多少票才能获得出块权？   
 
