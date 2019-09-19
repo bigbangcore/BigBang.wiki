@@ -41,25 +41,34 @@ dnseed=18.138.93.175
 # gateway=
 # 添加P2P节点地址，如果采用DNSEED方式，可以不用填写该参数
 # addnode=
-# POW挖矿参数：奖励花费地址（花钱的--公钥地址）
+# POW挖矿参数：奖励花费地址（花钱的--公钥地址--钱包地址）
 cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
 # POW挖矿参数：POW挖矿打包签名的私钥（赚钱的--私钥）
 cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
-# DPOS挖矿参数：奖励花费地址
+# DPOS挖矿参数：奖励花费地址（花钱的--公钥地址--钱包地址）
 mpvssaddress=1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
-# DPOS挖矿参数：DPOS挖矿打包签名的私钥（即投票地址的私钥）
-mpvsskey=185wpmfwgh5v3qn82xv1pq8j5zpv8w8mtmph4r0mmp1kpxb59ha99drea
+# DPOS挖矿参数：DPOS挖矿打包签名的私钥（赚钱的--私钥）
+mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 
 ```
 
-* ### 参数说明：
+## 4. 完成配置后，重新启动程序，数据开始自动同步
+## 5. 添加DPOS挖矿模板地址
 ```
-cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，该参数不填写，则不参与POW挖矿，如果填写了该参数，则参与POW挖矿（选填）
-listen4：监控IPV4地址
-dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175（必填）
-gateway：指本节点对外提供服务的地址。如果节点服务器在公网上，则填写本机IP地址，如果是在内网，则需要填写节点对应的公网IP地址，并且
-需要在路由器上将地址映射到本机的9903端口上
-testnet：为测试网络参数，表示接入的是测试网络
+./bigbang addnewtemplate delegate '{"delegate": "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941", "owner": "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"}'
+-20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6----挖矿模板地址
+
 ```
 
-### 4. 完成配置后，重新启动程序，数据开始自动同步，可以通过下边命令获得区块高度
+## 6. 投票
+```
+说明：用户向DPOS挖矿模板地址转入TOKEN即为投票，转入的源地址{$from}需要是DPOS挖矿模板地址中的owner参数对应的值  
+命令：sendfrom <DPOS挖矿模板地址中的owner参数>  <DPOS挖矿模板地址>  <投票TOKEN>
+示例：sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
+```
+
+## 7. 说明
+1） POW出块到多少高度，DPOS可以开始出块？  
+2） DPOS节点需要获得多少多少票才能获得出块权？  
+3） DPOS出块权限与权重的关系是怎样的？  
+4） 为什么添加挖矿模板时需要两组密钥？  
