@@ -46,6 +46,7 @@ cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
 # POW挖矿参数：POW挖矿打包签名的私钥（赚钱的--私钥）
 cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
 # DPOS挖矿参数：奖励花费地址（花钱的--公钥地址--钱包地址）
+
 mpvssaddress=1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
 # DPOS挖矿参数：DPOS挖矿打包签名的私钥（赚钱的--私钥）
 mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
@@ -67,8 +68,15 @@ mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 示例：sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
 ```
 
-## 7. 说明
+## 7. Q&A
 1） POW出块到多少高度，DPOS可以开始出块？  
+答：  
+
 2） DPOS节点需要获得多少多少票才能获得出块权？  
+答：  
+
 3） DPOS出块权限与权重的关系是怎样的？  
+答：  
+
 4） 为什么添加挖矿模板时需要两组密钥？  
+答：  
