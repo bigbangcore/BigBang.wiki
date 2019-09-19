@@ -1,0 +1,1 @@
+1. 使用命令./bigbang makekeypair，生成四组密钥备用
