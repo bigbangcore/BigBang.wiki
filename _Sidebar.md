@@ -6,6 +6,8 @@
  - [[Take a tour of BigBang]]
  - [[POW操作指南]]
  - [[DPOS操作指南]]
+ - [[fork创建指南]]
+ - [[跨链交易]]
 
 ## Reference
  - [[JSON RPC]]
