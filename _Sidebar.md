@@ -4,8 +4,8 @@
  - [[Source Installation]]
  - [Executable Programs](https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0)
  - [[Take a tour of BigBang]]
- - [[POW操作指南]]
- - [[DPOS操作指南]]
+ - [[PoW操作指南]]
+ - [[DPoS操作指南]]
  - [[fork创建指南]]
  - [[跨链交易]]
 
