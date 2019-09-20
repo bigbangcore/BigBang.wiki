@@ -1,5 +1,7 @@
-## 先根据POW操作指南完成相关的操作，我们下边的操作将基于POW正常出块
-链接地址：https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97
+## 先根据[POW操作指南](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)完成相关的操作，我们下边的操作将基于POW正常出块
+
+* POW操作指南：https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97  
+* 可执行程序下载地址：https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0  
 
 ## 完成上边的操作后，我们拥有下边这些数据  
 ```
