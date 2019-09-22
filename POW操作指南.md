@@ -1,6 +1,7 @@
 ## 1. 根据您的操作系统，下载相应版本的可执行程序
 
-可执行程序下载地址：https://github.com/bigbangcore/BigBang/releases，选择最新版下载
+可执行程序下载地址（请选择最新版下载）：  
+https://github.com/bigbangcore/BigBang/releases
 
 
 ## 2. 运行可执行程序
