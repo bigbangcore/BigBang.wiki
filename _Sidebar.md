@@ -2,7 +2,7 @@
 
 ## Quick Start
  - [[Source Installation]]
- - [Executable Programs](https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0)
+ - [Executable Programs](https://github.com/bigbangcore/BigBang/releases)
  - [[Take a tour of BigBang]]
  - [[PoW操作指南]]
  - [[DPoS操作指南]]
