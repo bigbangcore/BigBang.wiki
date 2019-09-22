@@ -1,6 +1,6 @@
 ## 1. 根据您的操作系统，下载相应版本的可执行程序
 
-可执行程序下载地址：https://github.com/bigbangcore/BigBang/releases/tag/v0.2.0
+可执行程序下载地址：https://github.com/bigbangcore/BigBang/releases，选择最新版下载
 
 
 ## 2. 运行可执行程序
