@@ -2,7 +2,7 @@
 说明：  
  1） 由于DPOS出块需要在区块高度到达一定程度之后才开始，在这之前是由POW出块，所以POW出块是DPOS出块的前序  
  2） 可执行程序下载地址（请选择最新版下载）：  
-https://github.com/bigbangcore/BigBang/releases
+https://github.com/bigbangcore/BigBang/releases  
  3） windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同  
 
 ## 2. 运行可执行程序，生成两组备用密钥  
