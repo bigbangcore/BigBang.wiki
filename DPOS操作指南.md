@@ -20,8 +20,7 @@ https://github.com/bigbangcore/BigBang/releases
 密钥组二（赚钱的，用于挖矿）：
 {
     "privkey" : "57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d",
-    "pubkey" : "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941",
-    "pubkeyaddress" : "185wpmfwgh5v3qn82xv1pq8j5zpv8w8mtmph4r0mmp1kpxb59ha99drea"
+    "pubkey" : "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941"
 }
 
 ```
