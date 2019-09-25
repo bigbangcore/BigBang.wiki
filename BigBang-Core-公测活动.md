@@ -5,7 +5,7 @@
 
     1. 添加star：[https://github.com/bigbangcore/BigBang](https://github.com/bigbangcore/BigBang)
 
-    2. 按照模板创建[public gist](https://gist.github.com/)（模板：[https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md](https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md)），文件名为 **BigBang PublicTest V.md**
+    2. 按照模板创建[public gist](https://gist.github.com/)（模板：[https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md](https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md)），文件名为: **BigBang PublicTest V.md**
 
     3. 创建地址作为奖励接收地址 **(正式上线后，所有的奖励将发送的到这个地址，没有地址则收不到奖励）**
 
