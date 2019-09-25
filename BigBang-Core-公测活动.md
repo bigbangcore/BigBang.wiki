@@ -30,10 +30,10 @@
 #### **DPoS参与方式一：**  
 参与投票  将含有github用户名作为vchdata的投票txid，提交到gist  
 #### **DPoS参与方式二：**  
-创建节点给自己投票  将含有github用户名作为vchdata的投票txid，提交到gist  将exporttemple输出数据提交到gist
+创建节点给自己投票  将含有github用户名作为vchdata的投票txid，提交到gist  将exporttemple输出数据提交到gist  
+
 
 ### **创建分支**  **Fork Create**   
- 
 1.将含有github用户名作为vchdata的抵押交易的txid，提交到gist  
 2. 将分支id提交到gist
  
