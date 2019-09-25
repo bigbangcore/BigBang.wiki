@@ -9,7 +9,7 @@
 
    *  3、 创建地址作为奖励接收地址**（公链在正式上线后，所有的奖励将发送的到这个地址，没有地址则收不到奖励）**
 
-**参考资料:** BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
+   **参考资料:** BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
 
 # 活动一：全面测试奖励
 
