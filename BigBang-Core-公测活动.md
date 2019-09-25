@@ -32,6 +32,7 @@
 
 
 ### **3) 创建分支**  **Fork Create**   
+参考资料：[https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)   
   1. 将含有github用户名作为vchdata的抵押交易的txid，提交到gist  
   2. 将分支id提交到gist
  
