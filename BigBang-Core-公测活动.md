@@ -19,7 +19,7 @@
 
 ## **测试关卡：**   
 
-###  **1. PoW：**  
+###  **1) PoW：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
  
   1) 开始PoW，挖出矿后，将所得从模板地址转出到自己地址，并将交易信息（vchdata）设置 为自己的github用户名  
