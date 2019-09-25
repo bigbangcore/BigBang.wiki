@@ -25,10 +25,10 @@
 
 ###  **2) DPoS：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
-#### **DPoS参与方式一：**  
-参与投票  将含有github用户名作为vchdata的投票txid，提交到gist  
-#### **DPoS参与方式二：**  
-创建节点给自己投票  将含有github用户名作为vchdata的投票txid，提交到gist  将exporttemple输出数据提交到gist  
+  #### **DPoS参与方式一：**  
+  参与投票  将含有github用户名作为vchdata的投票txid，提交到gist  
+  #### **DPoS参与方式二：**  
+  创建节点给自己投票  将含有github用户名作为vchdata的投票txid，提交到gist  将exporttemple输出数据提交到gist  
 
 
 ### **3) 创建分支**  **Fork Create**   
