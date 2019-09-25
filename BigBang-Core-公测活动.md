@@ -72,6 +72,6 @@
 参与用户所得奖励，将在公链上线三个月之后，校验gist发放
  
 
-# 参考资料
+# Wiki文档
 
 BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
