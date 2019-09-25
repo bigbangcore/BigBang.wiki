@@ -1,14 +1,20 @@
-**公测周期：**30天（PoW 7天，DPoS 23天）
-**开始时间：**2019年9月25日
-**面向对象：****GitHub 2019年以前注册的技术用户**&BigBang粉丝（活动三）
-**活动报名：**
+- **公测周期：** 30天（PoW 7天，DPoS 23天）
+- **开始时间：** 2019年9月25日
+- **面向对象：** **GitHub 2019年以前注册的技术用户** & BigBang粉丝（活动三）
+- **活动报名：**
 1、 添加star：[https://github.com/bigbangcore/BigBang](https://github.com/bigbangcore/BigBang)
+
 2、 按照模板创建[public gist](https://gist.github.com/)（模板：[https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md](https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md)），文件名为 **BigBang PublicTest V.md**
+
 3、 创建地址作为奖励接收地址**（公链在正式上线后，所有的奖励将发送的到这个地址，没有地址则收不到奖励）**
-**参考资料：**BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
+
+**参考资料:** BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
+
 # 活动一：全面测试奖励
-面向用户：**注册时间在2019年以的GitHub用户**
-内容：按照以下要求进行测试并且更新gist，全部完成后，即可获得**50 BBC**奖励
+
+- 面向用户：**注册时间在2019年以的GitHub用户**
+
+- 内容：按照以下要求进行测试并且更新gist，全部完成后，即可获得**50 BBC**奖励
 
 | **活动测试点：**   | **操作要点：**   | 
 |:----|:----:|:----|:----:|
@@ -20,14 +26,21 @@
 | **雪花交易压力**  **Pressure Transaction**   | 1、创建新地址作为发送地址，给新地址打币，  2、使用新地址无间断连续发送3000笔金额为0.001的交易，到官方指定地址(1djq2fk8qs4ksarywzcfdxwrqw0hav93a0xdh7d5k1a2f4962xvy3n34g  )；交易内需要含有自己的github用户名作为vchdata  3、将发送地址与其十笔txid发送提交到gist   | 
 
 # 活动二：重大Bug提交采纳奖励
-面向用户：**注册时间在2019年以的GitHub用户**
-内容：测试的过程中，通过issue上报提交BUG，被采纳后，即可获得**300 BBC**奖励
-**采纳规则：**涉及到安全层面，影响系统正常运转的，按照先提先采纳原则，相同BUG按照时间先后进行采纳
+
+- 面向用户：**注册时间在2019年以的GitHub用户**
+- 内容：测试的过程中，通过issue上报提交BUG，被采纳后，即可获得**300 BBC**奖励
+- **采纳规则：** 涉及到安全层面，影响系统正常运转的，按照先提先采纳原则，相同BUG按照时间先后进行采纳
+
 # 活动三：节点竞选
+
 **面向全部用户，报名规则与技术用户相同**
+
 **在7天PoW 中挖矿所得前十的用户**，将瓜分 **5000 BBC** 奖励
+
 **在23天DPoS 中成功竞选到节点的用户**，将获得 **1000 BBC** 奖励
+
 # 奖励发放时间
+
 参与用户所得奖励，将在公链上线三个月之后，校验gist发放
  
 
