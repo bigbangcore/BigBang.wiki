@@ -17,7 +17,7 @@
 
 - 内容：按照以下要求进行测试并且更新gist，全部完成后，即可获得**50 BBC**奖励
 
-## **活动测试点：**   
+## **测试关卡：**   
 
 ###  **PoW：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
