@@ -1,4 +1,4 @@
-- **公测周期：** 30天（PoW 7天，DPoS 23天）
+- **公测周期：** 30天（CPoW 7天，EDPoS 23天）
 - **开始时间：** 2019年9月25日
 - **面向对象：** **注册时间在2019年以前的GitHub用户** & 非技术用户（[可参与活动三](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8#%E6%B4%BB%E5%8A%A8%E4%B8%89%E8%8A%82%E7%82%B9%E7%AB%9E%E9%80%89)）
 - **报名方式：**
@@ -17,17 +17,17 @@
 
 ## **测试关卡：**   
 
-###  **1) PoW：**  
+###  **1) CPoW：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
  
-  1. 开始PoW，挖出矿后，将所得从模板地址转出到自己地址，并将交易信息（vchdata）设置 为自己的github用户名  
+  1. 开始CPoW，挖出矿后，将所得从模板地址转出到自己地址，并将交易信息（vchdata）设置 为自己的github用户名  
   2. 提交刚才的交易的txid到gist
 
-###  **2) DPoS：**  
+###  **2) EDPoS：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
   #### **DPoS参与方式一：**  
   参与投票  将含有github用户名作为vchdata的投票交易txid，提交到gist  
-  #### **DPoS参与方式二：**  
+  #### **EDPoS参与方式二：**  
   创建节点给自己投票  将含有github用户名作为vchdata的投票交易txid，提交到gist  将exporttemple输出数据提交到gist  
 
 
