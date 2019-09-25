@@ -1,6 +1,6 @@
 - **公测周期：** 30天（PoW 7天，DPoS 23天）
 - **开始时间：** 2019年9月25日
-- **面向对象：** **GitHub 2019年以前注册的技术用户** & BigBang粉丝（活动三）
+- **面向对象：** **GitHub 2019年以前注册的技术用户** & BigBang粉丝（可参与活动三）
 - **报名方式：**
 
 1、 添加star：[https://github.com/bigbangcore/BigBang](https://github.com/bigbangcore/BigBang)
