@@ -26,22 +26,22 @@
 ###  **2) DPoS：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
   #### **DPoS参与方式一：**  
-  参与投票  将含有github用户名作为vchdata的投票txid，提交到gist  
+  参与投票  将含有github用户名作为vchdata的投票交易txid，提交到gist  
   #### **DPoS参与方式二：**  
-  创建节点给自己投票  将含有github用户名作为vchdata的投票txid，提交到gist  将exporttemple输出数据提交到gist  
+  创建节点给自己投票  将含有github用户名作为vchdata的投票交易txid，提交到gist  将exporttemple输出数据提交到gist  
 
 
 ### **3) 创建分支**  **Fork Create**   
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)   
-  1. 将含有github用户名作为vchdata的抵押交易的txid，提交到gist  
-  2. 将分支id提交到gist
+  1. 创建一个分支，自定义支链币种数量
+  2. 将含有github用户名作为vchdata的抵押交易的txid，提交到gist
+  3. 将分支id提交到gist
  
 ### **4) 跨分支交易**  **Fork Transaction**   
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
 
-  1. 创建一个分支，自定义支链币种数量  
-  2. 与官方创建的分支进行跨链交易，交易内需要含有自己的github用户名作为vchdata  
-  3. 提交txid到gist
+  1. 用已创建的分支与官方创建的分支进行跨链交易，交易内需要含有自己的github用户名作为vchdata
+  2. 提交txid到gist
  
 ### **5) 从多签地址转出**  **Multi-sign**
 
