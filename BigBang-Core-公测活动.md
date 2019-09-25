@@ -1,6 +1,6 @@
 - **公测周期：** 30天（PoW 7天，DPoS 23天）
 - **开始时间：** 2019年9月25日
-- **面向对象：** **注册时间在2019年以前的GitHub用户** & BigBang粉丝（[可参与活动三](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8#%E6%B4%BB%E5%8A%A8%E4%B8%89%E8%8A%82%E7%82%B9%E7%AB%9E%E9%80%89)）
+- **面向对象：** **注册时间在2019年以前的GitHub用户** & 非技术用户（[可参与活动三](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8#%E6%B4%BB%E5%8A%A8%E4%B8%89%E8%8A%82%E7%82%B9%E7%AB%9E%E9%80%89)）
 - **报名方式：**
 
     1. 将BigBang Core 标记 Star，项目地址：[https://github.com/bigbangcore/BigBang](https://github.com/bigbangcore/BigBang)
