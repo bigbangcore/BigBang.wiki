@@ -3,11 +3,11 @@
 - **面向对象：** **GitHub 2019年以前注册的技术用户** & BigBang粉丝（可参与活动三）
 - **报名方式：**
 
-   *  1. 添加star：[https://github.com/bigbangcore/BigBang](https://github.com/bigbangcore/BigBang)
+   * 1. 添加star：[https://github.com/bigbangcore/BigBang](https://github.com/bigbangcore/BigBang)
 
-   *  2. 按照模板创建[public gist](https://gist.github.com/)（模板：[https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md](https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md)），文件名为 **BigBang PublicTest V.md**
+   * 2. 按照模板创建[public gist](https://gist.github.com/)（模板：[https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md](https://gist.github.com/ponyhou/dd0f7d14029f9258f70aff3eafa779e5#file-bigbang-publictest-v-md)），文件名为 **BigBang PublicTest V.md**
 
-   *  3. 创建地址作为奖励接收地址 **(正式上线后，所有的奖励将发送的到这个地址，没有地址则收不到奖励）**
+   * 3. 创建地址作为奖励接收地址 **(正式上线后，所有的奖励将发送的到这个地址，没有地址则收不到奖励）**
 
    **参考资料:** BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
 
@@ -22,10 +22,10 @@
 ###  **1) PoW：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
  
-  1) 开始PoW，挖出矿后，将所得从模板地址转出到自己地址，并将交易信息（vchdata）设置 为自己的github用户名  
-  2) 提交刚才的交易的txid到gist
+  1. 开始PoW，挖出矿后，将所得从模板地址转出到自己地址，并将交易信息（vchdata）设置 为自己的github用户名  
+  2. 提交刚才的交易的txid到gist
 
-###  **2. DPoS：**  
+###  **2) DPoS：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
 #### **DPoS参与方式一：**  
 参与投票  将含有github用户名作为vchdata的投票txid，提交到gist  
@@ -33,27 +33,27 @@
 创建节点给自己投票  将含有github用户名作为vchdata的投票txid，提交到gist  将exporttemple输出数据提交到gist  
 
 
-### **3. 创建分支**  **Fork Create**   
-  1) 将含有github用户名作为vchdata的抵押交易的txid，提交到gist  
-  2) 将分支id提交到gist
+### **3) 创建分支**  **Fork Create**   
+  1. 将含有github用户名作为vchdata的抵押交易的txid，提交到gist  
+  2. 将分支id提交到gist
  
-### **4. 跨分支交易**  **Fork Transaction**   
+### **4) 跨分支交易**  **Fork Transaction**   
 
-  1) 创建一个分支，自定义支链币种数量  
-  2) 与官方创建的分支进行跨链交易，交易内需要含有自己的github用户名作为vchdata  
-  3) 提交txid到gist
+  1. 创建一个分支，自定义支链币种数量  
+  2. 与官方创建的分支进行跨链交易，交易内需要含有自己的github用户名作为vchdata  
+  3. 提交txid到gist
  
-### **5. 从多签地址转出**  **Multi-sign**
+### **5) 从多签地址转出**  **Multi-sign**
 
-  1) 从多签地址转出一笔交易到官方指定地址(1ee994b2m1pfhemdngxryt9pc3r50wf0xf07ap0khe7fjh91zm29vg62a  )，交易内需要含有自己的github用户名作为vchdata  
+  1. 从多签地址转出一笔交易到官方指定地址(1ee994b2m1pfhemdngxryt9pc3r50wf0xf07ap0khe7fjh91zm29vg62a  )，交易内需要含有自己的github用户名作为vchdata  
 
-  2) 提交txid到gist
+  2. 提交txid到gist
 
-### **6. 雪花交易压力**  **Pressure Transaction**
+### **6) 雪花交易压力**  **Pressure Transaction**
 
-  1) 创建新地址作为发送地址，给新地址打币。
-  2) 使用新地址无间断连续发送3000笔金额为0.001的交易，到官方指定地址(1djq2fk8qs4ksarywzcfdxwrqw0hav93a0xdh7d5k1a2f4962xvy3n34g  )；交易内需要含有自己的github用户名作为vchdata  
-  3) 将发送地址与其十笔txid发送提交到gist 
+  1. 创建新地址作为发送地址，给新地址打币。
+  2. 使用新地址无间断连续发送3000笔金额为0.001的交易，到官方指定地址(1djq2fk8qs4ksarywzcfdxwrqw0hav93a0xdh7d5k1a2f4962xvy3n34g  )；交易内需要含有自己的github用户名作为vchdata  
+  3. 将发送地址与其十笔txid发送提交到gist 
 
 # 活动二：重大Bug提交采纳奖励
 
