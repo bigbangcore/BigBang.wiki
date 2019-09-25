@@ -76,4 +76,4 @@
 
 # Wiki文档
 
-BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
+BigBang Core wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
