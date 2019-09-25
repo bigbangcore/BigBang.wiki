@@ -1,8 +1,5 @@
 # Navigation
 
-## BigBangCore 公测活动
- - [[BigBang Core 公测活动]]
-
 ## Quick Start
  - [[Source Installation]]
  - [Executable Programs](https://github.com/bigbangcore/BigBang/releases)
