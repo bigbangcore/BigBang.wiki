@@ -19,3 +19,4 @@
  - [[BigBang Open-source Style Guides]]
  - [[BigBang开源项目风格指南]]
  - [[Common Test Command Document]]
+ - [[BigBang Core 公测活动]]
