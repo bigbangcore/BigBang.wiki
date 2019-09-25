@@ -37,6 +37,7 @@
   2. 将分支id提交到gist
  
 ### **4) 跨分支交易**  **Fork Transaction**   
+参考资料：[https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
 
   1. 创建一个分支，自定义支链币种数量  
   2. 与官方创建的分支进行跨链交易，交易内需要含有自己的github用户名作为vchdata  
