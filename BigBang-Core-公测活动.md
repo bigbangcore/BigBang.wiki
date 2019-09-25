@@ -9,8 +9,6 @@
 
     3. 创建地址作为奖励接收地址 **(正式上线后，所有的奖励将发送的到这个地址，没有地址则收不到奖励）**
 
-   **参考资料:** BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
-
 # 活动一：测试通关奖励
 
 - 面向用户：**注册时间在2019年以的GitHub用户**
@@ -74,3 +72,6 @@
 参与用户所得奖励，将在公链上线三个月之后，校验gist发放
  
 
+# 参考资料
+
+BigBangCore wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
