@@ -20,39 +20,39 @@
 ###  **1) CPoW：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
  
-  1. 开始CPoW，挖出矿后，将所得从模板地址转出到自己地址，并将交易信息（vchdata）设置 为自己的github用户名  
+  1. 开始CPoW，挖出矿后，将所得从模板地址转出到自己地址，并将交易信息（vchdata，需要转成16进制发送）设置 为自己的github用户名  
   2. 提交刚才的交易的txid到gist
 
 ###  **2) EDPoS：**  
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)   
   #### **DPoS参与方式一：**  
-  参与投票  将含有github用户名作为vchdata的投票交易txid，提交到gist  
+  参与投票  将含有github用户名作为vchdata（需要转成16进制发送）的投票交易txid，提交到gist  
   #### **EDPoS参与方式二：**  
-  创建节点给自己投票  将含有github用户名作为vchdata的投票交易txid，提交到gist  将exporttemple输出数据提交到gist  
+  创建节点给自己投票  将含有github用户名作为vchdata（需要转成16进制发送）的投票交易txid，提交到gist  将exporttemple输出数据提交到gist  
 
 
 ### **3) 创建分支**  **Fork Create**   
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)   
   1. 创建一个分支，自定义支链币种数量
-  2. 将含有github用户名作为vchdata的抵押交易的txid，提交到gist
+  2. 将含有github用户名作为vchdata（需要转成16进制发送）的抵押交易的txid，提交到gist
   3. 将分支id提交到gist
  
 ### **4) 跨分支交易**  **Fork Transaction**   
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
 
-  1. 用已创建的分支与官方创建的分支进行跨链交易，交易内需要含有自己的github用户名作为vchdata
+  1. 用已创建的分支与官方创建的分支进行跨链交易，交易内需要含有自己的github用户名作为vchdata（需要转成16进制发送）
   2. 提交txid到gist
  
 ### **5) 从多签地址转出**  **Multi-sign**
 
-  1. 从多签地址转出一笔交易到官方指定地址(1ee994b2m1pfhemdngxryt9pc3r50wf0xf07ap0khe7fjh91zm29vg62a  )，交易内需要含有自己的github用户名作为vchdata  
+  1. 从多签地址转出一笔交易到官方指定地址(1ee994b2m1pfhemdngxryt9pc3r50wf0xf07ap0khe7fjh91zm29vg62a)，交易内需要含有自己的github用户名作为vchdata（需要转成16进制发送）  
 
   2. 提交txid到gist
 
 ### **6) 雪花交易压力**  **Pressure Transaction**
 
   1. 创建新地址作为发送地址，给新地址打币。
-  2. 使用新地址无间断连续发送3000笔金额为0.001的交易，到官方指定地址(1djq2fk8qs4ksarywzcfdxwrqw0hav93a0xdh7d5k1a2f4962xvy3n34g  )；交易内需要含有自己的github用户名作为vchdata  
+  2. 使用新地址无间断连续发送3000笔金额为0.001的交易，到官方指定地址(1djq2fk8qs4ksarywzcfdxwrqw0hav93a0xdh7d5k1a2f4962xvy3n34g)；交易内需要含有自己的github用户名作为vchdata(需要转成16进制发送)  
   3. 将发送地址与其十笔txid发送提交到gist 
 
 # 活动二：重大Bug提交采纳奖励
