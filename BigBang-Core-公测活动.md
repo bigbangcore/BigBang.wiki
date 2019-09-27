@@ -77,3 +77,4 @@
 # Wiki文档
 
 BigBang Core wiki  [https://github.com/bigbangcore/BigBang/wiki](https://github.com/bigbangcore/BigBang/wiki)
+JSON RPC [https://github.com/bigbangcore/BigBang/wiki/JSON-RPC]
