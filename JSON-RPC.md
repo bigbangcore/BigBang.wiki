@@ -1647,7 +1647,7 @@ Returns transaction id
  $amount$                               (double, required) amount
  $txfee$                                (double, optional) transaction fee
  -f="fork"                              (string, optional) fork hash
- -d="data"                              (string, optional) output data
+ -d="data"                              (string, optional) output data,hexadecimal data Only or start with "msg:"
  -sm="sign_m"                           (string, optional) exchange sign m
  -ss="sign_s"                           (string, optional) exchange sign s
 ```
@@ -1660,7 +1660,7 @@ Returns transaction id
    "amount": 0.0,                       (double, required) amount
    "txfee": 0.0,                        (double, optional) transaction fee
    "fork": "",                          (string, optional) fork hash
-   "data": "",                          (string, optional) output data
+   "data": "",                          (string, optional) output data,hexadecimal data Only or start with "msg:"
    "sign_m": "",                        (string, optional) exchange sign m
    "sign_s": ""                         (string, optional) exchange sign s
  }
