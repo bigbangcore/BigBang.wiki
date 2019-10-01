@@ -41,6 +41,20 @@
 参考资料：[https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
 
   1. 用已创建的分支与官方创建的分支进行跨链交易，交易内需要含有自己的github用户名作为vchdata（需要转成16进制发送）
+**json
+官方分支
+{
+        "fork" : "3e17a65f2d1c817bb11ecf32d0dde01195964ed573756770d801ad3f2b423879",
+        "name" : "first-fork",
+        "symbol" : "first-fork",
+        "amount" : 200000.000000,
+        "reward" : 20000.000000,
+        "halvecycle" : 10080,
+        "isolated" : true,
+        "private" : false,
+        "enclosed" : false,
+        "owner" : "1j6x8vdkkbnxe8qwjggfan9c8m8zhmez7gm3pznsqxgch3eyrwxby8eda"
+    }
   2. 提交txid到gist
  
 ### **5) 从多签地址转出**  **Multi-sign**
