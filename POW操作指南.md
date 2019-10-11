@@ -51,7 +51,7 @@ testnet
 
 * ### 参数说明：
 ```
-cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，该参数不填写，则不参与POW挖矿，如果填写了该参数，则参与POW挖矿（选填）
+cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，不需要挖矿则在前面加#号注释
 listen4：监控IPV4地址
 dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175（必填）
 gateway：指本节点对外提供服务的地址。如果节点服务器在公网上，则填写本机IP地址，如果是在内网，则需要填写节点对应的公网IP地址，并且
