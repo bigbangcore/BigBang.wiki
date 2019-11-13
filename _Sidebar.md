@@ -1,6 +1,6 @@
 # Navigation
 
-## Quick Start11111
+## Quick Start
  - [[Source Installation]]
  - [Executable Programs](https://github.com/bigbangcore/BigBang/releases)
  - [[Take a tour of BigBang]]
