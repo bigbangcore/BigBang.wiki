@@ -124,4 +124,4 @@ If your profile is in the same directory as the executable program,you should st
 
 View Your Rewards
 ----------------------------------------------------------------------------------------------
-You can log in to http://18.139.37.48, select worker statistics, and then enter your wallet address, your can view the data of rewards.
+You can click [here](http://18.139.37.48) log in to the [pool](http://18.139.37.48), select **worker statistics**, and then enter your wallet address, your can view the data of rewards.
