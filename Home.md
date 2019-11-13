@@ -8,4 +8,4 @@ BigBang Wiki contains **Quick Start**, **Reference** and **Workflow** parts. The
  - Quick Start: [[Take a tour of BigBang]]
  - Collaborator: Create an [issue](https://github.com/bigbangcore/BigBang/issues), or contribute code by complying with [[BigBang Open source Style Guides]] or [[Bigbang开源项目风格指南]]
 
-[[English](https://github.com/bigbangcore/BigBang/wiki)] | [[中文]]
+[[English](https://github.com/bigbangcore/BigBang/wiki)] | [[中文](https://github.com/bigbangcore/BigBang/wiki/%E9%A6%96%E9%A1%B5)]
