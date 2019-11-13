@@ -1,4 +1,4 @@
-# English Document
+# English Doc
 
 ## Quick Start
  - [Source Installation](https://github.com/bigbangcore/BigBang/wiki/Source-Installation)
