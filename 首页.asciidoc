@@ -1,0 +1,11 @@
+# 欢迎来到BigBang
+BigBang是一个可无限分支、高性能的区块链系统。“无限分支”能在链上提供无限扩展，“高性能”表示一笔交易从创建到打包可在两秒内完成。
+  
+BigBang Wiki 包含 **操作指南**、**参考资料** 和 **工作流程** 等部分，这些文档将帮助您更好的融入到BigBang的世界之中。
+
+ - BigBang 官网： https://www.bigbangcore.com
+ - BigBang 白皮书： https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper.pdf
+ - 操作指南： [[BigBang操作指南]]
+ - 意见反馈： 欢迎向我们的项目提交issue [issue](https://github.com/bigbangcore/BigBang/issues)，或者在遵守 [[BigBang Open source Style Guides]] 或 [[Bigbang开源项目风格指南]]的情况下向我们的开源项目贡献代码
+
+[[English](https://github.com/bigbangcore/BigBang/wiki)] | [[中文]]
