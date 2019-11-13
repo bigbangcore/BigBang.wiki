@@ -8,6 +8,7 @@
  - [DPoS Guide](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
  - [Create Forks](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)
  - [Exchange Tokens Between Two Chains](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
+ - [Mining Guide]
 
 ## Reference
  - [[JSON RPC]]
@@ -32,6 +33,7 @@
  - [DPoS操作指南](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
  - [fork创建指南](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)
  - [跨链交易](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
+ - [挖矿指南]
 
 ## 参考资料
  - [[JSON RPC]]
