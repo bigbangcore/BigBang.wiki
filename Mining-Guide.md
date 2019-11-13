@@ -5,11 +5,11 @@ XMRig is a high performance RandomX and CryptoNight miner，and his is the **CPU
 Minimum Requirements  
 ----------------------------------------------------------------------------------------------
 ```
-* System:ubuntu 16.04  
-* CPU:Inter core i3  
-* Memory:4GB  
-* Hard disk:20G  
-* Bandwidth:200Kbps  
+System:ubuntu 16.04  
+CPU:Inter core i3  
+Memory:4GB  
+Hard disk:20G  
+Bandwidth:200Kbps  
 ```
 
 Source Code  
