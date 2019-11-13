@@ -1,3 +1,4 @@
+```
 {
     "autosave": false,
     "background": false,
@@ -17,11 +18,11 @@
             "url": "18.139.37.48:3333",//this is the pool address you will connect to
             "user": "1jtacnnqtrmm6g7n0tphyjrqp0rkapvr49m2qwhx8kt6x8c83mh2c19ds",//this is your wallet address
             "pass": "x",
-            "rig-id": "chasanbu",
+            "rig-id": "your name",//this is your name
             "nicehash": true,
             "keepalive": true,
             "enabled": true,
-            "tls": false,
+            "tls": false,//if you use the port 9999,you should set it as ture,SSL support
             "tls-fingerprint": null
         }
     ],
@@ -32,3 +33,4 @@
         "worker-id": null
     }
 }
+```
