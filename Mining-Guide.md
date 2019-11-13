@@ -24,11 +24,11 @@ make
 
 Executable Programe Download  
 ----------------------------------------------------------------------------------------------
-address:https://github.com/xmrig/xmrig/releases  
+address:https://github.com/bigbangcore/miner/releases  
 
 Modify Your Configuration File  
 ----------------------------------------------------------------------------------------------
-The preferred way to configure the miner is the [JSON config file](config.json) as it is more flexible and human friendly. The command line interface does not cover all features, such as mining profiles for different algorithms. Important options can be changed during runtime without miner restart by editing the config file or executing API calls.The contents of the config file are as follows:
+The preferred way to start mining is to use the configuration file [JSON config file] (config. JSON), which is more flexible and user-friendly. Although you can start a program using the command line,but it does not cover all features. For example, setting configuration files for different algorithms, and important options can be completed by modifying the configuration files or executing API calls during program running without restarting miner. The contents of the configuration file are as follows:
 ```
 {
     "autosave": false,
