@@ -14,8 +14,10 @@ Minimum Requirements
 
 Source Code  
 ----------------------------------------------------------------------------------------------
+```
 address:https://github.com/bigbangcore/miner  
 download:git clone https://github.com/bigbangcore/miner.git  
+```
 
 # build
 ```
