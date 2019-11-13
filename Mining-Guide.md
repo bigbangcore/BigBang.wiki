@@ -4,11 +4,13 @@ XMRig is a high performance RandomX and CryptoNight miner，and his is the **CPU
 
 Minimum Requirements  
 ----------------------------------------------------------------------------------------------
+```
 * System:ubuntu 16.04  
 * CPU:Inter core i3  
 * Memory:4GB  
 * Hard disk:20G  
 * Bandwidth:200Kbps  
+```
 
 Source Code  
 ----------------------------------------------------------------------------------------------
@@ -16,15 +18,19 @@ address:https://github.com/bigbangcore/miner
 download:git clone https://github.com/bigbangcore/miner.git  
 
 # build
+```
 sudo apt-get install git build-essential cmake libuv1-dev libssl-dev libhwloc-dev  
 git clone https://github.com/bigbangcore/miner.git  
 cd xmrig && mkdir build && cd build  
 cmake ..  
 make  
+```
 
 Executable Programe Download  
 ----------------------------------------------------------------------------------------------
+```
 address:https://github.com/bigbangcore/miner/releases  
+```
 
 Modify Your Configuration File  
 ----------------------------------------------------------------------------------------------
@@ -120,7 +126,9 @@ Options
 Start Work  
 ----------------------------------------------------------------------------------------------
 If your profile is in the same directory as the executable program,you should start work like this:
+```
 ./xmrig -c config.json
+```
 
 View Your Rewards
 ----------------------------------------------------------------------------------------------
