@@ -52,7 +52,7 @@ cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
 listen4   
 #Set dnseed IP address  
 dnseed=18.138.93.175   
-#You can do not provide the IP address of gateway,in this case, you can only synchronize data and can not provide external services  
+#By default, the IP address of the gateway can not be provided. At this time, only data can be synchronized, and external services cannot be provided  
 #gateway=127.0.0.1   
 #use test net,do not set this parameter in real environment  
 #testnet  
