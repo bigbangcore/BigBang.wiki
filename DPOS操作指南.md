@@ -25,7 +25,7 @@ https://github.com/bigbangcore/BigBang/releases
 
 ```
 
-## 3. 手动修改POW中使用到得那个配置文件
+## 3. 手动修改POW中使用到的那个配置文件
 * 在前面的[POW操作指南](https://github.com/bigbangcore/BigBang/wiki/POW操作指南)中有过对配置文件bigbang.conf的描述，我们将其修改如下：
 
 ```
