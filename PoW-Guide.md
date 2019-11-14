@@ -11,7 +11,7 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 
 **NOTE:** In the windows operating system,when executing the program in your current directory, please change the **". /bigbang"** command to **"bigbang"**. Same below.
 
-# Generate the first key pair
+### Generate the first key pair
 ```
 ./bigbang makekeypair
 {
@@ -20,7 +20,7 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 }
 ```
 
-# Get the corresponding address of the public key just generated
+### Get the corresponding address of the public key just generated
 
 ```
 ./bigbang getpubkeyaddress 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f
@@ -28,7 +28,7 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 
 ```
 
-# Generate the second key pair
+### Generate the second key pair
 
 ```
 ./bigbang makekeypair
@@ -61,7 +61,7 @@ dnseed=18.138.93.175
 #addnode=xxx.xxx.xxx.xxx  
 ```
 
-* ### Parameter description:
+### Parameter description:
 
 ```
 cryptonightaddress and cryptonightkey: They are the related parameters of POW. If you don't do POW mining, add "#" in front of them  
@@ -72,7 +72,7 @@ testnet:if you set this parameter,it indicates that you will access the test net
 
 ```
 
-### 4. After the configuration is completed,restart the program,and the data starts to automatically synchronize.You can get the block height through the following command.  
+## 4. After the configuration is completed,restart the program,and the data starts to automatically synchronize.You can get the block height through the following command.  
 
 ```
 ./bigbang getblockcount  
@@ -80,7 +80,7 @@ testnet:if you set this parameter,it indicates that you will access the test net
 
 ```
 
-### 5. Import the private key into your wallet so that it can be used
+## 5. Import the private key into your wallet so that it can be used
 
 ```
 ./bigbang importprivkey 2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0 123456
@@ -104,7 +104,7 @@ testnet:if you set this parameter,it indicates that you will access the test net
 ]
 ```
 
-### 6. Import POW mining template into Wallet
+## 6. Import POW mining template into Wallet
 
 ```
 ./bigbang addnewtemplate mint '{"mint": "e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541", "spent": "15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28"}'
@@ -112,14 +112,14 @@ testnet:if you set this parameter,it indicates that you will access the test net
 
 ```
 
-### 7. Query token rewards through the mining template address
+## 7. Query token rewards through the mining template address
 
 ```
 ./bigbang getbalance -a=20g08xexyx0hakeg3sfa7ve6y3skpv19gt15mg3f784q6ejqp5a67xa7q
 
 ```
 
-### 8. Transfer operation (spend tokens,need to unlock the wallet)
+## 8. Transfer operation (spend tokens,need to unlock the wallet)
 
 ```
 ./bigbang unlockkey $pubkey $pwd
