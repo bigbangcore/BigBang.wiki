@@ -1,4 +1,4 @@
-## 1. Download the appropriate version of the executable for your operating system
+## 1. Download the latest version of the executable for your operating system
 
 ```
 Download address of executable program (please select the latest version to download):  
@@ -6,8 +6,8 @@ https://github.com/bigbangcore/BigBang/releases
 ```
 
 
-## 2. Run the executable programe
-Use the command **"./bigbang makekeypair"** to generate two groups of public-private key pairs, and use the command **"./bigbang getpubkeyaddress $pubkey"** to obtain the corresponding public key address through the public key of one group of these keys.We will use them later.  
+## 2. Run the executable program
+Use the command **"./bigbang makekeypair"** to generate two groups of public-private key pairs, and use the command **"./bigbang getpubkeyaddress $pubkey"** to obtain the corresponding public key address through the public key of one group of these keys that we will use them later.  
 
 **NOTE:** In the windows operating system,when executing the program in your current directory, please change the **". /bigbang"** command to **"bigbang"**. Same below.
 
@@ -65,7 +65,7 @@ dnseed=18.138.93.175
 
 ```
 cryptonightaddress and cryptonightkey: They are the related parameters of POW. If you don't do POW mining, add "#" in front of them  
-listen4: Monitor IPv4 address  
+listen4: listen IPv4 address  
 dnseed: Address of dnseed server,IP of dnseed server in this test is 18.138.93.175 (required)  
 gateway:Refers to the address of the external service provided by this node.If the node server is on the public network, fill in the local IP address.if it is on the internal network,fill in the corresponding public IP address of the node,and the IP address needs to be mapped on the router to the 9903 port on the local machine  
 testnet:if you set this parameter,it indicates that you will access the test network  
