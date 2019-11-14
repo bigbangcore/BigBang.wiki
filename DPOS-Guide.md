@@ -1,23 +1,30 @@
-## 1. 根据[POW操作指南](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)完成关于POW挖矿的所有设置
-说明：  
- 1） 由于DPOS出块需要在区块高度到达一定程度之后才开始，在这之前是由POW出块，所以POW出块是DPOS出块的前序  
- 2） 可执行程序下载地址（请选择最新版下载）：  
-https://github.com/bigbangcore/BigBang/releases  
- 3） windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同  
+1. Complete all settings for POW mining with the help of [POW operation guide](https://github.com/bigbangcore/BigBang/wiki/POW-Guide)
+--------------------------------------------------------------------------------------------------------------
 
-## 2. 运行可执行程序，生成两组备用密钥  
-说明：  
- 1） 用于DPOS出块模板创建和相应钱包的使用  
- 2） 使用命令./bigbang makekeypair生成两组公私钥对，使用命令“.bigbang getpubkeyaddress $pubkey”，通过公钥获得相应的公钥地址
+**NOTE:**  
+ 1) Since the DPOS generate block needs to start after the block height reaches a certain level, and before that, the POW generate block is required before the DPOS
+ 2) Download address of executable program (please select the latest version):  
+```  
+https://github.com/bigbangcore/BigBang/releases  
 ```
-密钥组一（花钱的，用于花费）：
+
+ 3) In the windows operating system,when executing the program in your current directory, please change the ". /bigbang" command to "bigbang". Same below. 
+
+2. Run the executable program to generate two groups of standby keys  
+--------------------------------------------------------------------------------------------------------------
+**NOTE:**  
+ 1) Use to create DPOS template and Wallet  
+ 2) Use the command **"./bigbang makekeypair"** to generate two groups of public-private key pairs, and use the command **"./bigbang getpubkeyaddress $pubkey"** to obtain the public key address  
+
+```
+First key pairs (for spending):
 {
     "privkey" : "e7382046309d5a623bd87a75b666b088f53b8f86fa87a27d1aaafb5b174ca9f1",
     "pubkey" : "8e0594f219d5ffa30cc938fa9c26c76e0bfa3655fe91b67ee1b1891bee5dbb7f",
     "pubkeyaddress" : "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"
 }
 
-密钥组二（赚钱的，用于挖矿）：
+Second key pairs (for mining):
 {
     "privkey" : "57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d",
     "pubkey" : "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941"
@@ -25,53 +32,59 @@ https://github.com/bigbangcore/BigBang/releases
 
 ```
 
-## 3. 手动修改POW中使用到得那个配置文件
-* 在前面的[POW操作指南](https://github.com/bigbangcore/BigBang/wiki/POW操作指南)中有过对配置文件bigbang.conf的描述，我们将其修改如下：
+3. Modify the configuration file used in POW
+--------------------------------------------------------------------------------------------------------------
+In the previous [POW Guide](https://github.com/bigbangcore/bigbang/wiki/pow-guide),we have described the configuration file **"bigbang.conf"**, which we will modify it as follows:
 
 ```
-# 设置使用测试网络
-testnet
-# 启动P2P监听（IPV4）
+# use test net,do not set this parameter in real environment
+#testnet
+# Start P2P listening (IPv4)
 listen4   
 
-# 启动统计功能  
+# Start statistics
 statdata
-# 填写DNSEED地址，如果没有DNSEED，需要填写addnode参数  
+# Fill in the dnseed address.If there is no dnseed,you need to fill in the addnode parameter 
 dnseed=18.138.93.175
 
-# gateway默认不提供，则只能同步数据而不能对外提供服务
+# You can do not provide the IP address of gateway,in this case, you can only synchronize data and can not provide external services
 # gateway=
-# 添加P2P节点地址，如果采用DNSEED方式，可以不用填写该参数
+# The configuration of the primary node, but we don't need to set it when we don't know the primary node. Through dnseed, the primary node will be found automatically
 # addnode=
 
-# POW挖矿参数：奖励花费地址（花钱的--公钥地址--钱包地址）
+# Public key address for POW(spending address)
 cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
-# POW挖矿参数：POW挖矿打包签名的私钥（赚钱的--私钥）
+# Private key for POW(Private key for signing)
 cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
 
-# DPOS挖矿参数：奖励花费地址（花钱的--公钥地址--钱包地址）
+# Public key address for DPOS(spending address)
 mpvssaddress=1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
-# DPOS挖矿参数：DPOS挖矿打包签名的私钥（赚钱的--私钥）
+# Private key for DPOS(Private key for signing)
 mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 
 ```
-* 注意：如果在同一台主机上配置多个DPOS节点，需要每个节点的配置中port和rpcport参数不同
+**NOTE:**  
+If multiple DPOS nodes are configured on the same host,the port and rpcport parameters of each node should be different.
 
-## 4. 完成配置后，重新启动程序，数据开始自动同步
-## 5. 添加DPOS挖矿模板地址
+4. After the configuration is completed, restart the program, and the data starts to be synchronized automatically
+--------------------------------------------------------------------------------------------------------------
+5. Import DPOS mining template into Wallet
+--------------------------------------------------------------------------------------------------------------
 ```
 ./bigbang addnewtemplate delegate '{"delegate": "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941", "owner": "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"}'
--20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6----挖矿模板地址
+20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 //template address
 
 ```
 
-## 6. 投票
+6. Vote
+--------------------------------------------------------------------------------------------------------------
 ```
-说明：用户向DPOS挖矿模板地址转入TOKEN即为投票，转入的源地址{$from}需要是DPOS挖矿模板地址中的owner参数对应的值  
-命令：sendfrom <DPOS挖矿模板地址中的owner参数>  <DPOS挖矿模板地址>  <投票TOKEN>
-示例：sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
+**NOTE:**When users transfer token to dpos mining template address,they will vote.The source address {$from} transferred in must be the corresponding value of owner parameter in dpos mining template address.  
 
-注意： 
+Command: ./bigbang sendfrom <$Owner> <$Template Address>  <$Tokens>  
+eg: ./bigbang sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
+
+**NOTE:** 
 1) 节点需要配置DPOS挖矿参数，即mpvssaddress和mpvsskey，为了安全起见，这两参数应对应不同的私钥  
 2) 需要向DPOS挖矿参数对应的DPOS模板地址转入TOKEN，TOKEN转出方必须是mpvssaddress参数的值，接收方为DPOS挖矿模板地址  
 3) 转入的TOKEN数量，决定出块的权重，与总TOKEN数量的比值为权重，如果权重越大，则出DPOS块的机率就越大，如果权重较小，则出DPOS块的机率较小  
@@ -79,7 +92,8 @@ mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 5) 第一阶段为POW出块，经过一定高度（公测过程中时长为7天，即过了7天（10080高度），实际正式上线后时常为3个月）之后，就可以出DPOS块（根据权重决定是否出DPOS块）  
 ```
 
-## 7. Q&A  
+7. Q&A  
+--------------------------------------------------------------------------------------------------------------
 ```
 1) POW出块到多少高度，DPOS可以开始出块？这是基于什么原理设置的？    
 答：主链初始阶段，按POW方式出块，过了POW阶段，如果有投票，则有可能会出块DPOS，而是否出DPOS块，由POW和投票的权重及随机数来决定是POW出块还是DPOS出块。而第一阶段由POW出块是在程序中硬编码POW出块高度，低于该高度的，都由POW出块，当过了该高度，由根据投票及随机数来决定POW或DPOS出块。
