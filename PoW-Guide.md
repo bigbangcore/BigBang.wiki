@@ -7,68 +7,72 @@ https://github.com/bigbangcore/BigBang/releases
 
 
 ## 2. Run the executable programe
-Use the command "**. /bigbang makekeypair**" to generate two groups of public-private key pairs, and use the command "**./bigbang getpubkeyaddress $pubkey**" to obtain the corresponding public key address through the public key of one group of these keys.We will use them later.
-* Note:In the windows operating system,when executing the program in your current directory, please change the "**. /bigbang**" command to "**bigbang**". Same below.
+Use the command **"./bigbang makekeypair"** to generate two groups of public-private key pairs, and use the command **"./bigbang getpubkeyaddress $pubkey"** to obtain the corresponding public key address through the public key of one group of these keys.We will use them later.
+* **NOTE:** In the windows operating system,when executing the program in your current directory, please change the **". /bigbang"** command to **"bigbang"**. Same below.
 
 ```
-# 生成第一对公钥与私钥
+# Generate the first key pair
+```
 ./bigbang makekeypair
 {
     "privkey" : "514025fb4b6d6bdb15d4521d047d20ace5311fa10e2e8889adbd262f93dc673b",
     "pubkey" : "14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f"
 }
+```
 
-# 获取刚才生成公钥对应的地址
+# Get the corresponding address of the public key just generated
+```
 ./bigbang getpubkeyaddress 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f
- 15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28---公钥对应地址，用作cryptonightaddress参数
+ 15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28 //Public key address, used as cryptonimhtaddress parameter
+```
 
-# 再生成一对公钥与私钥
+# Generate the second key pair
+```
 ./bigbang makekeypair
 {
-    "privkey" : "2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0",---私钥，用作cryptonightkey参数
+    "privkey" : "2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0", //Private key,used as cryptotonightkey parameter
     "pubkey" : "e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541"
 }
 ```
 
-## 3. 手动创建配置文件
-* 启动程序后，会在系统根目录下生成.bigbang文件夹，在.bigbang文件夹下新建bigbang.conf文件，添加如下配置项：
-（* 注：windows操作系统中.bigbang目录在当前可执行程序所在目录的上级目录的honme文件夹中）
+## 3. Create a config file by yourself
+* After starting the program, the BigBang folder will be generated in the root directory of the system, and a new bigbang.conf file will be created by yourself in the BigBang folder, with the following configuration items will be added:
+* **NOTE:** In the windows operating system, the **.bigBang** directory is in the **home** directory of the parent directory of the executable program
 
 ```
-#公钥地址
+#public key address
 cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
-#私钥
+#private key
 cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
 listen4 
-#设置种子节点IP地址
+#Set dnseed IP address
 dnseed=18.138.93.175 
-#gateway默认不提供，则只能同步数据而不能对外提供服务
+#You can do not provide the IP address of gateway,in this case, you can only synchronize data and can not provide external services
 #gateway=127.0.0.1 
-#设置使用测试网络
-testnet
-#主节点配置，但在我们不知道主节点的情况下可以不用设置，通过dnseed会自动查找主节点
+#use test net,do not set this parameter in real environment
+#testnet
+#The configuration of the primary node, but we don't need to set it when we don't know the primary node. Through dnseed, the primary node will be found automatically
 #addnode=xxx.xxx.xxx.xxx
 #addnode=xxx.xxx.xxx.xxx
 ```
 
-* ### 参数说明：
+* ### Parameter description:
 ```
-cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，不需要挖矿则在前面加#号注释
-listen4：监控IPV4地址
-dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175（必填）
-gateway：指本节点对外提供服务的地址。如果节点服务器在公网上，则填写本机IP地址，如果是在内网，则需要填写节点对应的公网IP地址，并且
-需要在路由器上将地址映射到本机的9903端口上
-testnet：为测试网络参数，表示接入的是测试网络
+cryptonightaddress and cryptonightkey: They are the related parameters of POW. If you don't do POW mining, add "#" in front of them
+listen4: Monitor IPv4 address
+dnseed: Address of dnseed server,IP of dnseed server in this test is 18.138.93.175 (required)
+gateway:Refers to the address of the external service provided by this node.If the node server is on the public network, fill in the local IP address.if it is on the internal network,fill in the corresponding public IP address of the node,and the IP address needs to be mapped on the router to the 9903 port on the local machine.
+testnet:if you set this parameter,it indicates that you will access the test network
 ```
 
-### 4. 完成配置后，重新启动程序，数据开始自动同步，可以通过下边命令获得区块高度
+### 4. After the configuration is completed,restart the program,and the data starts to automatically synchronize.You can get the block height through the following command.
 
 ```
 ./bigbang getblockcount
 - 3209
 ```
 
-### 5. 将私钥导入钱包，这样操作后才能使用钱包
+### 5. Import the private key into your wallet so that it can be used
 
 ```
 ./bigbang importprivkey 2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0 123456
@@ -92,23 +96,22 @@ testnet：为测试网络参数，表示接入的是测试网络
 ]
 ```
 
-### 6. POW挖矿
+### 6. Import POW mining template into Wallet
 
 ```
 ./bigbang addnewtemplate mint '{"mint": "e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541", "spent": "15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28"}'
--20g08xexyx0hakeg3sfa7ve6y3skpv19gt15mg3f784q6ejqp5a67xa7q----挖矿模板地址
+20g08xexyx0hakeg3sfa7ve6y3skpv19gt15mg3f784q6ejqp5a67xa7q //template address
 
 ```
 
-### 7. 查询Token奖励（通过挖矿模板地址，奖励都直接发放到挖矿模板地址上）
+### 7. Query token rewards through the mining template address
 
 ```
-
 ./bigbang getbalance -a=20g08xexyx0hakeg3sfa7ve6y3skpv19gt15mg3f784q6ejqp5a67xa7q
 
 ```
 
-### 8. 转账操作（花费，需要解锁钱包）
+### 8. Transfer operation (spend tokens,need to unlock the wallet)
 
 ```
 * ./bigbang unlockkey $pubkey $pwd
