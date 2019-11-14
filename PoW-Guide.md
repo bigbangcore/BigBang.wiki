@@ -40,36 +40,38 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 * **NOTE:** In the windows operating system, the **.bigBang** directory is in the **home** directory of the parent directory of the executable program
 
 ```
-#public key address
-cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
-#private key
-cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
-listen4 
-#Set dnseed IP address
-dnseed=18.138.93.175 
-#You can do not provide the IP address of gateway,in this case, you can only synchronize data and can not provide external services
-#gateway=127.0.0.1 
-#use test net,do not set this parameter in real environment
-#testnet
-#The configuration of the primary node, but we don't need to set it when we don't know the primary node. Through dnseed, the primary node will be found automatically
-#addnode=xxx.xxx.xxx.xxx
-#addnode=xxx.xxx.xxx.xxx
+#public key address  
+cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28  
+#private key  
+cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0  
+listen4   
+#Set dnseed IP address  
+dnseed=18.138.93.175   
+#You can do not provide the IP address of gateway,in this case, you can only synchronize data and can not provide external services  
+#gateway=127.0.0.1   
+#use test net,do not set this parameter in real environment  
+#testnet  
+#The configuration of the primary node, but we don't need to set it when we don't know the primary node. Through dnseed, the primary node will be found automatically  
+#addnode=xxx.xxx.xxx.xxx  
+#addnode=xxx.xxx.xxx.xxx  
 ```
 
 * ### Parameter description:
 ```
-cryptonightaddress and cryptonightkey: They are the related parameters of POW. If you don't do POW mining, add "#" in front of them
-listen4: Monitor IPv4 address
-dnseed: Address of dnseed server,IP of dnseed server in this test is 18.138.93.175 (required)
-gateway:Refers to the address of the external service provided by this node.If the node server is on the public network, fill in the local IP address.if it is on the internal network,fill in the corresponding public IP address of the node,and the IP address needs to be mapped on the router to the 9903 port on the local machine.
-testnet:if you set this parameter,it indicates that you will access the test network
-```
-
-### 4. After the configuration is completed,restart the program,and the data starts to automatically synchronize.You can get the block height through the following command.
+cryptonightaddress and cryptonightkey: They are the related parameters of POW. If you don't do POW mining, add "#" in front of them  
+listen4: Monitor IPv4 address  
+dnseed: Address of dnseed server,IP of dnseed server in this test is 18.138.93.175 (required)  
+gateway:Refers to the address of the external service provided by this node.If the node server is on the public network, fill in the local IP address.if it is on the internal network,fill in the corresponding public IP address of the node,and the IP address needs to be mapped on the router to the 9903 port on the local machine.  
+testnet:if you set this parameter,it indicates that you will access the test network  
 
 ```
-./bigbang getblockcount
-- 3209
+
+### 4. After the configuration is completed,restart the program,and the data starts to automatically synchronize.You can get the block height through the following command.  
+
+```
+./bigbang getblockcount  
+- 3209  
+
 ```
 
 ### 5. Import the private key into your wallet so that it can be used
