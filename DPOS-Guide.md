@@ -78,13 +78,15 @@ Import DPOS mining template into Wallet
 
 Vote
 --------------------------------------------------------------------------------------------------------------
-```
 **NOTE:**When users transfer token to dpos mining template address,they will vote.The source address {$from} transferred in must be the corresponding value of owner parameter in dpos mining template address.  
 
+```
 Command: ./bigbang sendfrom <$Owner> <$Template Address>  <$Tokens>  
 eg: ./bigbang sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
+```
 
 **NOTE:** 
+```
 1) 节点需要配置DPOS挖矿参数，即mpvssaddress和mpvsskey，为了安全起见，这两参数应对应不同的私钥  
 2) 需要向DPOS挖矿参数对应的DPOS模板地址转入TOKEN，TOKEN转出方必须是mpvssaddress参数的值，接收方为DPOS挖矿模板地址  
 3) 转入的TOKEN数量，决定出块的权重，与总TOKEN数量的比值为权重，如果权重越大，则出DPOS块的机率就越大，如果权重较小，则出DPOS块的机率较小  
