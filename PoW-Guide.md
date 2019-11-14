@@ -7,10 +7,10 @@ https://github.com/bigbangcore/BigBang/releases
 
 
 ## 2. Run the executable programe
-Use the command **"./bigbang makekeypair"** to generate two groups of public-private key pairs, and use the command **"./bigbang getpubkeyaddress $pubkey"** to obtain the corresponding public key address through the public key of one group of these keys.We will use them later.
-* **NOTE:** In the windows operating system,when executing the program in your current directory, please change the **". /bigbang"** command to **"bigbang"**. Same below.
+Use the command **"./bigbang makekeypair"** to generate two groups of public-private key pairs, and use the command **"./bigbang getpubkeyaddress $pubkey"** to obtain the corresponding public key address through the public key of one group of these keys.We will use them later.  
 
-```
+**NOTE:** In the windows operating system,when executing the program in your current directory, please change the **". /bigbang"** command to **"bigbang"**. Same below.
+
 # Generate the first key pair
 ```
 ./bigbang makekeypair
@@ -21,23 +21,28 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 ```
 
 # Get the corresponding address of the public key just generated
+
 ```
 ./bigbang getpubkeyaddress 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f
  15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28 //Public key address, used as cryptonimhtaddress parameter
+
 ```
 
 # Generate the second key pair
+
 ```
 ./bigbang makekeypair
 {
     "privkey" : "2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0", //Private key,used as cryptotonightkey parameter
     "pubkey" : "e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541"
 }
+
 ```
 
 ## 3. Create a config file by yourself
 * After starting the program, the BigBang folder will be generated in the root directory of the system, and a new bigbang.conf file will be created by yourself in the BigBang folder, with the following configuration items will be added:
-* **NOTE:** In the windows operating system, the **.bigBang** directory is in the **home** directory of the parent directory of the executable program
+
+**NOTE:** In the windows operating system, the **.bigBang** directory is in the **home** directory of the parent directory of the executable program.
 
 ```
 #public key address  
@@ -57,11 +62,12 @@ dnseed=18.138.93.175
 ```
 
 * ### Parameter description:
+
 ```
 cryptonightaddress and cryptonightkey: They are the related parameters of POW. If you don't do POW mining, add "#" in front of them  
 listen4: Monitor IPv4 address  
 dnseed: Address of dnseed server,IP of dnseed server in this test is 18.138.93.175 (required)  
-gateway:Refers to the address of the external service provided by this node.If the node server is on the public network, fill in the local IP address.if it is on the internal network,fill in the corresponding public IP address of the node,and the IP address needs to be mapped on the router to the 9903 port on the local machine.  
+gateway:Refers to the address of the external service provided by this node.If the node server is on the public network, fill in the local IP address.if it is on the internal network,fill in the corresponding public IP address of the node,and the IP address needs to be mapped on the router to the 9903 port on the local machine  
 testnet:if you set this parameter,it indicates that you will access the test network  
 
 ```
@@ -116,13 +122,14 @@ testnet:if you set this parameter,it indicates that you will access the test net
 ### 8. Transfer operation (spend tokens,need to unlock the wallet)
 
 ```
-* ./bigbang unlockkey $pubkey $pwd
+./bigbang unlockkey $pubkey $pwd
 
 eg：
 ./bigbang unlockkey e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541 123456
 Unlock key successfully: e2b4371f93e98245dfdf137fe0205f21f6bef6825eab49c8cef0c25e0942a541
 
-* ./bigbang sendfrom $from $to $amount $fee
+./bigbang sendfrom $from $to $amount $fee
+
 eg:
 ./bigbang sendfrom 20g08xexyx0hakeg3sfa7ve6y3skpv19gt15mg3f784q6ejqp5a67xa7q 20c03ddhd7j5345n1w31cq7aqes79hxw300jzye1pd741q48jh4rmtjfx 100 5
 
