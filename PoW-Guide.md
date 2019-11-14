@@ -11,7 +11,7 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 
 **NOTE:** In the windows operating system,when executing the program in your current directory, please change the **". /bigbang"** command to **"bigbang"**. Same below.
 
-### Generate the first key pair
+#### Generate the first key pair
 ```
 ./bigbang makekeypair
 {
@@ -20,7 +20,7 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 }
 ```
 
-### Get the corresponding address of the public key just generated
+#### Get the corresponding address of the public key just generated
 
 ```
 ./bigbang getpubkeyaddress 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f
@@ -28,7 +28,7 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 
 ```
 
-### Generate the second key pair
+#### Generate the second key pair
 
 ```
 ./bigbang makekeypair
@@ -40,7 +40,7 @@ Use the command **"./bigbang makekeypair"** to generate two groups of public-pri
 ```
 
 ## 3. Create a config file by yourself
-* After starting the program, the BigBang folder will be generated in the root directory of the system, and a new bigbang.conf file will be created by yourself in the BigBang folder, with the following configuration items will be added:
+After starting the program, the BigBang folder will be generated in the root directory of the system, and a new bigbang.conf file will be created by yourself in the BigBang folder, with the following configuration items will be added:
 
 **NOTE:** In the windows operating system, the **.bigBang** directory is in the **home** directory of the parent directory of the executable program.
 
