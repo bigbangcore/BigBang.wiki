@@ -1,4 +1,4 @@
-1. Complete all settings for POW mining with the help of [POW operation guide](https://github.com/bigbangcore/BigBang/wiki/POW-Guide)
+Complete all settings for POW mining with the help of [POW operation guide](https://github.com/bigbangcore/BigBang/wiki/POW-Guide)
 --------------------------------------------------------------------------------------------------------------
 
 **NOTE:**  
@@ -10,7 +10,7 @@ https://github.com/bigbangcore/BigBang/releases
 
  3) In the windows operating system,when executing the program in your current directory, please change the ". /bigbang" command to "bigbang". Same below. 
 
-2. Run the executable program to generate two groups of standby keys  
+Run the executable program to generate two groups of standby keys  
 --------------------------------------------------------------------------------------------------------------
 **NOTE:**  
  1) Use to create DPOS template and Wallet  
@@ -32,7 +32,7 @@ Second key pairs (for mining):
 
 ```
 
-3. Modify the configuration file used in POW
+Modify the configuration file used in POW
 --------------------------------------------------------------------------------------------------------------
 In the previous [POW Guide](https://github.com/bigbangcore/bigbang/wiki/pow-guide),we have described the configuration file **"bigbang.conf"**, which we will modify it as follows:
 
@@ -66,9 +66,9 @@ mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 **NOTE:**  
 If multiple DPOS nodes are configured on the same host,the port and rpcport parameters of each node should be different.
 
-4. After the configuration is completed, restart the program, and the data starts to be synchronized automatically
+After the configuration is completed, restart the program, and the data starts to be synchronized automatically
 --------------------------------------------------------------------------------------------------------------
-5. Import DPOS mining template into Wallet
+Import DPOS mining template into Wallet
 --------------------------------------------------------------------------------------------------------------
 ```
 ./bigbang addnewtemplate delegate '{"delegate": "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941", "owner": "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"}'
@@ -76,7 +76,7 @@ If multiple DPOS nodes are configured on the same host,the port and rpcport para
 
 ```
 
-6. Vote
+Vote
 --------------------------------------------------------------------------------------------------------------
 ```
 **NOTE:**When users transfer token to dpos mining template address,they will vote.The source address {$from} transferred in must be the corresponding value of owner parameter in dpos mining template address.  
@@ -92,7 +92,7 @@ eg: ./bigbang sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
 5) 第一阶段为POW出块，经过一定高度（公测过程中时长为7天，即过了7天（10080高度），实际正式上线后时常为3个月）之后，就可以出DPOS块（根据权重决定是否出DPOS块）  
 ```
 
-7. Q&A  
+Q&A  
 --------------------------------------------------------------------------------------------------------------
 ```
 1) POW出块到多少高度，DPOS可以开始出块？这是基于什么原理设置的？    
