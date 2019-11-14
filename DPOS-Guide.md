@@ -78,7 +78,8 @@ Import DPOS mining template into Wallet
 
 Vote
 --------------------------------------------------------------------------------------------------------------
-**NOTE:**When users transfer token to dpos mining template address,they will vote.The source address {$from} transferred in must be the corresponding value of owner parameter in dpos mining template address.  
+**NOTE:**  
+When users transfer token to dpos mining template address,they will vote.The source address {$from} transferred in must be the corresponding value of owner parameter in dpos mining template address.  
 
 ```
 Command: ./bigbang sendfrom <$Owner> <$Template Address>  <$Tokens>  
