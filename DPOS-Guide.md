@@ -49,7 +49,7 @@ statdata
 # Fill in the dnseed address.If there is no dnseed,you need to fill in the addnode parameter 
 dnseed=18.138.93.175
 
-# You can do not provide the IP address of gateway,in this case, you can only synchronize data and can not provide external services
+# By default, the IP address of the gateway can not be provided. At this time, only data can be synchronized, and external services cannot be provided
 # gateway=
 # The configuration of the primary node, but we don't need to set it when we don't know the primary node. Through dnseed, the primary node will be found automatically
 # addnode=
