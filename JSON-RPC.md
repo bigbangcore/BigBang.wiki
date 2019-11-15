@@ -11,53 +11,55 @@ This is the detailed BigBang JSON-RPC commands document, includes format, params
  - [stop](#stop): Stop bigbang server.
  - [version](#version): Get bigbang server version.
 ### Network
- - [getpeercount](#getpeercount): Returns the number of connections to other nodes.
- - [listpeer](#listpeer): Returns data about each connected network node.
- - [addnode](#addnode): Attempts add a node into the addnode list.
- - [removenode](#removenode): Attempts remove a node from the addnode list.
+ - [getpeercount](#getpeercount): Return the number of connections to other nodes.
+ - [listpeer](#listpeer): Return data about each connected network node.
+ - [addnode](#addnode): Attempt to add a node into the addnode list.
+ - [removenode](#removenode): Attempt to remove a node from the addnode list.
 ### Blockchain & TxPool
- - [getforkcount](#getforkcount): Returns the number of forks.
- - [listfork](#listfork): If true list of all forks, or subscribed forks
- - [getgenealogy](#getgenealogy): Returns the list of ancestry and subline.
- - [getblocklocation](#getblocklocation): Returns the location with given block.
- - [getblockcount](#getblockcount): Returns the number of blocks in the given fork, includes extended block and vacant block
- - [getblockhash](#getblockhash): Returns a list of block hash in fork at specific height.
- - [getblock](#getblock): Returns details of a block with given block-hash.
- - [gettxpool](#gettxpool): Get transaction pool info
- - [gettransaction](#gettransaction): Get transaction info
- - [sendtransaction](#sendtransaction): Submits raw transaction (serialized, hex-encoded) to local node and network.
- - [getforkheight](#getforkheight): Returns the number of height in the given fork.
+ - [getforkcount](#getforkcount): Return the number of forks.
+ - [listfork](#listfork): If true, list of all forks, or subscribed forks
+ - [getgenealogy](#getgenealogy): Return the list of ancestry and subline.
+ - [getblocklocation](#getblocklocation): Return the location with given block.
+ - [getblockcount](#getblockcount): Return the number of blocks in the given fork, includes extended block and vacant block
+ - [getblockhash](#getblockhash): Return a list of block hash in the fork at a specific height.
+ - [getblock](#getblock): Return details of a block with given block-hash.
+ - [getblockdetail](#getblockdetail): Return details of a block with given block-hash.
+ - [gettxpool](#gettxpool): Get transaction pool information
+ - [gettransaction](#gettransaction): Get transaction information
+ - [sendtransaction](#sendtransaction): Submit raw transaction (serialized, hex-encoded) to local node and network.
+ - [getforkheight](#getforkheight): Return the number of height in the given fork.
 ### Wallet
- - [listkey](#listkey): Returns Object that has pubkey as keys, associated status as values.
- - [getnewkey](#getnewkey): Returns a new pubkey for receiving payments.
+ - [listkey](#listkey): Return Object that has pubkey as keys, associated status as values.
+ - [getnewkey](#getnewkey): Return a new pubkey for receiving payments.
  - [encryptkey](#encryptkey): Changes the passphrase for <oldpassphrase> to <passphrase>
  - [lockkey](#lockkey): Removes the encryption key from memory, locking the key.
  - [unlockkey](#unlockkey): Unlock the key.
  - [importprivkey](#importprivkey): Adds a private key (as returned by dumpprivkey) to your wallet.
- - [importkey](#importkey): Reveals the serialized key corresponding to <pubkey>.
- - [exportkey](#exportkey): Reveals the serialized key corresponding to <pubkey>.
- - [addnewtemplate](#addnewtemplate): Returns encoded address for the given template id.
- - [importtemplate](#importtemplate): Returns encoded address for the given template.
- - [exporttemplate](#exporttemplate): Returns encoded address for the given template.
+ - [importkey](#importkey): Reveal the serialized key corresponding to <pubkey>.
+ - [exportkey](#exportkey): Reveal the serialized key corresponding to <pubkey>.
+ - [addnewtemplate](#addnewtemplate): Return encoded address for the given template id.
+ - [importtemplate](#importtemplate): Return encoded address for the given template.
+ - [exporttemplate](#exporttemplate): Return encoded address for the given template.
  - [validateaddress](#validateaddress): Return information about <address>.
  - [resyncwallet](#resyncwallet): Resync wallet's transactions.
- - [getbalance](#getbalance): Get balance of address.
- - [listtransaction](#listtransaction): Returns transactions list.
+ - [getbalance](#getbalance): Get balance of an address.
+ - [listtransaction](#listtransaction): Return transactions list.
  - [sendfrom](#sendfrom): Send a transaction.
  - [createtransaction](#createtransaction): Create a transaction.
  - [signtransaction](#signtransaction): Sign a transaction.
  - [signmessage](#signmessage): Sign a message with the private key of an pubkey
- - [listaddress](#listaddress): List all of addresses from pub keys and template ids
- - [exportwallet](#exportwallet): Export all of keys and templates from wallet to a specified file in json format.
- - [importwallet](#importwallet): Import keys and templates from archived file in json format to wallet.
+ - [listaddress](#listaddress): List all of the addresses from pub keys and template ids
+ - [exportwallet](#exportwallet): Export all of keys and templates from wallet to a specified file in JSON format.
+ - [importwallet](#importwallet): Import keys and templates from an archived file to the wallet in JSON format.
  - [makeorigin](#makeorigin): Return hex-encoded block.
 ### Util
  - [verifymessage](#verifymessage): Verify a signed message
  - [makekeypair](#makekeypair): Make a public/private key pair.
- - [getpubkeyaddress](#getpubkeyaddress): Returns encoded address for the given pubkey.
- - [gettemplateaddress](#gettemplateaddress): Returns encoded address for the given template id.
- - [maketemplate](#maketemplate): Returns encoded address for the given template id.
+ - [getpubkeyaddress](#getpubkeyaddress): Return encoded address for the given public key.
+ - [gettemplateaddress](#gettemplateaddress): Return encoded address for the given template id.
+ - [maketemplate](#maketemplate): Return encoded address for the given template id.
  - [decodetransaction](#decodetransaction): Return a JSON object representing the serialized, hex-encoded transaction.
+ - [listunspent](#listunspent): Return a JSON object listing unspent utxo by user specifying arguments forkid and address
 ### Mint
  - [getwork](#getwork): Get mint work
  - [submitwork](#submitwork): Submit mint work
@@ -96,7 +98,7 @@ List commands, or get help for a command.
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### stop
 **Usage:**
@@ -129,7 +131,7 @@ Stop bigbang server.
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### version
 **Usage:**
@@ -162,14 +164,14 @@ Get bigbang server version.
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getpeercount
 **Usage:**
 ```
         getpeercount
 
-Returns the number of connections to other nodes.
+Return the number of connections to other nodes.
 ```
 **Arguments:**
 ```
@@ -195,14 +197,14 @@ Returns the number of connections to other nodes.
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### listpeer
 **Usage:**
 ```
         listpeer
 
-Returns data about each connected network node.
+Return data about each connected network node.
 ```
 **Arguments:**
 ```
@@ -220,9 +222,10 @@ Returns data about each connected network node.
      {
        "address": "",                   (string, required) peer address
        "services": "",                  (string, required) service
-       "lastsend": 0,                   (int, required) last send time
-       "lastrecv": 0,                   (int, required) last receive time
-       "conntime": 0,                   (int, required) active time
+       "lastsend": "",                  (string, required) last send time(utc)
+       "lastrecv": "",                  (string, required) last receive time(utc)
+       "conntime": "",                  (string, required) active time(utc)
+       "pingtime": 0,                   (int, required) ping pong time
        "version": "",                   (string, required) version
        "subver": "",                    (string, required) sub version
        "inbound": true|false,           (bool, required) accept multiple connection or not
@@ -234,23 +237,23 @@ Returns data about each connected network node.
 **Examples:**
 ```
 >> bigbang-cli listpeer
-<< [{"address":"113.105.146.22","services":"0000000000000001","lastsend":1538113861,"lastrecv":1538113861,"conntime":1538113661,"version":"0.1.0","subver":"/Bigbang:0.1.0/Protocol:0.1.0/","inbound":false,"height":31028,"banscore":true}]
+<< [{"address":"113.105.146.22","services":"NODE_NETWORK,NODE_DELEGATED","lastsend":"2019-10-25 03:11:09","lastrecv":"2019-10-25 03:11:09","conntime":"2019-10-25 03:05:23","version":"0.1.0","subver":"/Bigbang:0.9.2/Protocol:0.1.0/9be9a865898c5cea90c716c17603cf3f0f185a5b","inbound":false,"height":31028,"banscore":true}]
 
 >> curl -d '{"id":40,"method":"listpeer","jsonrpc":"2.0","params":{}}' http://127.0.0.1:9902
-<< {"id":40,"jsonrpc":"2.0","result":[{"address":"113.105.146.22","services":"0000000000000001","lastsend":1538113861,"lastrecv":1538113861,"conntime":1538113661,"version":"0.1.0","subver":"/Bigbang:0.1.0/Protocol:0.1.0/","inbound":false,"height":31028,"banscore":true}]}
+<< {"id":40,"jsonrpc":"2.0","result":[{"address":"113.105.146.22","services":"NODE_NETWORK,NODE_DELEGATED","lastsend":"2019-10-25 03:11:09","lastrecv":"2019-10-25 03:11:09","conntime":"2019-10-25 03:05:23","version":"0.1.0","subver":"/Bigbang:0.9.2/Protocol:0.1.0/9be9a865898c5cea90c716c17603cf3f0f185a5b","inbound":false,"height":31028,"banscore":true}]}
 ```
 **Errors:**
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### addnode
 **Usage:**
 ```
         addnode <"node">
 
-Attempts add a node into the addnode list.
+Attempt to add a node into the addnode list.
 ```
 **Arguments:**
 ```
@@ -279,14 +282,14 @@ Attempts add a node into the addnode list.
 ```
 * {"code":-206,"message":"Failed to add node."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### removenode
 **Usage:**
 ```
         removenode <"node">
 
-Attempts remove a node from the addnode list.
+Attempt to remove a node from the addnode list.
 ```
 **Arguments:**
 ```
@@ -315,14 +318,14 @@ Attempts remove a node from the addnode list.
 ```
 * {"code":-206,"message":"Failed to remove node."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getforkcount
 **Usage:**
 ```
         getforkcount
 
-Returns the number of forks.
+Return the number of forks.
 ```
 **Arguments:**
 ```
@@ -348,14 +351,14 @@ Returns the number of forks.
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### listfork
 **Usage:**
 ```
         listfork (-a|-noa*all*)
 
-If true list of all forks, or subscribed forks
+If true, list of all forks, or subscribed forks
 ```
 **Arguments:**
 ```
@@ -399,14 +402,14 @@ If true list of all forks, or subscribed forks
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getgenealogy
 **Usage:**
 ```
         getgenealogy (-f="fork")
 
-Returns the list of ancestry and subline.
+Return the list of ancestry and subline.
 ```
 **Arguments:**
 ```
@@ -458,14 +461,14 @@ Returns the list of ancestry and subline.
 * {"code":-6,"message":"Invalid fork"}
 * {"code":-6,"message":"Unknown fork"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getblocklocation
 **Usage:**
 ```
         getblocklocation <"block">
 
-Returns the location with given block.
+Return the location with given block.
 ```
 **Arguments:**
 ```
@@ -498,14 +501,14 @@ Returns the location with given block.
 ```
 * {"code":-6,"message":"Unknown block."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getblockcount
 **Usage:**
 ```
         getblockcount (-f="fork")
 
-Returns the number of blocks in the given fork, includes extended block and vacant block
+Return the number of blocks in the given fork, includes extended block and vacant block
 ```
 **Arguments:**
 ```
@@ -541,14 +544,14 @@ Returns the number of blocks in the given fork, includes extended block and vaca
 * {"code":-6,"message":"Invalid fork"}
 * {"code":-6,"message":"Unknown fork"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getblockhash
 **Usage:**
 ```
         getblockhash <height> (-f="fork")
 
-Returns a list of block hash in fork at specific height.
+Return a list of block hash in fork at specific height.
 First of the list is the main block hash, others are extended blocks hash in order.
 ```
 **Arguments:**
@@ -587,14 +590,14 @@ First of the list is the main block hash, others are extended blocks hash in ord
 * {"code":-6,"message":"Unknown fork"}
 * {"code":-6,"message":"Block number out of range."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getblock
 **Usage:**
 ```
         getblock <"block">
 
-Returns details of a block with given block-hash.
+Return details of a block with given block-hash.
 ```
 **Arguments:**
 ```
@@ -612,6 +615,7 @@ Returns details of a block with given block-hash.
  "result" :
  {
    "hash": "",                          (string, required) block hash
+   "hashPrev": "",                      (string, required) block prev hash
    "version": 0,                        (uint, required) version
    "type": "",                          (string, required) block type
    "time": 0,                           (uint, required) block time
@@ -636,15 +640,110 @@ Returns details of a block with given block-hash.
 ```
 * {"code":-6,"message":"Unknown block."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
+---
+### getblockdetail
+**Usage:**
+```
+        getblockdetail <"block">
+
+Return details of a block with given block-hash.
+```
+**Arguments:**
+```
+ "block"                                (string, required) block hash
+```
+**Request:**
+```
+ "param" :
+ {
+   "block": ""                          (string, required) block hash
+ }
+```
+**Response:**
+```
+ "result" :
+ {
+   "hash": "",                          (string, required) block hash
+   "hashPrev": "",                      (string, required) block prev hash
+   "version": 0,                        (uint, required) version
+   "type": "",                          (string, required) block type
+   "time": 0,                           (uint, required) block time
+   "bits": 0,                           (uint, required) nBits
+   "fork": "",                          (string, required) fork hash
+   "height": 0,                         (uint, required) block height
+   "txmint":                            (object, required) transaction mint data
+   {
+     "txid": "",                        (string, required) transaction hash
+     "version": 0,                      (uint, required) version
+     "type": "",                        (string, required) transaction type
+     "time": 0,                         (uint, required) transaction timestamp
+     "lockuntil": 0,                    (uint, required) unlock time
+     "anchor": "",                      (string, required) anchor hash
+     [
+       "vin":                           (object, required) vin struct
+       {
+         "txid": "",                    (string, required) pre-vout transaction hash
+         "vout": 0                      (uint, required) pre-vout number
+       }
+     ]
+     "sendto": "",                      (string, required) send to address
+     "amount": 0.0,                     (double, required) amount
+     "txfee": 0.0,                      (double, required) transaction fee
+     "data": "",                        (string, required) data
+     "sig": "",                         (string, required) sign
+     "fork": "",                        (string, required) fork hash
+     "confirmations": 0                 (int, optional) confirmations
+   }
+   [
+     "tx":                              (object, required) transaction data
+     {
+       "txid": "",                      (string, required) transaction hash
+       "version": 0,                    (uint, required) version
+       "type": "",                      (string, required) transaction type
+       "time": 0,                       (uint, required) transaction timestamp
+       "lockuntil": 0,                  (uint, required) unlock time
+       "anchor": "",                    (string, required) anchor hash
+       [
+         "vin":                         (object, required) vin struct
+         {
+           "txid": "",                  (string, required) pre-vout transaction hash
+           "vout": 0                    (uint, required) pre-vout number
+         }
+       ]
+       "sendto": "",                    (string, required) send to address
+       "amount": 0.0,                   (double, required) amount
+       "txfee": 0.0,                    (double, required) transaction fee
+       "data": "",                      (string, required) data
+       "sig": "",                       (string, required) sign
+       "fork": "",                      (string, required) fork hash
+       "confirmations": 0               (int, optional) confirmations
+     }
+   ]
+   "prev": ""                           (string, optional) previous block hash
+ }
+```
+**Examples:**
+```
+>> bigbang-cli getblockdetail ca49b8d07ac2849c455a813dd967bb0b306b48406d787259f4ddb8f6a0e0cf4c
+<< {"hash":"ca49b8d07ac2849c455a813dd967bb0b306b48406d787259f4ddb8f6a0e0cf4c","version":1,"type":"primary-pow","time":1538138566,"prev":"47b86e794e7ce0546def4fe3603d58d9cc9fc87eeee676bd15ae90e45ab51f8a","fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0","height":31296,"txmint":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","tx":[]}
+
+>> curl -d '{"id":10,"method":"getbgetblockdetaillock","jsonrpc":"2.0","params":{"block":"ca49b8d07ac2849c455a813dd967bb0b306b48406d787259f4ddb8f6a0e0cf4c"}}' http://127.0.0.1:9902
+<< {"id":10,"jsonrpc":"2.0","result":{"hash":"ca49b8d07ac2849c455a813dd967bb0b306b48406d787259f4ddb8f6a0e0cf4c","version":1,"type":"primary-pow","time":1538138566,"prev":"47b86e794e7ce0546def4fe3603d58d9cc9fc87eeee676bd15ae90e45ab51f8a","fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0","height":31296,"txmint":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","tx":[]}}
+```
+**Errors:**
+```
+* {"code":-6,"message":"Unknown block."}
+```
+##### [Back to top](#commands)
 ---
 ### gettxpool
 **Usage:**
 ```
         gettxpool (-f="fork") (-d|-nod*detail*)
 
-If detail==0, returns the count and total size of txs for given fork.
-Otherwise,returns all transaction ids and sizes in memory pool for given fork.
+If detail==0, return the count and total size of txs for given fork.
+Otherwise,return all transaction ids and sizes in memory pool for given fork.
 ```
 **Arguments:**
 ```
@@ -690,20 +789,20 @@ Otherwise,returns all transaction ids and sizes in memory pool for given fork.
 * {"code":-6,"message":"Invalid fork"}
 * {"code":-6,"message":"Unknown fork"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### gettransaction
 **Usage:**
 ```
         gettransaction <"txid"> (-s|-nos*serialized*)
 
-Get transaction info
+Get transaction information
 ```
 **Arguments:**
 ```
  "txid"                                 (string, required) transaction hash
- -s|-nos*serialized*                    (bool, optional, default=false) If serialized=0, returns an Object with information about <txid>.
-                                        If serialized is non-zero, returns a string that is
+ -s|-nos*serialized*                    (bool, optional, default=false) If serialized=0, return an Object with information about <txid>.
+                                        If serialized is non-zero, return a string that is
                                         serialized, hex-encoded data for <txid>.
 ```
 **Request:**
@@ -711,8 +810,8 @@ Get transaction info
  "param" :
  {
    "txid": "",                          (string, required) transaction hash
-   "serialized": true|false             (bool, optional, default=false) If serialized=0, returns an Object with information about <txid>.
-                                        If serialized is non-zero, returns a string that is
+   "serialized": true|false             (bool, optional, default=false) If serialized=0, return an Object with information about <txid>.
+                                        If serialized is non-zero, return a string that is
                                         serialized, hex-encoded data for <txid>.
  }
 ```
@@ -766,14 +865,14 @@ Get transaction info
 ```
 * {"code":-6,"message":"No information available about transaction."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### sendtransaction
 **Usage:**
 ```
         sendtransaction <"txdata">
 
-Submits raw transaction (serialized, hex-encoded) to local node and network.
+Submit raw transaction (serialized, hex-encoded) to local node and network.
 ```
 **Arguments:**
 ```
@@ -803,14 +902,14 @@ Submits raw transaction (serialized, hex-encoded) to local node and network.
 * {"code":-8,"message":"TX decode failed"}
 * {"code":-10,"message":"Tx rejected : xxx"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getforkheight
 **Usage:**
 ```
         getforkheight (-f="fork")
 
-Returns the number of height in the given fork.
+Return the number of height in the given fork.
 ```
 **Arguments:**
 ```
@@ -842,14 +941,14 @@ Returns the number of height in the given fork.
 * {"code":-6,"message":"Invalid fork"}
 * {"code":-6,"message":"Unknown fork"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### listkey
 **Usage:**
 ```
         listkey
 
-Returns Object that has pubkey as keys, associated status as values.
+Return Object that has pubkey as keys, associated status as values.
 ```
 **Arguments:**
 ```
@@ -884,14 +983,14 @@ Returns Object that has pubkey as keys, associated status as values.
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getnewkey
 **Usage:**
 ```
         getnewkey <"passphrase">
 
-Returns a new pubkey for receiving payments.
+Return a new pubkey for receiving payments.
 ```
 **Arguments:**
 ```
@@ -921,7 +1020,7 @@ Returns a new pubkey for receiving payments.
 * {"code":-6,"message":"Passphrase must be nonempty"}
 * {"code":-401,"message":"Failed add new key."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### encryptkey
 **Usage:**
@@ -964,7 +1063,7 @@ Changes the passphrase for <oldpassphrase> to <passphrase>
 * {"code":-4,"message":"Unknown key"}
 * {"code":-406,"message":"The passphrase entered was incorrect."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### lockkey
 **Usage:**
@@ -1004,7 +1103,7 @@ before being able to call any methods which require the key to be unlocked.
 * {"code":-6,"message":"This method only accepts pubkey or pubkey address as parameter rather than template address you supplied."}
 * {"code":-401,"message":"Failed to lock key"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### unlockkey
 **Usage:**
@@ -1054,7 +1153,7 @@ before being able to call any methods which require the key to be locked.
 * {"code":-409,"message":"Key is already unlocked"}
 * {"code":-406,"message":"The passphrase entered was incorrect."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### importprivkey
 **Usage:**
@@ -1096,14 +1195,14 @@ Adds a private key (as returned by dumpprivkey) to your wallet.
 * {"code":-401,"message":"Failed to add key"}
 * {"code":-401,"message":"Failed to sync wallet tx"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### importkey
 **Usage:**
 ```
         importkey <"pubkey">
 
-Reveals the serialized key corresponding to <pubkey>.
+Reveal the serialized key corresponding to <pubkey>.
 ```
 **Arguments:**
 ```
@@ -1136,14 +1235,14 @@ Reveals the serialized key corresponding to <pubkey>.
 * {"code":-401,"message":"Failed to add key"}
 * {"code":-401,"message":"Failed to sync wallet tx"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### exportkey
 **Usage:**
 ```
         exportkey <"pubkey">
 
-Reveals the serialized key corresponding to <pubkey>.
+Reveal the serialized key corresponding to <pubkey>.
 ```
 **Arguments:**
 ```
@@ -1173,14 +1272,14 @@ Reveals the serialized key corresponding to <pubkey>.
 * {"code":-4,"message":"Unknown key"}
 * {"code":-401,"message":"Failed to export key"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### addnewtemplate
 **Usage:**
 ```
         addnewtemplate <"type"> <{delegate}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>
 
-Returns encoded address for the given template id.
+Return encoded address for the given template id.
 ```
 **Arguments:**
 ```
@@ -1283,14 +1382,14 @@ Returns encoded address for the given template id.
 * {"code":-6,"message":"Invalid parameter, missing owner address"}
 * {"code":-6,"message":"template type error. type: xxx"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### importtemplate
 **Usage:**
 ```
         importtemplate <"data">
 
-Returns encoded address for the given template.
+Return encoded address for the given template.
 ```
 **Arguments:**
 ```
@@ -1322,14 +1421,14 @@ Returns encoded address for the given template.
 * {"code":-401,"message":"Failed to add template"}
 * {"code":-401,"message":"Failed to sync wallet tx"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### exporttemplate
 **Usage:**
 ```
         exporttemplate <"address">
 
-Returns encoded address for the given template.
+Return encoded address for the given template.
 ```
 **Arguments:**
 ```
@@ -1359,7 +1458,7 @@ Returns encoded address for the given template.
 * {"code":-6,"message":"Invalid address"}
 * {"code":-401,"message":"Unkown template"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### validateaddress
 **Usage:**
@@ -1469,7 +1568,7 @@ Return information about <address>.
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### resyncwallet
 **Usage:**
@@ -1509,7 +1608,7 @@ If (address) is specified, resync wallet's tx for the address.
 * {"code":-6,"message":"Invalid address"}
 * {"code":-401,"message":"Failed to resync wallet tx"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getbalance
 **Usage:**
@@ -1517,8 +1616,8 @@ If (address) is specified, resync wallet's tx for the address.
         getbalance (-f="fork") (-a="address")
 
 Get balance of address.
-If (address) is not specified, returns the balance for wallet's each address.
-If (address) is specified, returns the balance in the address.
+If (address) is not specified, return the balance for wallet's each address.
+If (address) is specified, return the balance in the address.
 ```
 **Arguments:**
 ```
@@ -1566,15 +1665,15 @@ If (address) is specified, returns the balance in the address.
 * {"code":-6,"message":"Unknown fork"}
 * {"code":-6,"message":"Invalid address"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### listtransaction
 **Usage:**
 ```
         listtransaction (-n=count) (-o=offset)
 
-If (offset) < 0,returns last (count) transactions,
-If (offset) >= 0,returns up to (count) most recent transactions skipping the first (offset) transactions.
+If (offset) < 0,return last (count) transactions,
+If (offset) >= 0,return up to (count) most recent transactions skipping the first (offset) transactions.
 ```
 **Arguments:**
 ```
@@ -1630,7 +1729,7 @@ If (offset) >= 0,returns up to (count) most recent transactions skipping the fir
 * {"code":-6,"message":"Negative, zero or out of range count"}
 * {"code":-401,"message":"Failed to list transactions"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### sendfrom
 **Usage:**
@@ -1638,7 +1737,7 @@ If (offset) >= 0,returns up to (count) most recent transactions skipping the fir
         sendfrom <"from"> <"to"> <$amount$> ($txfee$) (-f="fork") (-d="data") (-sm="sign_m") (-ss="sign_s")
 
 <amount> and <txfee> are real and rounded to the nearest 0.000001
-Returns transaction id
+Return transaction id
 ```
 **Arguments:**
 ```
@@ -1647,7 +1746,7 @@ Returns transaction id
  $amount$                               (double, required) amount
  $txfee$                                (double, optional) transaction fee
  -f="fork"                              (string, optional) fork hash
- -d="data"                              (string, optional) output data,hexadecimal data Only or start with "msg:"
+ -d="data"                              (string, optional) output data
  -sm="sign_m"                           (string, optional) exchange sign m
  -ss="sign_s"                           (string, optional) exchange sign s
 ```
@@ -1660,7 +1759,7 @@ Returns transaction id
    "amount": 0.0,                       (double, required) amount
    "txfee": 0.0,                        (double, optional) transaction fee
    "fork": "",                          (string, optional) fork hash
-   "data": "",                          (string, optional) output data,hexadecimal data Only or start with "msg:"
+   "data": "",                          (string, optional) output data
    "sign_m": "",                        (string, optional) exchange sign m
    "sign_s": ""                         (string, optional) exchange sign s
  }
@@ -1677,17 +1776,17 @@ Returns transaction id
 >> curl -d '{"id":18,"method":"sendfrom","jsonrpc":"2.0","params":{"from":"20g0944xkyk8ybcmzhpv86vb5777jn1sfrdf3svzqn9phxftqth8116bm","to":"1q71vfagprv5hqwckzbvhep0d0ct72j5j2heak2sgp4vptrtc2btdje3q","amount":1.00000000}}' http://127.0.0.1:9902
 << {"id":18,"jsonrpc":"2.0","result":"01a9f3bb967f24396293903c856e99896a514756a220266afa347a8b8c7f0038"}
 
->> bigbang sendfrom 20g0944xkyk8ybcmzhpv86vb5777jn1sfrdf3svzqn9phxftqth8116bm 20g0944xkyk8ybcmzhpv86vb5777jn1sfrdf3svzqn9phxftqth8116bm 100 0.1 -d=1q71vfagprv5hqwckzbvhep0d0ct72j5j2heak2sgp4vptrtc2btdje3q -l=15
-<< 01a9f3bb967f24396293903c856e99896a514756a220266afa347a8b8c7f0038
-
->> curl -d '{"id":18,"method":"sendfrom","jsonrpc":"2.0","params":{"from":"20g0944xkyk8ybcmzhpv86vb5777jn1sfrdf3svzqn9phxftqth8116bm","to":"1q71vfagprv5hqwckzbvhep0d0ct72j5j2heak2sgp4vptrtc2btdje3q","amount":1.00000000,"txfee":1,"data":"1q71vfagprv5hqwckzbvhep0d0ct72j5j2heak2sgp4vptrtc2btdje3q","lockutxo":15}}' http://127.0.0.1:9902
-<< {"id":18,"jsonrpc":"2.0","result":"01a9f3bb967f24396293903c856e99896a514756a220266afa347a8b8c7f0038"}
-
 >> bigbang-cli sendfrom 20g0753dp5b817d7v0hbag6a4neetzfdgbcyt2pkx93hrzn97epzbyn26 1q71vfagprv5hqwckzbvhep0d0ct72j5j2heak2sgp4vptrtc2btdje3q 1 0.1 -f=a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0
 << 8f92969642024234481e104481f36145736b465ead2d52a6657cf38bd52bdf59
 
 >> curl -d '{"id":53,"method":"sendfrom","jsonrpc":"2.0","params":{"from":"20g0753dp5b817d7v0hbag6a4neetzfdgbcyt2pkx93hrzn97epzbyn26","to":"1q71vfagprv5hqwckzbvhep0d0ct72j5j2heak2sgp4vptrtc2btdje3q","amount":1.00000000,"txfee":0.10000000,"fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0"}}' http://127.0.0.1:9902
 << {"id":53,"jsonrpc":"2.0","result":"8f92969642024234481e104481f36145736b465ead2d52a6657cf38bd52bdf59"}
+
+>> bigbang-cli sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h 12.345 1 -sm='1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103' -ss='a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c' -f='92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f'
+<< 8f92969642024234481e104481f36145736b465ead2d52a6657cf38bd52bdf59
+
+>> curl -d '{"id":53,"method":"sendfrom","jsonrpc":"2.0","params":{"from":"20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3","to":"1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h","amount":12.345000,"txfee":1.00000000,"sm":"1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103", "ss":"a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c","fork":"92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"}}' http://127.0.0.1:9902
+<< {"id":53,"jsonrpc":"2.0","result":"5ce79ba78b44f8710710c8e35b8d3b725c2f994d4038b74fda84f0b061c01a76"}
 ```
 **Errors:**
 ```
@@ -1700,7 +1799,7 @@ Returns transaction id
 * {"code":-401,"message":"The signature is not completed"}
 * {"code":-10,"message":"Tx rejected : xxx"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### createtransaction
 **Usage:**
@@ -1708,7 +1807,7 @@ Returns transaction id
         createtransaction <"from"> <"to"> <$amount$> ($txfee$) (-f="fork") (-d="data")
 
 <amount> and <txfee> are real and rounded to the nearest 0.000001.
-Returns serialized tx.
+Return serialized tx.
 ```
 **Arguments:**
 ```
@@ -1751,14 +1850,14 @@ Returns serialized tx.
 * {"code":-6,"message":"Unknown fork"}
 * {"code":-401,"message":"Failed to create transaction"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### signtransaction
 **Usage:**
 ```
         signtransaction <"txdata">
 
-Returns json object with keys:
+Return json object with keys:
 hex : raw transaction with signature(s) (hex-encoded string)
 completed : true if transaction has a completed set of signature (false if not)
 ```
@@ -1794,7 +1893,7 @@ completed : true if transaction has a completed set of signature (false if not)
 * {"code":-8,"message":"TX decode failed"}
 * {"code":-401,"message":"Failed to sign transaction"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### signmessage
 **Usage:**
@@ -1836,14 +1935,14 @@ Sign a message with the private key of an pubkey
 * {"code":-405,"message":"Key is locked"}
 * {"code":-401,"message":"Failed to sign message"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### listaddress
 **Usage:**
 ```
         listaddress
 
-List all of addresses from pub keys and template ids
+List all of the addresses from pub keys and template ids
 ```
 **Arguments:**
 ```
@@ -1934,14 +2033,14 @@ List all of addresses from pub keys and template ids
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### exportwallet
 **Usage:**
 ```
         exportwallet <"path">
 
-Export all of keys and templates from wallet to a specified file in json format.
+Export all of keys and templates from wallet to a specified file in JSON format.
 ```
 **Arguments:**
 ```
@@ -1977,14 +2076,14 @@ Export all of keys and templates from wallet to a specified file in json format.
 * {"code":-401,"message":"Unkown template"}
 * {"code":-401,"message":"filesystem_error"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### importwallet
 **Usage:**
 ```
         importwallet <"path">
 
-Import keys and templates from archived file in json format to wallet.
+Import keys and templates from an archived file to the wallet in JSON format.
 ```
 **Arguments:**
 ```
@@ -2023,7 +2122,7 @@ Import keys and templates from archived file in json format to wallet.
 * {"code":-32602,"message":"Failed to verify serialized key"}
 * {"code":-32602,"message":"Can't import the key with empty passphrase"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### makeorigin
 **Usage:**
@@ -2095,7 +2194,7 @@ Return hex-encoded block.
 * {"code":-405,"message":"Key is locked"}
 * {"code":-401,"message":"Failed to sign message"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### verifymessage
 **Usage:**
@@ -2145,7 +2244,7 @@ Verify a signed message
 * {"code":-6,"message":"Invalid message"}
 * {"code":-6,"message":"Invalid sig"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### makekeypair
 **Usage:**
@@ -2182,14 +2281,14 @@ Make a public/private key pair.
 ```
 	none
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### getpubkeyaddress
 **Usage:**
 ```
         getpubkeyaddress <"pubkey"> (-r="reversal")
 
-Returns encoded address for the given pubkey.
+Return encoded address for the given public key.
 ```
 **Arguments:**
 ```
@@ -2220,14 +2319,14 @@ Returns encoded address for the given pubkey.
 ```
 * {"code":-6,"message":"Invalid pubkey"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### gettemplateaddress
 **Usage:**
 ```
         gettemplateaddress <"tid">
 
-Returns encoded address for the given template id.
+Return encoded address for the given template id.
 ```
 **Arguments:**
 ```
@@ -2256,14 +2355,14 @@ Returns encoded address for the given template id.
 ```
 * {"code":-6,"message":"Invalid tid"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### maketemplate
 **Usage:**
 ```
         maketemplate <"type"> <{delegate}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>
 
-Returns encoded address for the given template id.
+Return encoded address for the given template id.
 ```
 **Arguments:**
 ```
@@ -2369,7 +2468,7 @@ Returns encoded address for the given template id.
 * {"code":-6,"message":"Invalid parameter, missing owner address"}
 * {"code":-6,"message":"template type error. type: xxx"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### decodetransaction
 **Usage:**
@@ -2428,16 +2527,73 @@ Return a JSON object representing the serialized, hex-encoded transaction.
 * {"code":-8,"message":"TX decode failed"}
 * {"code":-6,"message":"Unknown anchor block"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
+---
+### listunspent
+**Usage:**
+```
+        listunspent <-f="forkid"> <-a="addr"> <-s|-nos*sum*> (-n=max)
+
+Return a JSON object listing unspent utxo by user specifying arguments forkid and address
+```
+**Arguments:**
+```
+ -f="forkid"                            (string, required) in which of forks transaction occurs
+ -a="addr"                              (string, required) address to receive the unspent utxo
+ -s|-nos*sum*                           (bool, required, default=true) whether to summary amount
+ -n=max                                 (int, optional) maximum unspents(3 by default)
+```
+**Request:**
+```
+ "param" :
+ {
+   "forkid": "",                        (string, required) in which of forks transaction occurs
+   "addr": "",                          (string, required) address to receive the unspent utxo
+   "sum": true|false,                   (bool, required, default=true) whether to summary amount
+   "max": 0                             (int, optional) maximum unspents(3 by default)
+ }
+```
+**Response:**
+```
+ "result" :
+   [
+     "unspents":                        (object, required) unspent list of address owner
+     {
+       "txid": "",                      (string, required) txid
+       "vout": 0,                       (uint, required) tx output point
+       "to": "",                        (string, required) address to receive tokens
+       "amount": 0.0,                   (double, required) amount
+       "txtime": 0,                     (uint, required) time transaction made
+       "lockuntil": 0,                  (uint, required) lockuntil
+       "forkid": "",                    (string, required) forkid
+       "accumulate": 0.0                (double, required) accumulated amount
+     }
+   ]
+```
+**Examples:**
+```
+>> bigbang-cli listunspent -s=true -f=00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069 -a=1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5
+<< [{"txid":"5dc933e8de7212fe051ee97232ae3d14cb4b5474174b45d1f28b91a8c852853a","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":0.000001,"txtime":1573467112,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":0.000001},{"txid":"5dc94645f8842b3aa0281fcf380f49df77189a535ed87196ac3a01e15e877f4a","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":1.000000,"txtime":1573471813,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":1.000001},{"txid":"5dc945d730c57f9f36d9a10bf1b8c21b76d25aa92df21e04205d73320d9d14d2","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":0.001000,"txtime":1573471703,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":1.001001}]
+
+>> curl -d '{"id":1,"method":"listunspent","jsonrpc":"2.0","params":{"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","addr":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","max":3,"sum":false}}' http://127.0.0.1:9904
+<< {"id":1,"jsonrpc":"2.0","result":[{"txid":"5dc933e8de7212fe051ee97232ae3d14cb4b5474174b45d1f28b91a8c852853a","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":0.000001,"txtime":1573467112,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":0.000000},{"txid":"5dc94645f8842b3aa0281fcf380f49df77189a535ed87196ac3a01e15e877f4a","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":1.000000,"txtime":1573471813,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":0.000000},{"txid":"5dc945d730c57f9f36d9a10bf1b8c21b76d25aa92df21e04205d73320d9d14d2","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":0.001000,"txtime":1573471703,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":0.000000}]}
+```
+**Errors:**
+```
+* {"code":-401,"message":"nMax must be more than or equal to -1."}
+* {"code":-401,"message":"Address as an argument should be provided."}
+* {"code":-401,"message":"Acquiring unspent list failed."}
+```
+##### [Back to top](#commands)
 ---
 ### getwork
 **Usage:**
 ```
         getwork <"spent"> <"privkey"> ("prev")
 
-If (prev hash) is matched with the current primary chain,returns true
+If (prev hash) is matched with the current primary chain,return true
 If next block is not generated by proof-of-work,return false
-Otherwise, returns formatted proof-of-work parameters to work on:
+Otherwise, return formatted proof-of-work parameters to work on:
 "prevblockheight" : prevblock height
 "prevblockhash" : prevblock hash
 "prevblocktime" : prevblock timestamp
@@ -2490,14 +2646,14 @@ Otherwise, returns formatted proof-of-work parameters to work on:
 ```
 * {"code" : -32603, "message" : "The primary chain is invalid."}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### submitwork
 **Usage:**
 ```
         submitwork <"data"> <"spent"> <"privkey">
 
-Attempts to construct and submit new block to network
+Attempt to construct and submit new block to network
 Return hash of new block.
 ```
 **Arguments:**
@@ -2535,7 +2691,7 @@ Return hash of new block.
 * {"code" : -6, "message" : "Block rejected : operation failed"}
 * {"code" : -6, "message" : "Block rejected : block proof-of-work is invalid"}
 ```
-##### [Back to top](#introduction)
+##### [Back to top](#commands)
 ---
 ### querystat
 **Usage:**
