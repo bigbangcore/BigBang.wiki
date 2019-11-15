@@ -7,7 +7,7 @@ https://github.com/bigbangcore/BigBang/releases
 
 
 ## 2. Run the executable program
-Use the command **"./bigbang makekeypair"** to generate one public-private key pairs, and use the command **"./bigbang getpubkeyaddress $pubkey"** to obtain the corresponding public key address through the public key of one group of these keys that we will use them later.  
+Use the command **"./bigbang makekeypair"** to generate two group of public-private key pairs, and use the command **"./bigbang getpubkeyaddress $pubkey"** to obtain the corresponding public key address through the public key of one group of these keys that we will use them later.  
 
 **NOTE:** In the windows operating system,when executing the program in your current directory, please change the **". /bigbang"** command to **"bigbang"**. Same below.
 
