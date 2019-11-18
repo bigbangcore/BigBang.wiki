@@ -7,6 +7,6 @@ BigBang Wiki contains **Quick Start**, **Reference** and **Workflow** parts. The
  - BigBang Whitepaper: https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper.pdf
  - Quick Start: [[Take a tour of BigBang]]
  - Collaborator: Create an [issue](https://github.com/bigbangcore/BigBang/issues), or contribute code by complying with [[BigBang Open source Style Guides]]
- - **If you just want to participate in POW mining by Connect to The Pool, [click here](https://github.com/bigbangcore/BigBang/wiki/Mining-Guide) to view the document**
+ - **If you just want to participate in PoW mining by connect to the pool, [click here](https://github.com/bigbangcore/BigBang/wiki/Mining-Guide) to view the document**
 
 [[English](https://github.com/bigbangcore/BigBang/wiki)] | [[中文](https://github.com/bigbangcore/BigBang/wiki/%E9%A6%96%E9%A1%B5)]
