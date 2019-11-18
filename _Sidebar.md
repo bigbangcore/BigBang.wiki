@@ -19,7 +19,7 @@
 ## Collaborator
  - [BigBang Open-source Style Guides](https://github.com/bigbangcore/BigBang/wiki/BigBang-Open-source-Style-Guides)
  - [[Common Test Command Document]]
- - [Bigbang Core Public Beta Activities](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
+ - [Bigbang Core Public Beta Activities](https://github.com/bigbangcore/BigBang/wiki/Bigbang-Core-Public-Beta-Activities)
 
 
 # 中文文档
