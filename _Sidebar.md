@@ -13,14 +13,13 @@
 ## Reference
  - [[JSON RPC]]
  - [[Command Line Tool]]
- - [[通用Tx vchData系列化定义]]
- - [[出块奖励分布]]
+ - [TX vchdata serialization definition](https://github.com/bigbangcore/BigBang/wiki/%E9%80%9A%E7%94%A8Tx-vchData%E7%B3%BB%E5%88%97%E5%8C%96%E5%AE%9A%E4%B9%89)
+ - [Reward Distribution Of Blocks](https://github.com/bigbangcore/BigBang/wiki/Reward-Distribution-Of-Blocks)
 
 ## Collaborator
- - [[BigBang Open-source Style Guides]]
- - [[BigBang开源项目风格指南]]
+ - [BigBang Open-source Style Guides](https://github.com/bigbangcore/BigBang/wiki/BigBang-Open-source-Style-Guides)
  - [[Common Test Command Document]]
- - [[BigBang Core 公测活动]]
+ - [Bigbang Core Public Beta Activities](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
 
 
 # 中文文档
@@ -42,7 +41,6 @@
  - [[出块奖励分布]]
 
 ## 社区参与
- - [[BigBang Open-source Style Guides]]
  - [[BigBang开源项目风格指南]]
  - [[Common Test Command Document]]
  - [[BigBang Core 公测活动]]
