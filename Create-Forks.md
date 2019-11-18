@@ -25,8 +25,11 @@ https://github.com/bigbangcore/BigBang/releases
 ```
 
 ### Start the main chain
+```
 ./bigbang stop  
 ./bigbang -daemon  
+```
+
 **NOTE:** In the windows operating system,when executing the program in your current directory, please change the **". /bigbang"** command to **"bigbang"**. Same below. 
 
 ### Unlock wallet
@@ -58,8 +61,9 @@ https://github.com/bigbangcore/BigBang/releases
 ```
 
 ### Add template for create fork chain
-* Command:./bigbang addnewtemplate fork '{"redeem":"wallet address","fork":"fork chain ID returned in the previous operation"}'  
 ```
+* Command:./bigbang addnewtemplate fork '{"redeem":"wallet address","fork":"fork chain ID returned in the previous operation"}'  
+
 ./bigbang addnewtemplate fork "{\"redeem\":\"15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28\",\"fork\":\"557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783\"}"  
 20c07j7pt2faqc7xspvz8c2qx1xp2zhsenx1379cjjd9xvrnph1kx8gj8  
 ```
