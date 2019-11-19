@@ -28,7 +28,7 @@
    + [46th month, 51st month):Total 3.85%,  reward 179/block = 232/block - 53/block
    + [51st month, 56th month):Total 2.71%,  reward 126/block = 179/block - 53/block
    + [56th month, 61st month):Total 1.57%,  reward 73/block  = 126/block - 53/block
-   + [61st month, ∞):1% growth per year，reward 20/block = 73/block - 53/block
+   + [61st month, ∞):1% growth per year,reward 20/block = 73/block - 53/block
  - Assume 30 days per month
 
 ### Sketch Map
