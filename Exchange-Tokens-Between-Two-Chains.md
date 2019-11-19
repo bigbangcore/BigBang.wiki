@@ -1,13 +1,13 @@
-## 准备工作
+### Preparations
 
-* 先根据[fork创建指南](https://github.com/bigbangcore/BigBang/wiki/fork创建指南)完成相关的操作，我们下边的操作将基于fork的正常创建和POW的正常出块  
+* First, complete the relevant operations according to the **"[Create Forks](https://github.com/bigbangcore/BigBang/wiki/Create-Forks)"**, and our next operations will be based on the normal creation of fork and the generation of blocks by Pow.  
 
-1) POW操作指南：https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97  
-2) fork创建指南：https://github.com/bigbangcore/BigBang/wiki/fork创建指南  
-3) 可执行程序下载地址（请选择最新版下载）：  
+1) PoW Guide:https://github.com/bigbangcore/BigBang/wiki/PoW-Guide 
+2) Create Forks:https://github.com/bigbangcore/BigBang/wiki/Create-Forks  
+3) Download address of executable program (please select the latest version):
 https://github.com/bigbangcore/BigBang/releases
 
-## 列出所有分支
+### Get all of forks
 
 ```
 ./bigbang listfork
@@ -24,7 +24,7 @@ https://github.com/bigbangcore/BigBang/releases
     {
         "fork" : "92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f",
         "name" : "BigBang Network",
-        "symbol" : "BIG",
+        "symbol" : "BBC",
         "isolated" : true,
         "private" : false,
         "enclosed" : false,
@@ -34,7 +34,7 @@ https://github.com/bigbangcore/BigBang/releases
 
 ```
 
-## 当前公链中的Token情况
+### Get some account information through **getbalance**
 
 ```
 ./bigbang getbalance
@@ -95,25 +95,25 @@ https://github.com/bigbangcore/BigBang/releases
 
 ```
 
-## 跨链交易参数准备  
+### Parameter preparation for the exchange between two different forks  
 
 ```
-# 参与跨链交易的fork1  
+# fork1  
 fork_m:92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f  
-# 参与跨链交易的fork2
+# fork2
 fork_s:557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783  
-# 参与跨链交易的主钱包地址  
+# the main wallet address  
 addr_m:1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm  
-# 参与跨链交易的从钱包地址  
+# the second wallet address  
 addr_s:15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28  
-# 约定的主钱包所在支链锁定的区块高度（不是锁定的数量，所以设置这个值之前，请先查看当前区块高度是多少）  
+# The agreed lock block height of the fork chain where the first wallet will be located (not the number of locks, so please check the current block height before setting this value)  
 height_m:200  
-# 约定的从钱包所在支链锁定的指定区块高度  
+# The agreed lock block height of the fork chain where the second wallet will be located  
 height_s:210  
 
 ```
 
-## 添加跨链交易模板，返回一个模板地址
+## Add template for the exchange,return a template address
 
 ```
 ./bigbang addnewtemplate exchange "{\"addr_m\":\"1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm\",\"addr_s\":\"15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28\",\"height_m\":200,\"height_s\":210,\"fork_m\":\"92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f\",\"fork_s\":\"557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783\"}"  
@@ -122,8 +122,8 @@ height_s:210
 
 ```
 
-## 交易开始
-* 交易双方朝跨链交易模板地址转账，Token转出地址可以是任意有Token的地址，记得后面要带fork参数-f来指定所操作的是哪一条支链
+### Exchange start
+* Send tokens to the address of exchange template specified by both sides of exchange. The transfer out address of token can be any address has tokens. Remember to set the fork parameter **"-f"** to specify which fork to operate.
 
 ```
 ./bigbang sendfrom 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 13.345 1 -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"  
@@ -134,7 +134,7 @@ height_s:210
 
 ```
 
-## 查看交易情况
+### View transactions
 
 ```
 ./bigbang gettransaction 5ce76b63c1d8b3cc62db8b794c51988daa2b45b50043a0099c6975125e19ed05
@@ -189,7 +189,7 @@ height_s:210
 
 ```
 
-## 验证跨链交易模板
+### Verify cross fork exchange template
 
 ```
 ./bigbang validateaddress 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
@@ -217,17 +217,17 @@ height_s:210
 
 ```
 
-## 对模板地址签名
-* 使用公钥对模板地址进行签名，此时钱包必须处于打开状态，否则签名不成功。-a这个参数表示是对地址的签名
+## Sign template address
+* Use the public key to sign the template address. At this time, the wallet must be unlocked, or the signature will not succeed.The parameter **"-a"** represents the signature to the address
 
 ```
-# 主签名：  
+# First signature:  
 
 ./bigbang unlockkey da915f7d9e1b1f6ed99fd816ff977a7d1f17cc95ba0209eef770fb9d00638b49 123456
 ./bigbang signmessage da915f7d9e1b1f6ed99fd816ff977a7d1f17cc95ba0209eef770fb9d00638b49 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 -a
 1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103
 
-# 从签名：  
+# Second signature:  
 
 ./bigbang unlockkey 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f 123456
 ./bigbang signmessage 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f  20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 -a
@@ -235,8 +235,8 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-## 签名验证
-* 相互验证对方的签名，返回true表示信息无误，-a参数表示该签名是针对地址的  
+### Verifying signature:
+* Verification signature by each other, return true to indicate that the information is correct, the parameter **"-a"** indicates that the signature is for the address  
 
 ```
 ./bigbang verifymessage 14d39e3a7e7c408eceb8dbb213cfe047bed25aa1e8e317e08c65f3f577f73e2f 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c -a
@@ -245,8 +245,8 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-## 查看存入Token
-* 先看看在我们的跨链交易模板上，参与交易的双方各存入了有多少Token
+### View Tokens
+* First, let's see how many tokens are deposited by each party involved in the exchange in our transaction template
 
 ```
 ./bigbang getbalance -a=20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
@@ -271,9 +271,12 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-## 各自取走交易Token
-* 命令：./bigbang sendfrom "模板地址" "钱包地址" "要转走的Token" "交易费" "-sm:主签名 " "-ss:从签名" "-f:交易对方的Token所在的支链hash"
-* 说明：取走的是对方钱包所在支链上的Token
+### Take the tokens out of the exchange template
+```
+Command:./bigbang sendfrom "exchange template address" "wallet address" "amount" "fee" "-sm:the first signature" "-ss:the second signature" "-f:forkID"
+```
+
+**NOTE:**The tokens are taken from the fork where the trading partner's wallet is located.
 
 ```
  ./bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28 13.345 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"
@@ -284,7 +287,8 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-* 注意：将跨链交易模板地址中的钱转走的时候，要注意的一点是——交易费需要在模板地址余额中扣除
+**NOTE:**  
+Deduct transaction fee from template address balance.
 
 ```
 ./bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28 12.345 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"
@@ -292,7 +296,7 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-* 查看最后交易情况
+* View the balance situation
 
 ```
 ./bigbang getbalance -a=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
@@ -317,7 +321,7 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-* 另一个用户的转账情况  
+* Transfer situation of another account  
 
 ```
  ./bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 8.875 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783"  
@@ -325,7 +329,7 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-* 查看最后交易情况
+* View the balance situation at last
 
 ```
 ./bigbang getbalance -a=1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm
@@ -350,7 +354,7 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-## 查看交易
+### View transactions
 
 ```
 ./bigbang gettransaction 5ce79ba78b44f8710710c8e35b8d3b725c2f994d4038b74fda84f0b061c01a76
@@ -405,7 +409,7 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-## 交易完成，再次查看交易模板
+### view the information at last
 
 ```
 ./bigbang getbalance -a=20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
@@ -430,7 +434,7 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-## 查看转账后的账户情况
+### View the account after exchange
 
 ```
 ./bigbang getbalance
@@ -463,4 +467,3 @@ a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697d
 
 ```
 
-## 注意事项
