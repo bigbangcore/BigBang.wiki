@@ -7,7 +7,7 @@
  - [PoW Guide](https://github.com/bigbangcore/BigBang/wiki/PoW-Guide)
  - [DPoS Guide](https://github.com/bigbangcore/BigBang/wiki/DPOS-Guide)
  - [Create Forks](https://github.com/bigbangcore/BigBang/wiki/Create-Forks)
- - [Exchange Tokens Between Two Chains](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
+ - [Exchange Tokens Between Two Chains](https://github.com/bigbangcore/BigBang/wiki/Exchange-Tokens-Between-Two-Chains)
  - [Mining by Connect to The Pool](https://github.com/bigbangcore/BigBang/wiki/Mining-Guide)
 
 ## Reference
