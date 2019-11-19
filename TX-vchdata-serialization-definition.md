@@ -1,17 +1,19 @@
-使用Tx必须同时满足以下要求
+To use TX, the following conditions must be met at the same time
+---------------------------------------------------------------------------------------------------------
 1. nType = TX_TOKEN
-2. sendTo 地址类型为pubkey，或者TemplateId = TEMPLATE_WEIGHTED / TEMPLATE_MULTISIG
-3. vchData 不为空
+2. sendTo: the address type is pubkey,or TemplateId = TEMPLATE_WEIGHTED / TEMPLATE_MULTISIG
+3. vchData is not null
 
 ```
 0               16   20 21        x                                              E
 |________________|____|_|_________|______________________________________________|
 ```
 
-* byte0 ~ byte15 ： UUID （RFC 4122)；
-* byte16 ~ byte19 : timestamp (UTC in second);
-* byte20 : szDesc ， strDescription长度，0表明没有strDescription段；
-* 如果 szDesc 不为0, 从byte21开始为strDescription，长度szDesc；strDescription应经过base64进行编码，编码后长度不超过255字节；
-* 随后是用户定义数据段，建议采用MessagePack/BSON封装。
+* byte0 ~ byte15 : UUID （RFC 4122)
+* byte16 ~ byte19 : timestamp (UTC in second)
+* byte20 : szDesc , strDescription size，if the value is 0, it is said that no strdescription field
+* If "szDesc" value is not 0, Strdescription from 21st byte，size is "szDesc". Strdescription needs to be encoded with Base64, and the encoded length cannot exceed 255 bytes.
+* Then there are user-defined data segments. It is recommended to use “MessagePack/BSON” for encapsulation
 
-应用按UUID建立索引，可以通过UUID、timestamp进行Tx查询检索。
+**NOTE:**
+The application is indexed by UUID, and TX query and retrieval can be performed by UUID and timestamp.
