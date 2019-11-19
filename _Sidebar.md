@@ -13,7 +13,7 @@
 ## Reference
  - [[JSON RPC]]
  - [[Command Line Tool]]
- - [TX vchdata serialization definition](https://github.com/bigbangcore/BigBang/wiki/%E9%80%9A%E7%94%A8Tx-vchData%E7%B3%BB%E5%88%97%E5%8C%96%E5%AE%9A%E4%B9%89)
+ - [TX vchdata serialization definition](https://github.com/bigbangcore/BigBang/wiki/TX-vchdata-serialization-definition)
  - [Reward Distribution Of Blocks](https://github.com/bigbangcore/BigBang/wiki/Reward-Distribution-Of-Blocks)
 
 ## Collaborator
