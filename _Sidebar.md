@@ -42,5 +42,5 @@
 
 ## 社区参与
  - [[BigBang开源项目风格指南]]
- - [[Common Test Command Document]]
+ - [[通用测试命令文件]]
  - [[BigBang Core 公测活动]]
