@@ -15,7 +15,6 @@
  - [[Command Line Tool]]
  - [TX vchdata serialization definition](https://github.com/bigbangcore/BigBang/wiki/TX-vchdata-serialization-definition)
  - [Reward Distribution Of Blocks](https://github.com/bigbangcore/BigBang/wiki/Reward-Distribution-Of-Blocks)
- - [Distributed BLOB Protocol](https://github.com/bigbangcore/BigBang/wiki/Distributed-BLOB-Protocol)
 
 ## Collaborator
  - [BigBang Open-source Style Guides](https://github.com/bigbangcore/BigBang/wiki/BigBang-Open-source-Style-Guides)
@@ -39,7 +38,8 @@
  - [[JSON RPC]]
  - [[Command Line Tool]]
  - [[通用Tx vchData系列化定义]]
- - [[出块奖励分布]]
+ - [[出块奖励分布]] 
+ - [[Distributed BLOB Protocol]]
 
 ## 社区参与
  - [[BigBang开源项目风格指南]]
