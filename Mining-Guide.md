@@ -39,38 +39,63 @@ Modify Your Configuration File
 The preferred way to start mining is to use the configuration file [JSON config file](config.json), which is more flexible and user-friendly. Although you can start a program using the command line,but it does not cover all features. For example, setting configuration files for different algorithms, and important options can be completed by modifying the configuration files or executing API calls during program running without restarting miner. The contents of the configuration file are as follows:
 ```
 {
-    "autosave": false,
+    "api": {
+        "id": null,
+        "worker-id": null
+    },
+    "http": {
+        "enabled": false,
+        "host": "127.0.0.1",
+        "port": 0,
+        "access-token": null,
+        "restricted": true
+    },
+    "autosave": true,
+    "version": 1,
     "background": false,
     "colors": true,
-    "retries": 5,
-    "retry-pause": 5,
-    "syslog": false,
+    "randomx": {
+        "init": -1,
+        "numa": true
+    },
+    "cpu": {
+        "enabled": true,
+        "huge-pages": true,
+        "hw-aes": null,
+        "priority": null,
+        "asm": true,
+        "argon2-impl": null,
+        "cn/bbc": [
+            0,
+            1,
+            2,
+            3
+        ]
+    },
+    "donate-level": 1,
+    "donate-over-proxy": 1,
     "log-file": null,
-    "print-time": 60,
-    "av": 0,
-    "safe": false,
-    "max-cpu-usage": 85,
-    "cpu-priority": 3,
     "pools": [
         {
             "algo": "cn/bbc",
-            "url": "bbc01.bbcpool.io:3333",//this is the pool address you will connect to
-            "user": "1dtxf4e89n52eyttgnwhrjwgesez3edk8k9gfcjfq94yas0qb4j67vqz7",//this is your wallet address
+            "url": "bbc.uupool.cn:12812",
+            "user": "1tp1qxcytshfdyn64yxd5hra6bx2f5qzbxnhvwhgchggwnxzkp29k29ee",
             "pass": "x",
-            "rig-id": "yourName",//this is your name
+            "rig-id": "my name",
             "nicehash": true,
             "keepalive": true,
             "enabled": true,
-            "tls": false,//set it as ture if you will be using the port 9999
-            "tls-fingerprint": null
+            "tls": false,
+            "tls-fingerprint": null,
+            "daemon": false
         }
     ],
-    "threads": 1,
-    "api": {
-        "port": 0,
-        "access-token": null,
-        "worker-id": null
-    }
+    "print-time": 60,
+    "retries": 5,
+    "retry-pause": 5,
+    "syslog": false,
+    "user-agent": null,
+    "watch": true
 }
 ```
 
