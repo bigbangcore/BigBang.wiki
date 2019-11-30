@@ -13,7 +13,7 @@
 testnet<br>
 listen4<br>
 statdata<br>
-dnseed=18.138.93.175<br>
+dnseed=15.188.165.143<br>
 gateway=<br>
 cryptonightaddress=<br>
 cryptonightkey=<br>
