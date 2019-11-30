@@ -40,39 +40,76 @@ make
 
 ```
 {
-    "autosave": false,
+    "api": {
+        "id": null,
+        "worker-id": null
+    },
+    "http": {
+        "enabled": false,
+        "host": "127.0.0.1",
+        "port": 0,
+        "access-token": null,
+        "restricted": true
+    },
+    "autosave": true,
+    "version": 1,
     "background": false,
     "colors": true,
-    "retries": 5,
-    "retry-pause": 5,
-    "syslog": false,
+    "randomx": {
+        "init": -1,
+        "numa": true
+    },
+    "cpu": {
+        "enabled": true,
+        "huge-pages": true,
+        "hw-aes": null,
+        "priority": null,
+        "asm": true,
+        "argon2-impl": null,
+        "cn/bbc": [
+            0,
+            1,
+            2,
+            3
+        ]
+    },
+    "donate-level": 1,
+    "donate-over-proxy": 1,
     "log-file": null,
-    "print-time": 60,
-    "av": 0,
-    "safe": false,
-    "max-cpu-usage": 85,
-    "cpu-priority": 3,
     "pools": [
         {
             "algo": "cn/bbc",
-            "url": "18.139.37.48:3333",//这是你要连接的矿池地址
-            "user": "1jtacnnqtrmm6g7n0tphyjrqp0rkapvr49m2qwhx8kt6x8c83mh2c19ds",//这是钱包地址
+            "url": "bbc.uupool.cn:12812",
+            "user": "1tp1qxcytshfdyn64yxd5hra6bx2f5qzbxnhvwhgchggwnxzkp29k29ee",
             "pass": "x",
-            "rig-id": "your name",//这是你的名字
+            "rig-id": "my name",
             "nicehash": true,
             "keepalive": true,
             "enabled": true,
-            "tls": false,//如果你使用9999端口，那么这里你得设置为ture
-            "tls-fingerprint": null
+            "tls": false,
+            "tls-fingerprint": null,
+            "daemon": false
         }
     ],
-    "threads": 1,
-    "api": {
-        "port": 0,
-        "access-token": null,
-        "worker-id": null
-    }
+    "print-time": 60,
+    "retries": 5,
+    "retry-pause": 5,
+    "syslog": false,
+    "user-agent": null,
+    "watch": true
 }
+```
+需要修改的参数：
+```
+"background": false, # 是否在后台运行程序，true：在后台运行，false：在前台运行
+"cn/bbc": [ # 配置多线程对应的CPU号，CPU号从0开始
+  0, # CPU 0
+  1, # CPU 1
+  2, # CPU 2
+  3  # CPU 3
+]
+"user": "1tp1qxcytshfdyn64yxd5hra6bx2f5qzbxnhvwhgchggwnxzkp29k29ee", # 填写接收BBC的地址
+"rig-id": "my name", # 填写自已的名字
 ```
 
 执行选项
