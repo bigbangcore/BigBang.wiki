@@ -171,4 +171,4 @@ If your profile is in the same directory as the executable program,you should st
 
 View Your Rewards
 ----------------------------------------------------------------------------------------------
-You can click [here](http://bbc01.bbcpool.io) log in to the [pool](http://bbc01.bbcpool.io), select **worker statistics**, and then enter your wallet address, your can view the data of rewards.
+You can click [here](https://uupool.cn/bbc/) log in to the pool, select **worker statistics**, and then enter your wallet address, your can view the data of rewards.
