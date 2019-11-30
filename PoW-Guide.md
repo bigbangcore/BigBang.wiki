@@ -51,7 +51,7 @@ cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
 cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0  
 listen4   
 #Set dnseed IP address  
-dnseed=18.138.93.175   
+dnseed=15.188.165.143   
 #By default, the IP address of the gateway can not be provided. At this time, only data can be synchronized, and external services cannot be provided  
 #gateway=127.0.0.1   
 #use test net,do not set this parameter in real environment  
@@ -66,7 +66,7 @@ dnseed=18.138.93.175
 ```
 cryptonightaddress and cryptonightkey: They are the related parameters of POW. If you don't do POW mining, add "#" in front of them  
 listen4: listen IPv4 address  
-dnseed: Address of dnseed server,IP of dnseed server in this test is 18.138.93.175 (required)  
+dnseed: Address of dnseed server,Official recommendation 15.188.165.143 (required)  
 gateway:Refers to the address of the external service provided by this node.If the node server is on the public network, fill in the local IP address.if it is on the internal network,fill in the corresponding public IP address of the node,and the IP address needs to be mapped on the router to the 9903 port on the local machine  
 testnet:if you set this parameter,it indicates that you will access the test network  
 
