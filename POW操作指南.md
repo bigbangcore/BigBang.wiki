@@ -53,7 +53,7 @@ testnet
 ```
 cryptonightaddress和cryptonightkey：为POW挖矿的相关参数，不需要挖矿则在前面加#号注释
 listen4：监控IPV4地址
-dnseed：dnseed服务器地址，本次测试的dnseed服务器IP为18.138.93.175（必填）
+dnseed：dnseed服务器地址，官方推荐的dnseed服务器IP为15.188.165.143（必填）
 gateway：指本节点对外提供服务的地址。如果节点服务器在公网上，则填写本机IP地址，如果是在内网，则需要填写节点对应的公网IP地址，并且
 需要在路由器上将地址映射到本机的9903端口上
 testnet：为测试网络参数，表示接入的是测试网络
