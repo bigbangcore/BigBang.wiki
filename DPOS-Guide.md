@@ -53,7 +53,7 @@ listen4
 statdata
 
 # Fill in the dnseed address.If there is no dnseed,you need to fill in the addnode parameter 
-dnseed=18.138.93.175
+dnseed=15.188.165.143
 
 # By default, the IP address of the gateway can not be provided. At this time, only data can be synchronized, and external services cannot be provided
 # gateway=
