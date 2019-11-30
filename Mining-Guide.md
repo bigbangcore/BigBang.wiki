@@ -98,6 +98,18 @@ The preferred way to start mining is to use the configuration file [JSON config 
     "watch": true
 }
 ```
+modify param:
+```
+"background": false, # Run in background or not
+"cn/bbc": [ # multi-thread config
+  0, # cpu 0
+  1, # cpu 1
+  2, # cpu 2
+  3  # cpu 3
+]
+"user": "1tp1qxcytshfdyn64yxd5hra6bx2f5qzbxnhvwhgchggwnxzkp29k29ee", # Fill in the address to receive the BBC
+"rig-id": "my name", # Fill in your name
+```
 
 Options
 ----------------------------------------------------------------------------------------------
