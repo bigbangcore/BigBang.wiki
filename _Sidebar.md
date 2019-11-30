@@ -9,6 +9,7 @@
  - [Create Forks](https://github.com/bigbangcore/BigBang/wiki/Create-Forks)
  - [Exchange Token Between Two Forks](https://github.com/bigbangcore/BigBang/wiki/Exchange-Token-Between-Two-Forks)
  - [Mining by Connect to The Pool](https://github.com/bigbangcore/BigBang/wiki/Mining-Guide)
+ - [Miner](https://github.com/bigbangcore/miner/releases)
 
 ## Reference
  - [[JSON RPC]]
@@ -33,6 +34,7 @@
  - [fork创建指南](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)
  - [跨链交易](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
  - [PoW挖矿指南](https://github.com/bigbangcore/BigBang/wiki/POW%E6%8C%96%E7%9F%BF%E6%8C%87%E5%8D%97)
+ - [Miner](https://github.com/bigbangcore/miner/releases)
 
 ## 参考资料
  - [[JSON RPC]]
