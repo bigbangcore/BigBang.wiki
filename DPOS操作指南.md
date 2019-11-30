@@ -38,7 +38,7 @@ listen4
 # 启动统计功能  
 statdata
 # 填写DNSEED地址，如果没有DNSEED，需要填写addnode参数  
-dnseed=18.138.93.175
+dnseed=15.188.165.143
 
 # gateway默认不提供，则只能同步数据而不能对外提供服务
 # gateway=
