@@ -54,10 +54,10 @@ The preferred way to start mining is to use the configuration file [JSON config 
     "pools": [
         {
             "algo": "cn/bbc",
-            "url": "18.139.37.48:3333",//this is the pool address you will connect to
-            "user": "1jtacnnqtrmm6g7n0tphyjrqp0rkapvr49m2qwhx8kt6x8c83mh2c19ds",//this is your wallet address
+            "url": "bbc01.bbcpool.io:3333",//this is the pool address you will connect to
+            "user": "1dtxf4e89n52eyttgnwhrjwgesez3edk8k9gfcjfq94yas0qb4j67vqz7",//this is your wallet address
             "pass": "x",
-            "rig-id": "your name",//this is your name
+            "rig-id": "yourName",//this is your name
             "nicehash": true,
             "keepalive": true,
             "enabled": true,
@@ -134,4 +134,4 @@ If your profile is in the same directory as the executable program,you should st
 
 View Your Rewards
 ----------------------------------------------------------------------------------------------
-You can click [here](http://18.139.37.48) log in to the [pool](http://18.139.37.48), select **worker statistics**, and then enter your wallet address, your can view the data of rewards.
+You can click [here](http://bbc01.bbcpool.io) log in to the [pool](http://bbc01.bbcpool.io), select **worker statistics**, and then enter your wallet address, your can view the data of rewards.
