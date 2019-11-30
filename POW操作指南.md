@@ -39,7 +39,7 @@ cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
 cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
 listen4 
 #设置种子节点IP地址
-dnseed=18.138.93.175 
+dnseed=15.188.165.143 
 #gateway默认不提供，则只能同步数据而不能对外提供服务
 #gateway=127.0.0.1 
 #设置使用测试网络
