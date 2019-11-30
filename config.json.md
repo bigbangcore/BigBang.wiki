@@ -1,36 +1,61 @@
 ```
 {
-    "autosave": false,
+    "api": {
+        "id": null,
+        "worker-id": null
+    },
+    "http": {
+        "enabled": false,
+        "host": "127.0.0.1",
+        "port": 0,
+        "access-token": null,
+        "restricted": true
+    },
+    "autosave": true,
+    "version": 1,
     "background": false,
     "colors": true,
-    "retries": 5,
-    "retry-pause": 5,
-    "syslog": false,
+    "randomx": {
+        "init": -1,
+        "numa": true
+    },
+    "cpu": {
+        "enabled": true,
+        "huge-pages": true,
+        "hw-aes": null,
+        "priority": null,
+        "asm": true,
+        "argon2-impl": null,
+        "cn/bbc": [
+            0,
+            1,
+            2,
+            3
+        ]
+    },
+    "donate-level": 1,
+    "donate-over-proxy": 1,
     "log-file": null,
-    "print-time": 60,
-    "av": 0,
-    "safe": false,
-    "max-cpu-usage": 85,
-    "cpu-priority": 3,
     "pools": [
         {
             "algo": "cn/bbc",
-            "url": "18.139.37.48:3333",//this is the pool address you will connect to
-            "user": "1jtacnnqtrmm6g7n0tphyjrqp0rkapvr49m2qwhx8kt6x8c83mh2c19ds",//this is your wallet address
+            "url": "bbc.uupool.cn:12812",
+            "user": "1tp1qxcytshfdyn64yxd5hra6bx2f5qzbxnhvwhgchggwnxzkp29k29ee",
             "pass": "x",
-            "rig-id": "your name",//this is your name
+            "rig-id": "my name",
             "nicehash": true,
             "keepalive": true,
             "enabled": true,
-            "tls": false,//if you use the port 9999,you should set it as ture,SSL support
-            "tls-fingerprint": null
+            "tls": false,
+            "tls-fingerprint": null,
+            "daemon": false
         }
     ],
-    "threads": 1,
-    "api": {
-        "port": 0,
-        "access-token": null,
-        "worker-id": null
-    }
+    "print-time": 60,
+    "retries": 5,
+    "retry-pause": 5,
+    "syslog": false,
+    "user-agent": null,
+    "watch": true
 }
 ```
