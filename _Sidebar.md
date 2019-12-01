@@ -33,7 +33,7 @@
  - [DPoS操作指南](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
  - [fork创建指南](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)
  - [跨链交易](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
- - [PoW挖矿指南](https://github.com/bigbangcore/BigBang/wiki/POW%E6%8C%96%E7%9F%BF%E6%8C%87%E5%8D%97)
+ - [使用miner连接到矿池挖矿](https://github.com/bigbangcore/BigBang/wiki/%E9%80%9A%E8%BF%87miner%E8%BF%9E%E6%8E%A5%E5%88%B0%E7%9F%BF%E6%B1%A0%E6%8C%96%E7%9F%BF)
  - [挖矿程序](https://github.com/bigbangcore/miner/releases)
 
 ## 参考资料
