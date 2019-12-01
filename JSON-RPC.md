@@ -34,7 +34,8 @@ This is the detailed BigBang JSON-RPC commands document, includes format, params
  - [encryptkey](#encryptkey): Changes the passphrase for <oldpassphrase> to <passphrase>
  - [lockkey](#lockkey): Removes the encryption key from memory, locking the key.
  - [unlockkey](#unlockkey): Unlock the key.
- - [importprivkey](#importprivkey): Adds a private key (as returned by dumpprivkey) to your wallet.
+ - [importprivkey](#importprivkey): Add a private key to your wallet.
+ - [importpubkey](#importpubkey): Add a public key to your wallet.
  - [importkey](#importkey): Reveal the serialized key corresponding to <pubkey>.
  - [exportkey](#exportkey): Reveal the serialized key corresponding to <pubkey>.
  - [addnewtemplate](#addnewtemplate): Return encoded address for the given template id.
@@ -966,6 +967,7 @@ Return Object that has pubkey as keys, associated status as values.
      {
        "key": "",                       (string, required) public key with hex system
        "version": 0,                    (int, required) public key version
+       "public": true|false,            (bool, required) is only public key or not in wallet
        "locked": true|false,            (bool, required) public key locked
        "timeout": 0                     (int, optional) public key timeout locked
      }
@@ -1160,7 +1162,7 @@ before being able to call any methods which require the key to be locked.
 ```
         importprivkey <"privkey"> <"passphrase">
 
-Adds a private key (as returned by dumpprivkey) to your wallet.
+Add a private key to your wallet.
 ```
 **Arguments:**
 ```
@@ -1191,7 +1193,44 @@ Adds a private key (as returned by dumpprivkey) to your wallet.
 ```
 * {"code":-6,"message":"Invalid private key"}
 * {"code":-6,"message":"Passphrase must be nonempty"}
-* {"code":-401,"message":"Already have key"}
+* {"code":-401,"message":"Failed to add key"}
+* {"code":-401,"message":"Failed to sync wallet tx"}
+```
+##### [Back to top](#commands)
+---
+### importpubkey
+**Usage:**
+```
+        importpubkey <"pubkey">
+
+Add a public key to your wallet.
+```
+**Arguments:**
+```
+ "pubkey"                               (string, required) private key
+```
+**Request:**
+```
+ "param" :
+ {
+   "pubkey": ""                         (string, required) private key
+ }
+```
+**Response:**
+```
+ "result": "address"                    (string, required) address of public key
+```
+**Examples:**
+```
+>> bigbang-cli importpubkey 73f3b3d8545b60e58deb791c4da33089a40d7c6156a89e76e00ac0be2a9924d5
+<< 1tmj9janyr05e0xmyn1b62z0dmj4k18td3hwyq3f5c1dn9p5kydsjpvrm
+
+>> curl -d '{"id":31,"method":"importpubkey","jsonrpc":"2.0","params":{"pubkey":"73f3b3d8545b60e58deb791c4da33089a40d7c6156a89e76e00ac0be2a9924d5"}' http://127.0.0.1:9902
+<< {"id":31,"jsonrpc":"2.0","result":"73f3b3d8545b60e58deb791c4da33089a40d7c6156a89e76e00ac0be2a9924d5"}
+```
+**Errors:**
+```
+* {"code":-6,"message":"Template id is not allowed"}
 * {"code":-401,"message":"Failed to add key"}
 * {"code":-401,"message":"Failed to sync wallet tx"}
 ```
@@ -1231,7 +1270,6 @@ Reveal the serialized key corresponding to <pubkey>.
 ```
 * {"code":-32602,"message":"Failed to verify serialized key"}
 * {"code":-32602,"message":"Can't import the key with empty passphrase"}
-* {"code":-401,"message":"Already have key"}
 * {"code":-401,"message":"Failed to add key"}
 * {"code":-401,"message":"Failed to sync wallet tx"}
 ```
@@ -1417,7 +1455,6 @@ Return encoded address for the given template.
 **Errors:**
 ```
 * {"code":-6,"message":"Invalid parameters,failed to make template"}
-* {"code":-401,"message":"Already have this template"}
 * {"code":-401,"message":"Failed to add template"}
 * {"code":-401,"message":"Failed to sync wallet tx"}
 ```
@@ -2532,55 +2569,52 @@ Return a JSON object representing the serialized, hex-encoded transaction.
 ### listunspent
 **Usage:**
 ```
-        listunspent <-f="forkid"> <-a="addr"> <-s|-nos*sum*> (-n=max)
+        listunspent <"address"> (-f="fork") (-n=max)
 
 Return a JSON object listing unspent utxo by user specifying arguments forkid and address
 ```
 **Arguments:**
 ```
- -f="forkid"                            (string, required) in which of forks transaction occurs
- -a="addr"                              (string, required) address to receive the unspent utxo
- -s|-nos*sum*                           (bool, required, default=true) whether to summary amount
- -n=max                                 (int, optional) maximum unspents(3 by default)
+ "address"                              (string, required) address to receive the unspent
+ -f="fork"                              (string, optional) fork hash
+ -n=max                                 (uint, optional, default=3) maximum unspents(0 means unlimited)
 ```
 **Request:**
 ```
  "param" :
  {
-   "forkid": "",                        (string, required) in which of forks transaction occurs
-   "addr": "",                          (string, required) address to receive the unspent utxo
-   "sum": true|false,                   (bool, required, default=true) whether to summary amount
-   "max": 0                             (int, optional) maximum unspents(3 by default)
+   "address": "",                       (string, required) address to receive the unspent
+   "fork": "",                          (string, optional) fork hash
+   "max": 0                             (uint, optional, default=3) maximum unspents(0 means unlimited)
  }
 ```
 **Response:**
 ```
  "result" :
+ {
    [
-     "unspents":                        (object, required) unspent list of address owner
+     "unspent":                         (object, required) unspent data
      {
        "txid": "",                      (string, required) txid
-       "vout": 0,                       (uint, required) tx output point
-       "to": "",                        (string, required) address to receive tokens
+       "out": 0,                        (uint, required) tx output point
        "amount": 0.0,                   (double, required) amount
-       "txtime": 0,                     (uint, required) time transaction made
-       "lockuntil": 0,                  (uint, required) lockuntil
-       "forkid": "",                    (string, required) forkid
-       "accumulate": 0.0                (double, required) accumulated amount
+       "time": 0,                       (uint, required) time transaction made
+       "lockuntil": 0                   (uint, required) lockuntil
      }
    ]
+   "sum": 0.0                           (double, required) sum of unspent amount
+ }
 ```
 **Examples:**
 ```
->> bigbang-cli listunspent -s=true -f=00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069 -a=1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5
-<< [{"txid":"5dc933e8de7212fe051ee97232ae3d14cb4b5474174b45d1f28b91a8c852853a","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":0.000001,"txtime":1573467112,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":0.000001},{"txid":"5dc94645f8842b3aa0281fcf380f49df77189a535ed87196ac3a01e15e877f4a","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":1.000000,"txtime":1573471813,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":1.000001},{"txid":"5dc945d730c57f9f36d9a10bf1b8c21b76d25aa92df21e04205d73320d9d14d2","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":0.001000,"txtime":1573471703,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":1.001001}]
+>> bigbang-cli listunspent 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm -f=00000000beb6f9e2a8813f4778b26820a8649894de63624e65bc0ffa9562730b -n=1
+<< {"unspents":[{"txid":"5dd4bb56b3d0aed9bb0e0a80d01ec1f70d7bd4d1fc200a48df330154b366ca8e","out":0,"amount":1000.000000,"time":1574222678,"lockuntil":0}],"sum":1000.000000}
 
->> curl -d '{"id":1,"method":"listunspent","jsonrpc":"2.0","params":{"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","addr":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","max":3,"sum":false}}' http://127.0.0.1:9904
-<< {"id":1,"jsonrpc":"2.0","result":[{"txid":"5dc933e8de7212fe051ee97232ae3d14cb4b5474174b45d1f28b91a8c852853a","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":0.000001,"txtime":1573467112,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":0.000000},{"txid":"5dc94645f8842b3aa0281fcf380f49df77189a535ed87196ac3a01e15e877f4a","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":1.000000,"txtime":1573471813,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":0.000000},{"txid":"5dc945d730c57f9f36d9a10bf1b8c21b76d25aa92df21e04205d73320d9d14d2","vout":0,"to":"1dfh32vsa73hagmafr2hbmktbhat286hd7qp7hm118ksfqnfjfbentdv5","amount":0.001000,"txtime":1573471703,"lockuntil":0,"forkid":"00000000dcde418dca150e49f53ab857d5ccd095a800bfb29ea87385267bc069","accumulate":0.000000}]}
+>> curl -d '{"id":0,"method":"listunspent","jsonrpc":"2.0","params":{"address":"1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm","fork":"00000000beb6f9e2a8813f4778b26820a8649894de63624e65bc0ffa9562730b","max":1}}' http://127.0.0.1:9902
+<< {"id":0,"jsonrpc":"2.0","result":{"unspents":[{"txid":"5dd4bb56b3d0aed9bb0e0a80d01ec1f70d7bd4d1fc200a48df330154b366ca8e","out":0,"amount":1000.000000,"time":1574222678,"lockuntil":0}],"sum":1000.000000}}
 ```
 **Errors:**
 ```
-* {"code":-401,"message":"nMax must be more than or equal to -1."}
 * {"code":-401,"message":"Address as an argument should be provided."}
 * {"code":-401,"message":"Acquiring unspent list failed."}
 ```
