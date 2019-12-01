@@ -12,6 +12,7 @@ This is BigBang command line tool manual, includes command and options.
 
 ## bigbang client
 ```
+
 Usage:
         bigbang-cli (OPTIONS) COMMAND
 
@@ -72,7 +73,8 @@ Commands:
   encryptkey                            Changes the passphrase for <oldpassphrase> to <passphrase>
   lockkey                               Removes the encryption key from memory, locking the key.
   unlockkey                             Unlock the key.
-  importprivkey                         Adds a private key (as returned by dumpprivkey) to your wallet.
+  importprivkey                         Add a private key to your wallet.
+  importpubkey                          Add a public key to your wallet.
   importkey                             Reveal the serialized key corresponding to <pubkey>.
   exportkey                             Reveal the serialized key corresponding to <pubkey>.
   addnewtemplate                        Return encoded address for the given template id.
@@ -105,6 +107,7 @@ Commands:
 
 ## bigbang server
 ```
+
 Usage:
         bigbang-server (OPTIONS)
 
@@ -162,6 +165,7 @@ Options:
 
 ## bigbang miner
 ```
+
 Usage:
         bigbang-miner (OPTIONS)
 
