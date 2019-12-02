@@ -5,7 +5,8 @@ https://github.com/bigbangcore/BigBang/releases
 
 
 ## 2. 运行可执行程序
-使用命令./bigbang makekeypair生成两组公私钥对，使用命令“.bigbang getpubkeyaddress $pubkey”，通过其中一组密钥的公钥获得相应的公钥地址，备用
+使用命令./bigbang makekeypair生成两组公私钥对
+使用命令“./bigbang getpubkeyaddress $pubkey”，通过其中一组密钥的公钥获得相应的公钥地址，备用
 * 注：windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同
 
 ```
