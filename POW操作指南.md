@@ -34,9 +34,9 @@ https://github.com/bigbangcore/BigBang/releases
 （* 注：windows操作系统中.bigbang目录在当前可执行程序所在目录的上级目录的honme文件夹中）
 
 ```
-#公钥地址
+#第一对公钥的地址
 cryptonightaddress=15wzfexznydjrsr0qwfma2ppjqs3y1krkpbdvhkme81y7wemytcaf8k28
-#私钥
+#另外一对里的私钥
 cryptonightkey=2f0d0cad44197616195558935407f9febc6028938022ce4dfc912e759c7b45f0
 listen4 
 #设置种子节点IP地址
