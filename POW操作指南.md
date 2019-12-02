@@ -43,7 +43,7 @@ dnseed=15.188.165.143
 #gateway默认不提供，则只能同步数据而不能对外提供服务
 #gateway=127.0.0.1 
 #设置使用测试网络
-testnet
+#testnet
 #主节点配置，但在我们不知道主节点的情况下可以不用设置，通过dnseed会自动查找主节点
 #addnode=xxx.xxx.xxx.xxx
 #addnode=xxx.xxx.xxx.xxx
