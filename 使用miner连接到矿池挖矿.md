@@ -79,8 +79,8 @@ make
     "pools": [
         {
             "algo": "cn/bbc",
-            "url": "bbc.uupool.cn:12812",
-            "user": "1tp1qxcytshfdyn64yxd5hra6bx2f5qzbxnhvwhgchggwnxzkp29k29ee",
+            "url": "bbc01.bbcpool.io:3333",
+            "user": "1dtxf4e89n52eyttgnwhrjwgesez3edk8k9gfcjfq94yas0qb4j67vqz7",
             "pass": "x",
             "rig-id": "my name",
             "nicehash": true,
