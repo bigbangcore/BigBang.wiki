@@ -43,6 +43,7 @@
  - [[通用Tx vchData系列化定义]]
  - [[出块奖励分布]] 
  - [[Distributed BLOB Protocol]]
+ - [[多重签名]]
 
 ## 社区参与
  - [[BigBang开源项目风格指南]]
