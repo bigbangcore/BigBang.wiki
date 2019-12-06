@@ -53,7 +53,7 @@ signature: |_________________________________|____________|____________|
              (keys-length - 1) / 8 + 1 bytes    32 bytes     32 bytes
 ```
 
- - `index` is a bitmap of participation keys in order.
+ - `index` is a bitmap of participation keys in order. If `index` looks a uint8 array `idx[]`, set the position `n` public key: `idx[n / 8] & (1 << (n % 8))`.
  - `R = Ri + ... + Rj = (ri + ... + rj) * B`.
    + `Ri + Rj` is the point addition of ed25519.
    + `(ri + ... + rj)` is `scalar + scalar (mod L)` of ed25519.
