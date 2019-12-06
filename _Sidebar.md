@@ -16,6 +16,7 @@
  - [[Command Line Tool]]
  - [TX vchdata serialization definition](https://github.com/bigbangcore/BigBang/wiki/TX-vchdata-serialization-definition)
  - [Reward Distribution Of Blocks](https://github.com/bigbangcore/BigBang/wiki/Reward-Distribution-Of-Blocks)
+ - [[Multisignature]]
 
 ## Collaborator
  - [BigBang Open-source Style Guides](https://github.com/bigbangcore/BigBang/wiki/BigBang-Open-source-Style-Guides)
