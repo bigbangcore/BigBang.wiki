@@ -27,7 +27,7 @@ template: |__________|____________|_______________|_______________|...|_________
  - `nth-public-key` is the public key that could be signed.
  - `nth-key-weight` is the weight of this key.
 
-**As a public key is 32 bytes, think of it as uint256. Then the keys sequence depends on two little-endian uint256 comparison.**
+**As a public key is 32 bytes, think of it as uint256. Then the keys sequence depends on two little-endian uint256 comparisons.**
 
 **Possible implementation:**
 ```C++
@@ -60,10 +60,23 @@ signature: |_________________________________|____________|____________|
    + `B` is the base point of ed25519.
    + `*` is the scalar multiply of ed25519.
    + `ri = Hash(Hash(si,pi),M)`
-     * `Hash` is blake2b alogrithm.
+     * `Hash` is blake2b algorithm.
      * `si` is the 32-bytes private key.
      * `pi` is the 32-bytes public key.
-     * `M` is the content to be signed. In a transaction, it's the *transaction id*.
+     * `M` is the content to be signed. In a transaction, it's the Hash(IO-Stream(version,type,timestamp,lockuntil,anchor,input,sendto,amount,txfee,data)), see[IO-Stream](https://github.com/bigbangcore/BigBang/wiki/IO-Stream):
+```
+        version: uint16
+        type: uint16
+        timestamp: uint32
+        lockuntil: uint32
+        anchor: uint256
+        input: vector<out> (out: uint256 + uint8)
+        sendto: uint8 + uint256
+        amount: int64
+        txfee: int64
+        data: vector<uint8>
+```
+
  - `S = Si + ... + Sj`
    + `Si + ... + Sj` is `scalar + scalar (mod L)` of ed25519.
    + `Si = ri + Hash(X,apk,M) * hi * si`
@@ -81,3 +94,4 @@ signature: |_________________________________|____________|____________|
  - `SB = (ri + Hash(X,apk,M) * hi * si) * B + ... + (rj + Hash(X,apk,M) * hj * sj) * B`
  - `SB = (r1 + ... + rn) * B + Hash(X,apk,M) * (h1 * A1 + ... + hn * An)`
  - `SB = R + Hash(X,apk,M) * (h1 * A1 + ... + hn * An)`
+
