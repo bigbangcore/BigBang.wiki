@@ -33,7 +33,7 @@ protected:
 ```
 
 ## basic types
-If `t` is the variable, there will be called `std::iostream::write((const char*)&t, sizeof(t))`
+If `t` is the variable, there will be called `std::iostream::write((const char*)&t, sizeof(t))` or  `std::iostream::read((char*)&t, sizeof(t))`
 
 ## std::pair
 Serialize or deserialize its `key` and `value`. If they are not a basic type, recursively the rules. 
@@ -50,4 +50,4 @@ Serialize or deserialize its `key` and `value`. If they are not a basic type, re
    + For a string, every item is `char` with basic type.
 
 ## uint256, uint224
-`uint256` is a customized struct to simulate a 32-byte number by 32-byte char array. And `uint224` is 28-byte. `uint256` is used for many data, like `block hash`, `txid` and so on. Its IO-Stream rule is `std::iostream::write(array, sizeof(array))`.
+`uint256` is a customized struct to simulate a 32-byte number by 32-byte char array. And `uint224` is 28-byte. `uint256` is used for many data, like `block hash`, `txid` and so on. Its IO-Stream rule is `std::iostream::write(array, sizeof(array))` and `std::iostream::read(array, sizeof(array))`.
