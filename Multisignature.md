@@ -98,9 +98,21 @@ signature: |_________________________________|____________|____________|
 # Example(test net)
  - create a 3-2 multi-sign template
    + key showed by **number** in RPC, and **little-endian** in memory.
-   + key1: privkey(number) = fdabf1e2df3ebe7ca5d200621a829c2e0501fb6cac2e5b59098d64df08ba604f, pubkey(number) = 4327f712ad335571a8d88c1f636f5f132059a82d3df5d3cfa40be46cb46474e4, privkey(little-endian) = 4f60ba08df648d09595b2eac6cfb01052e9c821a6200d2a57cbe3edfe2f1abfd, pubkey(little-endian) = e47464b46ce40ba4cfd3f53d2da85920135f6f631f8cd8a8715533ad12f72743
-   + key2: privkey(number) = f6ba539b65fa354b15a39c4b605fa22130dea6ec86080280a6141365f46556f9, pubkey(number) = 76467feec9d82e905b9ed1f71cd2086037cd69726c345b81b1a47da08ec94ca7, privkey(little-endian) = f95665f4651314a680020886eca6de3021a25f604b9ca3154b35fa659b53baf6, pubkey(little-endian) = a74cc98ea07da4b1815b346c7269cd376008d21cf7d19e5b902ed8c9ee7f4676
-   + key3: privkey(number) = e285c8a2742685afe8a7eb94203b88eedbeba22f4d61a922a10a22da5372382e, pubkey(number) = 5ed97dca3e36c87d2b374427382d4792cf67177b9acc51be1c54870ad8db8bdf, privkey(little-endian) = 2e387253da220aa122a9614d2fa2ebdbee883b2094eba7e8af852674a2c885e2, pubkey(little-endian) = df8bdbd80a87541cbe51cc9a7b1767cf92472d382744372b7dc8363eca7dd95e
+   + key1:
+     * privkey(number): `fdabf1e2df3ebe7ca5d200621a829c2e0501fb6cac2e5b59098d64df08ba604f`
+     * pubkey(number): `4327f712ad335571a8d88c1f636f5f132059a82d3df5d3cfa40be46cb46474e4`
+     * privkey(little-endian): `4f60ba08df648d09595b2eac6cfb01052e9c821a6200d2a57cbe3edfe2f1abfd`
+     * pubkey(little-endian): `e47464b46ce40ba4cfd3f53d2da85920135f6f631f8cd8a8715533ad12f72743`
+   + key2:
+     * privkey(number): `f6ba539b65fa354b15a39c4b605fa22130dea6ec86080280a6141365f46556f9`
+     * pubkey(number): `76467feec9d82e905b9ed1f71cd2086037cd69726c345b81b1a47da08ec94ca7`
+     * privkey(little-endian): `f95665f4651314a680020886eca6de3021a25f604b9ca3154b35fa659b53baf6`
+     * pubkey(little-endian): `a74cc98ea07da4b1815b346c7269cd376008d21cf7d19e5b902ed8c9ee7f4676`
+   + key3:
+     * privkey(number): `e285c8a2742685afe8a7eb94203b88eedbeba22f4d61a922a10a22da5372382e`
+     * pubkey(number): `5ed97dca3e36c87d2b374427382d4792cf67177b9acc51be1c54870ad8db8bdf`
+     * privkey(little-endian): `2e387253da220aa122a9614d2fa2ebdbee883b2094eba7e8af852674a2c885e2`
+     * pubkey(little-endian): `df8bdbd80a87541cbe51cc9a7b1767cf92472d382744372b7dc8363eca7dd95e`
    + create a simple multi-sign tempate by RPC command: `addnewtemplate multisig '{"required": 2, "pubkeys": ["4327f712ad335571a8d88c1f636f5f132059a82d3df5d3cfa40be46cb46474e4", "5ed97dca3e36c87d2b374427382d4792cf67177b9acc51be1c54870ad8db8bdf", "76467feec9d82e905b9ed1f71cd2086037cd69726c345b81b1a47da08ec94ca7"]}'`
    + the address of template: `2080emf7vmxk9h2q7st167762yctee7ekdp4znc66jyty1q0n9qr07teg`
    + the content of template(hex): `0203e47464b46ce40ba4cfd3f53d2da85920135f6f631f8cd8a8715533ad12f7274301df8bdbd80a87541cbe51cc9a7b1767cf92472d382744372b7dc8363eca7dd95e01a74cc98ea07da4b1815b346c7269cd376008d21cf7d19e5b902ed8c9ee7f467601`
