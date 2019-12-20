@@ -33,6 +33,7 @@ mpvsskey=c00f1c287f0d9c0931b1b3f540409e8f7ad362427df4a75286992cb9200096b1
 rpcmaxconnections=200
 maxconnections=200
 listen4 # listen in P2P network layer
+dnseed=15.188.165.143
 rpclisten4 # rpc server listen
 rpcallowip=*.*.*.* # rpc ip white list. At this time,enable rpc client with any ip address to request rpc server
 addgroup=e96f1d8ec9bdc8e3b56a992f183d5c384603edabe655e4e839fdee9ec57b2abf # genesis fork in test network, please change genesis if you are in real network
