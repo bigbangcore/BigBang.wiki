@@ -20,7 +20,7 @@ Details follow:
 ```
             required   keys-length  1st-public-key  1st-key-weight      nth-public-key  nth-key-weight
 template: |__________|____________|_______________|_______________|...|_______________|_______________|
-             1 byte      1 byte       32 bytes        1 byte               32 bytes        1 byte
+             1 byte      8 byte       32 bytes        1 byte               32 bytes        1 byte
 ```
  - `required` is the least weight sum of signed keys.
  - `keys-length` is the length of public keys.
