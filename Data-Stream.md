@@ -22,7 +22,7 @@ public:
 It looks like a continuous byte order in memory.
 
 ## std::vector, std::map
- - First, serialize or deserialize the length of the variable. Its bytes depend on `vector::size_type` or `map::size_type`
+ - First, serialize or deserialize the length of the variable. It is 8 bytes(`sizeof(size_t)`)
  - Then, serialize or deserialize every item of `std::vector`, `std::map`
    + For a vector, if the item is not a basic type, recursively the rules.
    + For a map, serialize or deserialize its key and value of each item. If they are not a basic type, recursively the rules.
