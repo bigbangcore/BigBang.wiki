@@ -56,7 +56,7 @@ signature: |_________________________________|____________|____________|________
  - `index` is a bitmap of participation keys in order. If `index` looks a uint8 array `idx[]`, set the position `n` public key: `idx[n / 8] & (1 << (n % 8))`.
  - `S = Si + ... + Sj`
    + `Si + ... + Sj` is `scalar + scalar (mod L)` of ed25519.
-   + `Si` is the same as return value of `crypto_sign_ed25519_detached()` of `libsodium`. Detail: `Si = ri + SHA512(Ri,Pi,M) * si`
+   + `Si` is the same as `crypto_sign_ed25519_detached()` of `libsodium`. Detail: `Si = ri + SHA512(Ri,Pi,M) * si`
      * All parameters in SHA512 is binary form
      * `ri + SHA512(Ri,Pi,M) * si` is `scalar + scalar (mod L)` and `scalar * scalar (mod L)` of ed25519.
      * `ri = SHA512(SHA512(ki)[32, 64),M)`, and `ki` is the private key.
@@ -170,7 +170,7 @@ signature: |_________________________________|____________|____________|________
      * IOStream(version,type,timestamp,lockuntil,anchor,input,sendto,amount,txfee,data): 
 `010000005f2e1d5e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c30000000001502a5eda0bce416485444b91bda0271b1dfe04a772f807c749ac3ce022fb165e0001498b63009dfb70f7ee0902ba95cc171f7d7a97ff16d89fd96e1f1b9e7d5f91da40420f0000000000640000000000000000`
      * Blake2b(IOStream(version,type,timestamp,lockuntil,anchor,input,sendto,amount,txfee,data)): `a42605681ee4d3ea007cdea07109b7eb9cd16d7494e4c47a8ac6b5c89e25a90c`
- - key `518b0312ae41b5e5134c82f9b45bd8649c6e7474965fb868a7b20cfd24bf77af`的签名:
+ - signature of key `518b0312ae41b5e5134c82f9b45bd8649c6e7474965fb868a7b20cfd24bf77af`:
    + r2 = SHA512(SHA512(k2)[32, 64),M) mod L
      * k2(little-endian): `784ff3eed3a4a762adee3af40b268b941ecdd7c2a1d96c75a5d0680e8cd0edb7`
      * SHA512(k2): `de9c6efbc2739817d3ce6fd039c844662c5c9df2812de0ff259f4f27dcdd6d6492aee889288cedb9ed662fc8f72010a345b53897835a805e0a5ee6bc018104d8`, **PS: `k2` is binary in SHA512**
@@ -200,7 +200,7 @@ signature: |_________________________________|____________|____________|________
        - index: `02`
        - multisig: `024e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b2`
      * sign = `020300000000000000aaf4aaad2dc27fd31219622b222d830f9131f1cd33bdb94892a3f5c8fbade70101af77bf24fd0cb2a768b85f9674746e9c64d85bb4f9824c13e5b541ae12038b5101ceb1d82a75b784709a4a44d9846c4b01cbe89ba26082d7a5984bf4036ad3b4b001024e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b2`
- - key `01e7adfbc8f5a39248b9bd33cdf131910f832d222b621912d37fc22dadaaf4aa`的签名:
+ - signature of key `01e7adfbc8f5a39248b9bd33cdf131910f832d222b621912d37fc22dadaaf4aa`:
    + r1 = SHA512(SHA512(k1)[32, 64),M) mod L
      * k1(little-endian): `08a772a29875b6deea07947c23d2219b54fe3d9570ca2b072b691d8cb8961855`
      * SHA512(k1): `231b4f6af41033f66c68ff30ae7f660f9a2cd0918ed2b7ab2bbece504477ecdb8a030b2e437e580f61a9a121b62fff6d7eeef0e31d43821d65daf6723bdc0408`, **PS: `k1` is binary in SHA512**
