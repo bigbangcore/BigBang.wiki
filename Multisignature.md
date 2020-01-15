@@ -70,7 +70,7 @@ signature: |_________________________________|____________|____________|...|____
          k[31] |= 64;
      }
      ```
-     * `M` is the content to be signed. In a transaction, it's the hash value of Blake2b(IO-Stream(version,type,timestamp,lockuntil,anchor,input,sendto,amount,txfee,data)), see [IO-Stream](https://github.com/bigbangcore/BigBang/wiki/IO-Stream):
+   + `M` is the content to be signed. In a transaction, it's the hash value of Blake2b(IO-Stream(version,type,timestamp,lockuntil,anchor,input,sendto,amount,txfee,data)), see [IO-Stream](https://github.com/bigbangcore/BigBang/wiki/IO-Stream):
 ```
         version: uint16
         type: uint16
@@ -218,7 +218,7 @@ signature: |_________________________________|____________|____________|...|____
      * s1 (number): `5bec774450cebe2babb7d28e91d02c9a0f667fae30ff686cf63310f46a4f1b20`
      * SHA512(R1,P1,M) * s1 mod L (number): `0350177f8681357511828445720de12b5f40edc080e56227bc3a158bad522c55`
      * (r1 + SHA512(R1,P1,M) * s1) mod L (number): `036df6d3c179511f515cf37b0446483627adb657cf4503c931aa907942a3658b`
-     * S1(little-endian): `8b65a3427990aa31c90345cf57b6ad27364846047bf35c511f5179c1d3f66d03`
+     * S1 (little-endian): `8b65a3427990aa31c90345cf57b6ad27364846047bf35c511f5179c1d3f66d03`
    + sign = template + multisig
      * multisig = index + R1 + S1 + R2 + S2
        - index: `03 = 02 + 01`
