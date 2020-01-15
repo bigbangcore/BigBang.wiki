@@ -48,21 +48,20 @@ template: |__________|____________|_______________|_______________|...|_________
 ## Signature
 Signature contains three parts:
 ```
-                          index                     S           R1           R2               Rn
-signature: |_________________________________|____________|____________|____________|...|____________|
-             (keys-length - 1) / 8 + 1 bytes    32 bytes     32 bytes      32 bytes         32 bytes
+                          index                     R1           S1              Rn            Sn
+signature: |_________________________________|____________|____________|...|____________|____________|
+             (keys-length - 1) / 8 + 1 bytes    32 bytes     32 bytes         32 bytes      32 bytes
 ```
 
  - `index` is a bitmap of participation keys in order. If `index` looks a uint8 array `idx[]`, set the position `n` public key: `idx[n / 8] & (1 << (n % 8))`.
- - `S = Si + ... + Sj`
-   + `Si + ... + Sj` is `scalar + scalar (mod L)` of ed25519.
-   + `Si` is the same as `crypto_sign_ed25519_detached()` of `libsodium`. Detail: `Si = ri + SHA512(Ri,Pi,M) * si`
-     * All parameters in SHA512 is binary form
-     * `ri + SHA512(Ri,Pi,M) * si` is `scalar + scalar (mod L)` and `scalar * scalar (mod L)` of ed25519.
-     * `ri = SHA512(SHA512(ki)[32, 64),M)`, and `ki` is the private key.
-     * `Ri = ri * B`, and `B` is the base point of ed25519.
-     * `Pi` is the public key
-     * `si = Clamp(SHA512(ki)[0, 32))`, and `ki` is the private key. So, there is equation `Pi = si * B`
+ - `(Ri,Si)` is the same as `crypto_sign_ed25519_detached()` of `libsodium`
+   + All parameters in SHA512 is the binary form
+   + `Ri = ri * B`, and `B` is the base point of ed25519.
+   + `Si = ri + SHA512(Ri,Pi,M) * si` is `scalar + scalar (mod L)` and `scalar * scalar (mod L)` of ed25519.
+   + `ri = SHA512(SHA512(ki)[32, 64),M)`
+   + `ki` is the private key.
+   + `Pi` is the public key
+   + `si = Clamp(SHA512(ki)[0, 32))`, and `ki` is the private key. So, there is equation `Pi = si * B`
      ```
      void Clamp(unsigned char k[32])
      {
@@ -86,11 +85,7 @@ signature: |_________________________________|____________|____________|________
 ```
 
 # Verify
- - `S = Si + ... + Sj`
- - `S = (ri + SHA512(Ri,Pi,M) * si) + ... + (rj + SHA512(Rj,Pj,M) * sj)`
- - `SB = Si * B + ... + Sj * B`
- - `SB = (ri + SHA512(Ri,Pi,M) * si) * B + ... + (rj + SHA512(Rj,Pj,M) * sj) * B`
- - `SB = (Ri + SHA512(Ri,Pi,M) * Pi) + ... + (Rj + SHA512(Rj,Pj,M) * Pj)`
+ - `Si * B = (ri + SHA512(Ri,Pi,M) * si) * B = Ri + SHA512(Ri,Pi,M) * Pi
 
 # Example(test net)
  - create a 3-2 multi-sign template
@@ -193,13 +188,12 @@ signature: |_________________________________|____________|____________|________
      * s2 (number): `646ddddc274f9f25ffe02d81f29d5c2c6644c839d06fced3179873c2fb6e9cd8`
      * SHA512(R2,P2,M) * s2 mod L (number): `0db582a090281cc5207610273cef0640d8232ece74cc0acaa0af93505e93338c`
      * (r2 + SHA512(R2,P2,M) * s2) mod L (number): `00560ec00e34e8b6314e67cd671a67cf2e0088cb55b1eeeac5ede2062149724e`
-   + S = S2: `00560ec00e34e8b6314e67cd671a67cf2e0088cb55b1eeeac5ede2062149724e`
-   + S (little-endian): `4e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600`
+     * S2 (little-endian): `4e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600`
    + sign = template + multisig
-     * multisig = index + S + R2
+     * multisig = index + R2 + S2
        - index: `02`
-       - multisig: `024e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b2`
-     * sign = `020300000000000000aaf4aaad2dc27fd31219622b222d830f9131f1cd33bdb94892a3f5c8fbade70101af77bf24fd0cb2a768b85f9674746e9c64d85bb4f9824c13e5b541ae12038b5101ceb1d82a75b784709a4a44d9846c4b01cbe89ba26082d7a5984bf4036ad3b4b001024e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b2`
+       - multisig: `02f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b24e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600`
+     * sign = `020300000000000000aaf4aaad2dc27fd31219622b222d830f9131f1cd33bdb94892a3f5c8fbade70101af77bf24fd0cb2a768b85f9674746e9c64d85bb4f9824c13e5b541ae12038b5101ceb1d82a75b784709a4a44d9846c4b01cbe89ba26082d7a5984bf4036ad3b4b00102f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b24e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600`
  - signature of key `01e7adfbc8f5a39248b9bd33cdf131910f832d222b621912d37fc22dadaaf4aa`:
    + r1 = SHA512(SHA512(k1)[32, 64),M) mod L
      * k1(little-endian): `08a772a29875b6deea07947c23d2219b54fe3d9570ca2b072b691d8cb8961855`
@@ -224,10 +218,9 @@ signature: |_________________________________|____________|____________|________
      * s1 (number): `5bec774450cebe2babb7d28e91d02c9a0f667fae30ff686cf63310f46a4f1b20`
      * SHA512(R1,P1,M) * s1 mod L (number): `0350177f8681357511828445720de12b5f40edc080e56227bc3a158bad522c55`
      * (r1 + SHA512(R1,P1,M) * s1) mod L (number): `036df6d3c179511f515cf37b0446483627adb657cf4503c931aa907942a3658b`
-   + S = S1 + S2: `03c40593cfae39d582ab5b486b60b00555ae3f2324f6f2b3f798727f63ecd7d9`
-   + S (little-endian): `d9d7ec637f7298f7b3f2f624233fae5505b0606b485bab82d539aecf9305c403`
+     * S1(little-endian): `8b65a3427990aa31c90345cf57b6ad27364846047bf35c511f5179c1d3f66d03`
    + sign = template + multisig
-     * multisig = index + S + R2
+     * multisig = index + R1 + S1 + R2 + S2
        - index: `03 = 02 + 01`
-       - multisig: `d9d7ec637f7298f7b3f2f624233fae5505b0606b485bab82d539aecf9305c4034d5d54d4ea19c17ff4a0a8537de6b429b98ea847410dac229b69ff50b0effa27f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b2`
-     * sign = `020300000000000000aaf4aaad2dc27fd31219622b222d830f9131f1cd33bdb94892a3f5c8fbade70101af77bf24fd0cb2a768b85f9674746e9c64d85bb4f9824c13e5b541ae12038b5101ceb1d82a75b784709a4a44d9846c4b01cbe89ba26082d7a5984bf4036ad3b4b00103d9d7ec637f7298f7b3f2f624233fae5505b0606b485bab82d539aecf9305c4034d5d54d4ea19c17ff4a0a8537de6b429b98ea847410dac229b69ff50b0effa27f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b2`
+       - multisig: `4d5d54d4ea19c17ff4a0a8537de6b429b98ea847410dac229b69ff50b0effa278b65a3427990aa31c90345cf57b6ad27364846047bf35c511f5179c1d3f66d03f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b24e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600`
+     * sign = `020300000000000000aaf4aaad2dc27fd31219622b222d830f9131f1cd33bdb94892a3f5c8fbade70101af77bf24fd0cb2a768b85f9674746e9c64d85bb4f9824c13e5b541ae12038b5101ceb1d82a75b784709a4a44d9846c4b01cbe89ba26082d7a5984bf4036ad3b4b001034d5d54d4ea19c17ff4a0a8537de6b429b98ea847410dac229b69ff50b0effa278b65a3427990aa31c90345cf57b6ad27364846047bf35c511f5179c1d3f66d03f34c890f3f7534e8bbfae098729d00d5fb933e6dc53c6d81b86a5cfea0e676b24e72492106e2edc5eaeeb155cb88002ecf671a67cd674e31b6e8340ec00e5600`
