@@ -41,3 +41,5 @@ otherStyleTime = time.strftime("%Y-%m-%d %H:%M:%S", timeArray)
 print "时间:", otherStyleTime
 print "内容:", hex_to_str(data_str[42:])
 ```
+
+说明：UUID为物联网设备ID，或者生产线ID，企业可以自行定义
