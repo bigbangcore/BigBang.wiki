@@ -18,7 +18,7 @@ def hex_to_str(s):
         arr16.append(int(s[index*2:index*2+2],16))
     return ''.join([chr(i) for i in arr16])
 
-str_ = 'hello 大棒客为武汉加油'
+str_ = 'hello 为武汉加油'
 str_16 = str_to_hex(str_)
 #print str_16
 #print hex_to_str(str_16)
