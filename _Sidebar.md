@@ -46,7 +46,7 @@
  - [[出块奖励分布]] 
  - [[Distributed BLOB Protocol]]
  - [[多重签名]]
- - [[如何在主链上使用Vchdata]](https://github.com/bigbangcore/BigBang/wiki/%E4%B8%BB%E9%93%BE%E4%B8%8A%E4%BD%BF%E7%94%A8Vchdata%E7%9A%84Demo)
+ - [如何在主链上使用Vchdata](https://github.com/bigbangcore/BigBang/wiki/%E4%B8%BB%E9%93%BE%E4%B8%8A%E4%BD%BF%E7%94%A8Vchdata%E7%9A%84Demo)
 
 ## 社区参与
  - [[BigBang开源项目风格指南]]
