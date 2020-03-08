@@ -2880,7 +2880,7 @@ Query statistical data
  7. Create transaction: [Create Transaction](#create-transaction)(`from` = **DPOS OWNER ADDRESS** in step 2, `to` = **TEMPLATE ADDRESS** in step 5, `amount` >= 2% of 300000000)
 
 ### Create multisig
- 1. Prepare at least two public key by [Create Key](create-key) or from other wallet, called **KEY SET**
+ 1. Prepare at least two public key by [Create Key](#create-key) or from other wallet, called **KEY SET**
  2. Create multisig template: [Create template](#create-template)(`type` = **"multisig"**, `required` = a number means how many weight of signature at least could send a transaction(the number is between 1 and min(255, the sum of **KEY SET**)), `pubkeys` = array of **KEY SET** in step 1), will return a **TEMPLATE ADDRESS**(**NOTICE**: the weight of every key in **KEY SET** is step 1)
  3. Send a transaction to the **TEMPLATE ADDRESS** like common transaction.
  4. Send a transaction from the **TEMPLATE ADDRESS**:  
@@ -2889,10 +2889,10 @@ Query statistical data
    4.3 If **COMPLATE** is `false`, take **SIGNED TRANSACTION RAW DATA** as **TRANSACTION RAW DATA** to another wallet which exists another key of **KEY SET** to repeat from previous step. If **COMPLATE** is `true`, send transaction by [sendtransaction](#sendtransaction)(`txdata` = **SIGNED TRANSACTION RAW DATA**)
 
 ### Create weighted-multisig
- 1. like step 1 of [Create multisig](create-multisig)
+ 1. like step 1 of [Create multisig](#create-multisig)
  2. Create weighed template: [Create template](#create-template)(`type` = **"weighted"**, `required` like the step 2 of [Create multisig](create-multisig), `pubkeys` = array of `key`(in **KEY SET** in step 1) and it's `weighted`(between [1, 255]), will return a **TEMPLATE ADDRESS**
- 3. like step 3 of [Create multisig](create-multisig)
- 4. like step 4 of [Create multisig](create-multisig)
+ 3. like step 3 of [Create multisig](#create-multisig)
+ 4. like step 4 of [Create multisig](#create-multisig)
 
 ### Exchange tokens between two chains
  1. If no key, [Create Key](#create-key)
