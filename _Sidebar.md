@@ -29,6 +29,7 @@
 # 中文文档
 
 ## 入门指引
+ - [EDPoS FAQ](https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ)
  - [获得源码](https://github.com/bigbangcore/BigBang/wiki/Source-Installation)
  - [可执行程序](https://github.com/bigbangcore/BigBang/releases)
  - [BigBang快速浏览](https://github.com/bigbangcore/BigBang/wiki/Take-a-tour-of-BigBang)
