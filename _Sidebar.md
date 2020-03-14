@@ -32,7 +32,7 @@
  - [EDPoS FAQ](https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ)
  - [获得源码](https://github.com/bigbangcore/BigBang/wiki/Source-Installation)
  - [可执行程序](https://github.com/bigbangcore/BigBang/releases)
- - [BigBang快速浏览](https://github.com/bigbangcore/BigBang/wiki/Take-a-tour-of-BigBang)
+ - [Take a tour of BigBang](https://github.com/bigbangcore/BigBang/wiki/Take-a-tour-of-BigBang)
  - [CPoW SOLO操作指南](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
  - [EDPoS操作指南](https://github.com/bigbangcore/BigBang/wiki/DPOS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
  - [Fork创建指南](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)
