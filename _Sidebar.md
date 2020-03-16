@@ -29,7 +29,6 @@
 # 中文文档
 
 ## 入门指引
- - [EDPoS FAQ](https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ)
  - [获得源码](https://github.com/bigbangcore/BigBang/wiki/Source-Installation)
  - [可执行程序](https://github.com/bigbangcore/BigBang/releases)
  - [Take a tour of BigBang](https://github.com/bigbangcore/BigBang/wiki/Take-a-tour-of-BigBang)
@@ -52,4 +51,6 @@
 ## 社区参与
  - [[BigBang开源项目风格指南]]
  - [[通用测试命令文件]]
- - [[BigBang Core 公测活动]]
+ - [[BigBang Core PoW公测活动]]
+ - [EDPoS FAQ](https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ)
+ - [EDPoS 公测活动](https://github.com/bigbangcore/BigBang/wiki/EDPoS-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
