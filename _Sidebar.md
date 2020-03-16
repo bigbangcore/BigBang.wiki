@@ -51,6 +51,6 @@
 ## 社区参与
  - [[BigBang开源项目风格指南]]
  - [[通用测试命令文件]]
- - [BigBang Core CPoW公测活动](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
+ - [CPoW公测活动](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
  - [EDPoS FAQ](https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ)
  - [EDPoS 公测活动](https://github.com/bigbangcore/BigBang/wiki/EDPoS-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
