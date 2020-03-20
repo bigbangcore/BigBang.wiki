@@ -21,7 +21,7 @@ sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-confi
 # ubuntu16.04
 sudo apt install -y libssl-dev
 
-wget https://github.com/protocolbuffers/protobuf/releases/download/v3.0.0/protobuf-cpp-3.0.0.tar.gz
+wget https://github.com/protocolbuffers/protobuf/releases/download/v3.11.3/protobuf-cpp-3.11.3.tar.gz
 tar -xzvf protobuf-cpp-3.0.0.tar.gz
 cd protobuf-3.0.0
 ./configure --prefix=/usr
