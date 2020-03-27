@@ -19,21 +19,23 @@ git clone https://github.com/bigbangcore/BigBang.git
 sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libncurses5-dev
 
 # Compile libsodium (version >= 1.0.18)
-git clone --branch 1.0.18 https://github.com/jedisct1/libsodium.git
-cd libsodium
-./autogen
-make -j8 && make check
-sudo make install
+  wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz
+  tar -zxvf libsodium-1.0.18.tar.gz
+  cd libsodium-1.0.18
+  ./autogen
+  make -j8 && make check
+  sudo make install
 
 # ubuntu16.04
 sudo apt install -y libssl-dev
 
-wget https://github.com/protocolbuffers/protobuf/releases/download/v3.11.3/protobuf-cpp-3.11.3.tar.gz
-tar -xzvf protobuf-cpp-3.11.3.tar.gz
-cd protobuf-3.11.3
-./configure --prefix=/usr
-make -j8
-sudo make install
+# Compile protobuf
+  wget https://github.com/protocolbuffers/protobuf/releases/download/v3.11.3/protobuf-cpp-3.11.3.tar.gz
+  tar -xzvf protobuf-cpp-3.11.3.tar.gz
+  cd protobuf-3.11.3
+  ./configure --prefix=/usr
+  make -j8
+  sudo make install
 
 # ubuntu18.04
 sudo apt install -y libssl1.0-dev libprotobuf-dev protobuf-compiler
@@ -51,7 +53,7 @@ bigbang -help
 ### Required tools and libraries
 ```
 sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-sudo yum install -y git cmake3 openssl-devel readline-devel libsodium-devel gcc gcc-c++ ncurses-devel
+sudo yum install -y git cmake3 openssl-devel readline-devel gcc gcc-c++ ncurses-devel
 sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
 
 # download protobuf 3.0.0 and build it
@@ -70,6 +72,14 @@ cd boost
 ./bootstrap.sh
 sudo ./b2 install
 ```
+
+#### libsodium (version >= 1.0.18)
+ - wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz
+ - tar -zxvf libsodium-1.0.18.tar.gz
+ - cd libsodium-1.0.18
+ - ./autogen
+ - make -j8 && make check
+ - sudo make install
 
 ### CentOS Build
 ```shell
@@ -94,10 +104,11 @@ bigbang -help
  - sudo make install
 
 #### libsodium (version >= 1.0.18)
- - git clone --branch 1.0.18 https://github.com/jedisct1/libsodium.git
- - cd libsodium
+ - wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz
+ - tar -zxvf libsodium-1.0.18.tar.gz
+ - cd libsodium-1.0.18
  - ./autogen
- - make -j8
+ - make -j8 && make check
  - sudo make install
 
 #### boost (version >= 1.58.0). If there is no boost or older version, you must download and compile from source ---> [Download](https://www.boost.org/users/download/)
