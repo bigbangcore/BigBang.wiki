@@ -16,13 +16,14 @@ git clone https://github.com/bigbangcore/BigBang.git
 
 ### Required tools and libraries
 ```
-sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libncurses5-dev
+sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libncurses5-dev autoconf
 
 # Compile libsodium (version >= 1.0.18)
   wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz
   tar -zxvf libsodium-1.0.18.tar.gz
   cd libsodium-1.0.18
   ./autogen
+  ./configure
   make -j8 && make check
   sudo make install
 
@@ -53,7 +54,7 @@ bigbang -help
 ### Required tools and libraries
 ```
 sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-sudo yum install -y git cmake3 openssl-devel readline-devel gcc gcc-c++ ncurses-devel
+sudo yum install -y git cmake3 openssl-devel readline-devel gcc gcc-c++ ncurses-devel autoconf
 sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
 
 # download protobuf 3.0.0 and build it
@@ -78,6 +79,7 @@ sudo ./b2 install
  - tar -zxvf libsodium-1.0.18.tar.gz
  - cd libsodium-1.0.18
  - ./autogen
+ - ./configure
  - make -j8 && make check
  - sudo make install
 
@@ -92,7 +94,7 @@ bigbang -help
 
 ### Required tools and libraries
  - sudo rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
- - sudo yum install -y git cmake3 openssl-devel readline-devel ncurses-devel
+ - sudo yum install -y git cmake3 openssl-devel readline-devel ncurses-devel autoconf
  - sudo ln -s /usr/bin/cmake3 /usr/bin/cmake 
 
 #### protobuf (version >= 3.0.0)
@@ -108,6 +110,7 @@ bigbang -help
  - tar -zxvf libsodium-1.0.18.tar.gz
  - cd libsodium-1.0.18
  - ./autogen
+ - ./configure
  - make -j8 && make check
  - sudo make install
 
