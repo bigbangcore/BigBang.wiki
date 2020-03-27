@@ -16,7 +16,14 @@ git clone https://github.com/bigbangcore/BigBang.git
 
 ### Required tools and libraries
 ```
-sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libsodium-dev libncurses5-dev
+sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libncurses5-dev
+
+# Compile libsodium (version >= 1.0.18)
+git clone --branch 1.0.18 https://github.com/jedisct1/libsodium.git
+cd libsodium
+./autogen
+make -j8 && make check
+sudo make install
 
 # ubuntu16.04
 sudo apt install -y libssl-dev
@@ -86,10 +93,12 @@ bigbang -help
  - make -j8
  - sudo make install
 
-#### libsodium-devel (version >= 1.0.8)
- - sudo rpm -Uvh http://repo.iotti.biz/CentOS/6/noarch/lux-release-6-3.noarch.rpm
- - yum update -y
- - sudo yum install -y libsodium-devel
+#### libsodium (version >= 1.0.18)
+ - git clone --branch 1.0.18 https://github.com/jedisct1/libsodium.git
+ - cd libsodium
+ - ./autogen
+ - make -j8
+ - sudo make install
 
 #### boost (version >= 1.58.0). If there is no boost or older version, you must download and compile from source ---> [Download](https://www.boost.org/users/download/)
  - wget https://sourceforge.net/projects/boost/files/boost/1.58.0/boost_1_58_0.tar.gz/download -O boost_1_58_0.tar.gz
@@ -149,7 +158,7 @@ brew install cmake pkg-config openssl boost libsodium readline protobuf ncurses
   echo "export BOOST_ROOT=`brew --prefix boost`" >> ~/.bash_profile && . ~/.bash_profile
   ```
 
-#### sodium (version >= 1.0.8)
+#### sodium (version >= 1.0.18)
  - Test sodium version : 
   ```
   pkg-config --exists libsodium && pkg-config --version libsodium
