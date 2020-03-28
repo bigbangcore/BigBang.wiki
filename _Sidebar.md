@@ -10,7 +10,7 @@
  - [Exchange Token Between Two Forks](https://github.com/bigbangcore/BigBang/wiki/Exchange-Token-Between-Two-Forks)
  - [Mining by Connect to The Pool](https://github.com/bigbangcore/BigBang/wiki/Mining-Guide)
  - [Miner Program](https://github.com/bigbangcore/miner/releases)
- - [EDPoS Vote Guide]
+ - [[EDPoS Vote Guide]]
 
 ## Reference
  - [[JSON RPC]]
