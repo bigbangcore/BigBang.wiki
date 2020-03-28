@@ -10,6 +10,7 @@
  - [Exchange Token Between Two Forks](https://github.com/bigbangcore/BigBang/wiki/Exchange-Token-Between-Two-Forks)
  - [Mining by Connect to The Pool](https://github.com/bigbangcore/BigBang/wiki/Mining-Guide)
  - [Miner Program](https://github.com/bigbangcore/miner/releases)
+ - [EDPoS Vote Guide]
 
 ## Reference
  - [[JSON RPC]]
@@ -38,6 +39,7 @@
  - [跨链交易](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
  - [链接到矿池](https://github.com/bigbangcore/BigBang/wiki/%E4%BD%BF%E7%94%A8miner%E8%BF%9E%E6%8E%A5%E5%88%B0%E7%9F%BF%E6%B1%A0%E6%8C%96%E7%9F%BF)
  - [挖矿程序](https://github.com/bigbangcore/miner/releases)
+ - [EDPoS投票指南]
 
 ## 参考资料
  - [[JSON RPC]]
