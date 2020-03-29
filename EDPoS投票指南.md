@@ -87,15 +87,22 @@ bigbang addnewtemplate vote '{"delegate": "DPOS挖矿模板地址", "owner": "DP
 
 示例：
 bigbang addnewtemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6", "owner": "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"}'
---- 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  --- 第三方vote地址
+--- 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  --- 供第三方vote的地址
 
 2）投票
 命令：
-bigbang sendform <第三方钱包地址> <第三方vote地址> <投票金额>
+bigbang sendform <第三方钱包地址> <供第三方vote的地址> <投票金额>
 
 示例：
 bigbang sendform 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj 1000
 
+```
+
+## 7. Token赎回
+```
+说明：只能由参与投票的地址进行赎回操作，且相应的钱包需处于解锁状态
+命令：bigbang sendfrom {$供第三方vote的地址} {$赎回地址} {$amount} 1
+示例：bigbang sendform 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
 ```
 
 **注意：** 
@@ -107,7 +114,7 @@ bigbang sendform 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0
 4) 总TOKEN数量为链总共发行的TOKEN数，随块高增涨而增加，可根据TOKEN发布规则计算出某块高的总TOKEN数量
 ```
 
-## 7. Q&A  
+## 8. Q&A  
 
 ```
 1) POW出块到多少高度，DPOS可以开始出块？这是基于什么原理设置的？    
