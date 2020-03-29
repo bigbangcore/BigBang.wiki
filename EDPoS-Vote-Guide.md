@@ -136,8 +136,7 @@ bigbang sendform 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tef
   
 ```
 
-Q&A  
---------------------------------------------------------------------------------------------------------------
+## 8. Q&A  
 
 ```
 1) What is the height of the pow generates block reached can the DPOS start to generate block? What principle is this based on?    
