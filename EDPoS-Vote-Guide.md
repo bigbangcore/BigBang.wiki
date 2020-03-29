@@ -111,6 +111,18 @@ bigbang sendform 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0
 
 ```
 
+## 7.  Clients who voted cancel the vote and retrieve token
+```
+NOTE: Redemption can only be done by the voting address and the corresponding wallet needs to be unlocked
+
+command: 
+bigbang sendfrom {$vote address} {$the address which voted} {$amount} 1
+
+example：
+bigbang sendform 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
+
+```
+
 **NOTE:** 
 
 ```
