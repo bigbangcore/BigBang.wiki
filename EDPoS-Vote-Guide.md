@@ -38,14 +38,11 @@ Second key pairs (for mining):
 ## 3. Modify the configuration file (.bigbang/bigbang.conf)
 
 ```
-# use test net,do not set this parameter in real environment
-#testnet
-
 # Start P2P listening (IPv4)
 listen4   
 
-# Start statistics
-statdata
+connect=18.182.192.156:9955
+connect=112.126.60.134:19901
 
 # Public key address for DPOS(spending address/wallet address)
 mpvssaddress=1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
@@ -136,7 +133,8 @@ bigbang sendform 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tef
   
 ```
 
-## 8. Q&A  
+Q&A  
+--------------------------------------------------------------------------------------------------------------
 
 ```
 1) What is the height of the pow generates block reached can the DPOS start to generate block? What principle is this based on?    
