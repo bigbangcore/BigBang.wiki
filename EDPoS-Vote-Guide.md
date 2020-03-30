@@ -101,10 +101,10 @@ bigbang addnewtemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2e
 
 2) Voting
 command:
-bigbang sendform <other address> <vote address> <$TOKEN>
+bigbang sendfrom <other address> <vote address> <$TOKEN>
 
 example:
-bigbang sendform 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj 1000
+bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj 1000
 
 ```
 
@@ -116,7 +116,7 @@ command:
 bigbang sendfrom {$vote address} {$the address which voted} {$amount} 1
 
 example：
-bigbang sendform 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
+bigbang sendfrom 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
 
 ```
 
