@@ -91,10 +91,10 @@ bigbang addnewtemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2e
 
 2）投票
 命令：
-bigbang sendform <第三方钱包地址> <供第三方vote的地址> <投票金额>
+bigbang sendfrom <第三方钱包地址> <供第三方vote的地址> <投票金额>
 
 示例：
-bigbang sendform 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj 1000
+bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj 1000
 
 ```
 
@@ -102,7 +102,7 @@ bigbang sendform 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0
 ```
 说明：只能由参与投票的地址进行赎回操作，且相应的钱包需处于解锁状态
 命令：bigbang sendfrom {$供第三方vote的地址} {$赎回地址} {$amount} 1
-示例：bigbang sendform 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
+示例：bigbang sendfrom 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
 ```
 
 **注意：** 
