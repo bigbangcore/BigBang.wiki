@@ -37,3 +37,6 @@ Rewards will be issued within one week after launching EDPoS
 
 ## EDPoS test wallet link   
 https://share.weiyun.com/5SMVfQZ
+
+## EDPoS FAQ  
+https://github.com/bigbangcore/BigBang/wiki/EDPoS-F&Q
