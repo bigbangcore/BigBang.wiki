@@ -5,7 +5,6 @@
  - [Executable Programs](https://github.com/bigbangcore/BigBang/releases)
  - [[Take A Tour of BigBang]]
  - [CPoW SOLO Guide](https://github.com/bigbangcore/BigBang/wiki/PoW-Guide)
- - [EDPoS Guide](https://github.com/bigbangcore/BigBang/wiki/DPOS-Guide)
  - [Create Forks](https://github.com/bigbangcore/BigBang/wiki/Create-Forks)
  - [Exchange Token Between Two Forks](https://github.com/bigbangcore/BigBang/wiki/Exchange-Token-Between-Two-Forks)
  - [Mining by Connect to The Pool](https://github.com/bigbangcore/BigBang/wiki/Mining-Guide)
@@ -35,7 +34,6 @@
  - [可执行程序](https://github.com/bigbangcore/BigBang/releases)
  - [Take a tour of BigBang](https://github.com/bigbangcore/BigBang/wiki/Take-a-tour-of-BigBang)
  - [CPoW SOLO操作指南](https://github.com/bigbangcore/BigBang/wiki/POW%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
- - [EDPoS操作指南](https://github.com/bigbangcore/BigBang/wiki/EDPoS%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
  - [Fork创建指南](https://github.com/bigbangcore/BigBang/wiki/fork%E5%88%9B%E5%BB%BA%E6%8C%87%E5%8D%97)
  - [跨链交易](https://github.com/bigbangcore/BigBang/wiki/%E8%B7%A8%E9%93%BE%E4%BA%A4%E6%98%93)
  - [链接到矿池](https://github.com/bigbangcore/BigBang/wiki/%E4%BD%BF%E7%94%A8miner%E8%BF%9E%E6%8E%A5%E5%88%B0%E7%9F%BF%E6%B1%A0%E6%8C%96%E7%9F%BF)
