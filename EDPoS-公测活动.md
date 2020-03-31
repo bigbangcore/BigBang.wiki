@@ -47,3 +47,6 @@
 
 ## EDPoS测试包下载链接  
 https://share.weiyun.com/5SMVfQZ
+
+##  EDPoS FAQ  
+https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ
