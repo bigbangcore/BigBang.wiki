@@ -8,6 +8,11 @@
 ```  
 https://github.com/bigbangcore/BigBang/releases  
 ```
+The Test version：  
+
+```  
+https://share.weiyun.com/5SMVfQZ 
+```
 
 3) In the windows operating system,when executing the program in your current directory, please change the ". /bigbang" command to "bigbang". Same below. 
 
