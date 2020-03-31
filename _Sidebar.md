@@ -25,7 +25,7 @@
  - [BigBang Open-source Style Guides](https://github.com/bigbangcore/BigBang/wiki/BigBang-Open-source-Style-Guides)
  - [[Common Test Command Document]]
  - [Bigbang Core Public Beta Activities](https://github.com/bigbangcore/BigBang/wiki/Bigbang-Core-Public-Beta-Activities)
- - [[EDPoS F&Q]]
+ - [EDPoS F&Q](https://github.com/bigbangcore/BigBang/wiki/EDPoS-F&Q)
  - [[EDPoS Event for Open Testing]]
 
 # 中文文档
