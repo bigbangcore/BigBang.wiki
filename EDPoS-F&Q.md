@@ -2,7 +2,7 @@
 It can be understood as the people's congress system, which is elected by the national people's vote to handle everyone's demands.  
 In the BigBang Core network, there are a total of 23 people's deputies to package transactions for the entire blockchain network. Among them, all nodes are voted for by BigBang Core users.
 ## 2、Why does EDPoS appear?
-1.According to the white paper's hybrid consensus mechanism, the BBC network is expected to upgrade the consensus algorithm to PoW + EDPoS at the end of April to meet more business scenarios and make the entire network work more stable（click here to read the white paper）.  
+1.According to the white paper's hybrid consensus mechanism, the BBC network is expected to upgrade the consensus algorithm to PoW + EDPoS at the end of April to meet more business scenarios and make the entire network work more stable [click here to read the white paper](https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper_EN.pdf).  
 2.After the upgrade, the TPS of the entire network will be upgraded from the original 1 minute per block to 2s per block, thereby it can provide more efficient support for all enterprise branch chains in the network.  
 ## 3、How to mine with EDPoS?
 1.Voting. You can participate in voting for the election of super nodes and obtain dividends.  
@@ -14,9 +14,9 @@ EDPoS super nodes receive rewards by packaging blocks. Similar to CPoW, the numb
 Similar to EOS, people or organizations who want to become super nodes will publish their addresses and let everyone vote for them.
 The voting behavior is the operation of currency conversion. The voting ratio is 1: 1, that is, 1 vote is 1BBC.
 If voters need to use the BBC, they can redeem the BBC on their own.
-（Click me to read the EDPoS voting document） 
+[Click me to read the EDPoS voting document](https://github.com/bigbangcore/BigBang/wiki/EDPoS-Vote-Guide) 
 ## 6、How to become an EDPoS super node?
-First of all, you must have a relatively stable server and bandwidth. Then you need to have certain technical maintenance capabilities to ensure the stable operation of the node. （Click me to read the EDPoS deployment documentation）  
+First of all, you must have a relatively stable server and bandwidth. Then you need to have certain technical maintenance capabilities to ensure the stable operation of the node. [Click me to read the EDPoS deployment documentation](https://github.com/bigbangcore/BigBang/wiki/EDPoS-Vote-Guide)  
 Finally, after the nodes are deployed, you can go to canvass.  
 When the total number of votes for your address exceeds 10000W, you can start running for super nodes.  
 If the total number of votes is within the top 23 of the entire network, you will run successfully and start to provide data packaging services for the entire network.  
