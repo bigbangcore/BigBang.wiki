@@ -50,3 +50,6 @@ https://share.weiyun.com/5SMVfQZ
 
 ##  EDPoS FAQ  
 https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ
+
+##  EDPoS 操作文档
+https://github.com/bigbangcore/BigBang/wiki/EDPoS投票指南
