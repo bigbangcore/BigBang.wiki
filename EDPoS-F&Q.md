@@ -25,4 +25,4 @@ If the total number of votes is within the top 23 of the entire network, you wil
 2.Based on the contributions made to the entire network, you will have the right to participate in the BBCNET Foundation.
 3.You can control the earning rights of the nodes and customize how much dividends are distributed to your community users.  
 ## 8、What are the rules for the distribution of block rewards in EDPoS?
-See details: block reward distribution
+See details: [block reward distribution](https://github.com/bigbangcore/BigBang/wiki/Reward-Distribution-Of-Blocks)
