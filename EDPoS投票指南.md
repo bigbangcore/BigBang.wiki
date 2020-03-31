@@ -4,6 +4,9 @@
  1） BigBang Core采用的是 CPoW + EDPoS 的共识模式，且BigBang Core没有预挖预投，所以需要通过 CPoW 挖出足够的Token后，才有Token用于EDPoS投票
  2） 可执行程序下载地址（请选择最新版下载）：  
 https://github.com/bigbangcore/BigBang/releases  
+
+测试包地址为：https://share.weiyun.com/5SMVfQZ
+ 
  3） windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同  
 
 ## 2. 运行可执行程序，生成两组备用密钥  
