@@ -44,3 +44,6 @@
 
 注：  
 奖励将在EDPoS上线后一周内发放  
+
+### 测试包下载链接  
+https://share.weiyun.com/5aS3cAE
