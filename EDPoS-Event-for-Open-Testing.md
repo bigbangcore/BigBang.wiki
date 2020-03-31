@@ -40,3 +40,6 @@ https://share.weiyun.com/5SMVfQZ
 
 ## EDPoS FAQ  
 https://github.com/bigbangcore/BigBang/wiki/EDPoS-F&Q
+
+## EDPoS Vote Guide
+https://github.com/bigbangcore/BigBang/wiki/EDPoS-Vote-Guide
