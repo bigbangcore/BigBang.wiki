@@ -19,9 +19,12 @@ Cloud wallet addresses such as exchanges and APP will not be able to participate
 There will be ability to be promoted to a super node, package transactions, and distribute income to voters. 
 During the event, if it can be stable online for more than 7 days, **10,000 BBC** which will be distributed by the nodes will be rewarded.  
 
-**Branch**  
+**Fork**  
 
-You can create a branch, and if the number of transactions on this branch is greater than 10,000, you can get **1000 BBC** (only limited to the first 3 branches).   
+You can create a fork, and if the number of transactions on this branch is greater than 10,000, you can get **1000 BBC** (only limited to the first 3 branches).   
+
+**Create-Forks：https://github.com/bigbangcore/BigBang/wiki/Create-Forks**  
+**Exchange-Token-Between-Two-Forks：https://github.com/bigbangcore/BigBang/wiki/Exchange-Token-Between-Two-Forks**
  
 **BUG Submission**  
 
