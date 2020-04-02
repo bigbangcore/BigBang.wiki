@@ -36,13 +36,13 @@
 创建分支，在本分支上交易的数量大于1万，可以获得**1000 BBC**    
 仅限于前3个分支  
  
-### BUG奖励  
+### BUG提交  
 主要为EDPoS测试版程序，按照严重程度    
 **高危3000BBC**  
 **中危300BBC**  
 **普通100BBC**   
 
-**BUG提交:https://jinshuju.net/f/V8hHcb**  
+**BUG反馈:https://jinshuju.net/f/V8hHcb**  
 
 注：  
 奖励将在EDPoS上线后一周内发放  
