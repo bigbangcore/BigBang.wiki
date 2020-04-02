@@ -41,7 +41,8 @@
 **高危3000BBC**  
 **中危300BBC**  
 **普通100BBC**  
-BUG提交：https://jinshuju.net/f/V8hHcb  
+### BUG提交：  
+https://jinshuju.net/f/V8hHcb  
 
 注：  
 奖励将在EDPoS上线后一周内发放  
