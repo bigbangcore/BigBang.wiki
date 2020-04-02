@@ -1,12 +1,9 @@
 ## 1. 做好EDPOS投票前相关准备
 **说明：**  
 
- 1） BigBang Core采用的是 CPoW + EDPoS 的共识模式，且BigBang Core没有预挖预投，所以需要通过 CPoW 挖出足够的Token后，才有Token用于EDPoS投票  
+ 1） BigBang Core采用的是 CPoW + EDPoS 的共识模式，且BigBang Core没有预挖预投，所以需要通过 CPoW 挖出足够的Token后，才有Token用于EDPoS投票
  2） 可执行程序下载地址（请选择最新版下载）：  
 https://github.com/bigbangcore/BigBang/releases  
-
-PS：测试活动包的地址为：https://share.weiyun.com/5SMVfQZ
- 
  3） windows操作系统中，在当前目录下执行程序，“./bigbang”命令换成“bigbang”，下同  
 
 ## 2. 运行可执行程序，生成两组备用密钥  
@@ -81,31 +78,32 @@ bigbang sendfrom <DPOS挖矿模板地址中的owner参数>  <DPOS挖矿模板地
 bigbang sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
 ```
 
-### 6.2 别人给自己投票
+### 6.2 给别人投票
 ```
-说明：这时候需要根据自己的EDPoS模板地址生成一个待投票的vote模板地址，第三方地址朝这个新生成的vote地址投票
+说明：这时候需要根据对方的EDPoS模板地址和自己的钱包地址生成一个待投票的vote模板地址，然后朝这个新生成的vote地址投票。这种投票方式可赎回，直接朝DPOS挖矿模板地址投票不可赎回
+
 1） 生成 vote 模板地址
 命令：
-bigbang addnewtemplate vote '{"delegate": "DPOS挖矿模板地址", "owner": "DPOS挖矿模板地址中的owner参数"}'
+bigbang addnewtemplate vote '{"delegate": "待投票的DPOS模板地址", "owner": "自己的钱包地址"}'
 
 示例：
-bigbang addnewtemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6", "owner": "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"}'
---- 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  --- 供第三方vote的地址
+bigbang addnewtemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6", "owner": "1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7"}'
+--- 20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er  --- 为别人投票时，朝这个地址投票即可
 
 2）投票
 命令：
-bigbang sendfrom <第三方钱包地址> <供第三方vote的地址> <投票金额>
+bigbang sendfrom <自己的钱包地址> <自己生成的为别人投票的vote的地址> <投票金额>
 
 示例：
-bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj 1000
+bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er 1000
 
 ```
 
 ## 7. Token赎回
 ```
 说明：只能由参与投票的地址进行赎回操作，且相应的钱包需处于解锁状态
-命令：bigbang sendfrom {$供第三方vote的地址} {$赎回地址} {$amount} 1
-示例：bigbang sendfrom 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
+命令：bigbang sendfrom {$自己生成的为别人投票的vote的地址} {$赎回地址} {$amount} 1
+示例：bigbang sendfrom 20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
 ```
 
 **注意：** 
