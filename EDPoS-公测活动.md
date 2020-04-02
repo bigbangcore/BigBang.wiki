@@ -35,6 +35,7 @@
 ### 分支  
 创建分支，在本分支上交易的数量大于1万，可以获得**1000 BBC**    
 仅限于前3个分支  
+**创建分支教程：https://github.com/bigbangcore/BigBang/wiki/fork创建指南**
  
 ### BUG提交  
 主要为EDPoS测试版程序，按照严重程度    
