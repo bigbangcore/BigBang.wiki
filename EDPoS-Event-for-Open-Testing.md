@@ -7,11 +7,7 @@ At that time, you need to download and install the testing version of the CLI wa
 In addition, because the data used in this test wallet is consistent with the main net, if your previous wallet has a balance, the test wallet will display the test coin corresponding to your amount (the balance time is on the day of March 27)  
 **Time for airdrop：22:00 April 01**  
 **Test cycle (reward statistics cycle)：Starting from 12.00 April 02, 10 days in total** 
-## Community user registration conditions:
-Because this test requires the use of the CLI wallet, it is also necessary for the tester to master how to use the CLI wallet.  
-Due to testing requirements, the receiving address of the test coin airdrop must be the address of the private key, or a full-node wallet address that can be independently managed.  
-Cloud wallet addresses such as exchanges and APP will not be able to participate in this event.  
-**Deadline: 18:00 April 01, 2020**
+
 ## Test content:
 
 **Super node**  
@@ -47,3 +43,9 @@ https://github.com/bigbangcore/BigBang/wiki/EDPoS-F&Q
 
 ## EDPoS Vote Guide
 https://github.com/bigbangcore/BigBang/wiki/EDPoS-Vote-Guide
+
+## Community user registration conditions:
+Because this test requires the use of the CLI wallet, it is also necessary for the tester to master how to use the CLI wallet.  
+Due to testing requirements, the receiving address of the test coin airdrop must be the address of the private key, or a full-node wallet address that can be independently managed.  
+Cloud wallet addresses such as exchanges and APP will not be able to participate in this event.  
+**Deadline: 18:00 April 01, 2020**
