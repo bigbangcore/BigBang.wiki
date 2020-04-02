@@ -31,6 +31,7 @@ According to severity
 **High risk 3000BBC**  
 **Medium risk 300BBC**  
 **Common risk 100BBC**  
+**Report Link**: https://jinshuju.net/f/V8hHcb
 
 P.S：  
 Rewards will be issued within one week after launching EDPoS 
