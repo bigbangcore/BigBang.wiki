@@ -8,11 +8,6 @@
 ```  
 https://github.com/bigbangcore/BigBang/releases  
 ```
-The Test version：  
-
-```  
-https://share.weiyun.com/5SMVfQZ 
-```
 
 3) In the windows operating system,when executing the program in your current directory, please change the ". /bigbang" command to "bigbang". Same below. 
 
@@ -92,24 +87,24 @@ example:
 bigbang sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
 ```
 
-### 6.2 Voting by other address
+### 6.2 Voting for others
 ```
-NOTE: You need to generate a vote template address to be voted for based on your EDPoS template address, and the other addresses vote for the newly generated vote address.
+NOTE: You need to generate a vote template address to be voted for based on the other's EDPoS template address and your wallet address,and then vote for the newly generated vote address.This voting method is redeemable. Direct voting for DPOS mining template addresses is non-redeemable.
 
 1) Generate a vote template address
 command:
-bigbang addnewtemplate vote '{"delegate": "DPOS template address", "owner": "DPoS spending address"}'
+bigbang addnewtemplate vote '{"delegate": "The other's DPOS template address", "owner": "Your spending address/Your wallet address"}'
 
 example:
-bigbang addnewtemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6", "owner": "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"}'
---- 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  --- vote address
+bigbang addnewtemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6", "owner": "1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7"}'
+--- 20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er  --- vote address
 
 2) Voting
 command:
-bigbang sendfrom <other address> <vote address> <$TOKEN>
+bigbang sendfrom {$Your spending address/Your wallet address} {$vote address} {$amount}
 
 example:
-bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj 1000
+bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er 1000
 
 ```
 
@@ -118,10 +113,10 @@ bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0
 NOTE: Redemption can only be done by the voting address and the corresponding wallet needs to be unlocked
 
 command: 
-bigbang sendfrom {$vote address} {$the address which voted} {$amount} 1
+bigbang sendfrom {$vote address} {$Your spending address/Your wallet address} {$amount} 1
 
 example：
-bigbang sendfrom 20w069eweb2r68kbm60wg146qp5dsepd55ey3p34rjbfjxe9vymcge8wj  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
+bigbang sendfrom 20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er  1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7 1000 1
 
 ```
 
