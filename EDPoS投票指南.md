@@ -65,11 +65,11 @@ bigbang addnewtemplate delegate '{"delegate": "928aa9ac6e67b094024ca2a59a228eb6f
 
 ```
 说明：EDPoS投票有两种方式
-1） 自己给自己节的点投票
+1） 自己给自己节点投票
 2） 给第三方节点投票
 ```
 
-### 6.1 自己给自己投票
+### 6.1 自己给自己节点投票
 ```
 命令：
 bigbang sendfrom <DPOS挖矿模板地址中的owner参数>  <DPOS挖矿模板地址>  <投票TOKEN>
