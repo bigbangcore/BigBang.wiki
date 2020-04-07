@@ -50,7 +50,7 @@ mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 命令：bigbang -daemon -debug
 ```
 
-## 5. 添加DPOS挖矿模板地址
+## 5. 添加DPOS挖矿模板地址（创建DPOS节点）
 ```
 命令：
 bigbang addnewtemplate delegate '{"delegate": "挖矿公钥", "owner": "花费公钥地址"}'
@@ -65,8 +65,8 @@ bigbang addnewtemplate delegate '{"delegate": "928aa9ac6e67b094024ca2a59a228eb6f
 
 ```
 说明：EDPoS投票有两种方式
-1） 自己给自己投票
-2） 第三方给自己投票
+1） 自己给自己节的点投票
+2） 给第三方节点投票
 ```
 
 ### 6.1 自己给自己投票
