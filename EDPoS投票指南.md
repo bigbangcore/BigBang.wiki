@@ -57,7 +57,7 @@ bigbang addnewtemplate delegate '{"delegate": "挖矿公钥", "owner": "花费�
 
 示例：
 bigbang addnewtemplate delegate '{"delegate": "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941", "owner": "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"}'
---- 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 ----DPOS挖矿模板地址
+--- 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 ----DPOS挖矿模板地址（节点地址）
 
 ```
 
@@ -66,13 +66,13 @@ bigbang addnewtemplate delegate '{"delegate": "928aa9ac6e67b094024ca2a59a228eb6f
 ```
 说明：EDPoS投票有两种方式
 1） 自己给自己节点投票
-2） 给第三方节点投票
+2） 给别人节点投票
 ```
 
 ### 6.1 自己给自己节点投票
 ```
 命令：
-bigbang sendfrom <DPOS挖矿模板地址中的owner参数>  <DPOS挖矿模板地址>  <投票TOKEN>
+bigbang sendfrom <DPOS挖矿模板地址中的owner参数>  <DPOS节点地址>  <投票TOKEN>
 
 示例：
 bigbang sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6 1000
@@ -84,15 +84,15 @@ bigbang sendfrom 1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4 20m0b
 
 1） 生成 vote 模板地址
 命令：
-bigbang addnewtemplate vote '{"delegate": "待投票的DPOS模板地址", "owner": "自己的钱包地址"}'
+bigbang addnewtemplate vote '{"delegate": "DPOS节点地址", "owner": "自己的钱包地址"}'
 
 示例：
 bigbang addnewtemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6", "owner": "1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7"}'
---- 20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er  --- 为别人投票时，朝这个地址投票即可
+--- 20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er  --- 为别人投票时，朝这个地址转账即可
 
 2）投票
 命令：
-bigbang sendfrom <自己的钱包地址> <自己生成的为别人投票的vote的地址> <投票金额>
+bigbang sendfrom <自己的钱包地址> <自己生成的vote的地址> <投票金额>
 
 示例：
 bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er 1000
