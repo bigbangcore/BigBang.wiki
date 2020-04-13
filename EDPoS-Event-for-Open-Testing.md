@@ -6,7 +6,7 @@ After the test is completed, the BBC Foundation will issue BBC rewards to partic
 At that time, you need to download and install the testing version of the CLI wallet. After installation, you need to import your private key or wallet backup file into the EDPoS testing version wallet to use the airdropped test coins.  
 In addition, because the data used in this test wallet is consistent with the main net, if your previous wallet has a balance, the test wallet will display the test coin corresponding to your amount (the balance time is on the day of March 27)  
 **Time for airdrop：22:00 April 01**  
-~~**Test cycle (reward statistics cycle)：Starting from 12.00 April 02, 10 days in total**~~ 
+~~**Test cycle (reward statistics cycle)：Starting from 12.00 April 02, 10 days in total**~~   
 **Activity extended to 19! All the reward conditions are applicable, please participate actively!**
 
 ## Test content:
