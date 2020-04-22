@@ -12,7 +12,6 @@ This is BigBang command line tool manual, includes command and options.
 
 ## bigbang client
 ```
-
 Usage:
         bigbang-cli (OPTIONS) COMMAND
 
@@ -28,6 +27,8 @@ Options:
   -nowallet                             Launch server without wallet
   -version                              Get bigbang version
   -purge                                Purge database and blockfile
+  -checkrepair                          Check and repair database
+  -onlycheck                            Only check database and blockfile
   -blocknotify                          Execute command when the best block changes (%s in cmd is replaced by block hash)
   -logfilesize=<size>                   Log file size(M) (default: 10M)
   -loghistorysize=<size>                Log history size(M) (default: 2048M)
@@ -52,6 +53,8 @@ Commands:
   help                                  List commands, or get help for a command.
   stop                                  Stop bigbang server.
   version                               Get bigbang server version.
+  signrawtransactionwithwallet          Sign a raw transaction with wallet
+  sendrawtransaction                    Submit raw transaction (serialized, hex-encoded) with offline signature to current node and broadcast it to p2p network.
   getpeercount                          Return the number of connections to other nodes.
   listpeer                              Return data about each connected network node.
   addnode                               Attempt to add a node into the addnode list.
@@ -68,6 +71,8 @@ Commands:
   gettransaction                        Get transaction information
   sendtransaction                       Submit raw transaction (serialized, hex-encoded) to local node and network.
   getforkheight                         Return the number of height in the given fork.
+  getvotes                              Get votes
+  listdelegate                          List delegate
   listkey                               Return Object that has pubkey as keys, associated status as values.
   getnewkey                             Return a new pubkey for receiving payments.
   encryptkey                            Changes the passphrase for <oldpassphrase> to <passphrase>
@@ -98,7 +103,7 @@ Commands:
   gettemplateaddress                    Return encoded address for the given template id.
   maketemplate                          Return encoded address for the given template id.
   decodetransaction                     Return a JSON object representing the serialized, hex-encoded transaction.
-  listunspent                           Return a JSON object listing unspent utxo by user specifying arguments forkid and address
+  listunspent                           Return a JSON object listing unspent utxo by user specifying arguments address, fork(optional, main fork by default), maximum unspents(optional, 3 by default) and an input file containing list of multiple addresses(optional, plain text file name must be absolute path, one line only contains one wallet address with maximum of 10,000 lines). You may specify one wallet address in RPC command line with or without a text file name, core wallet will return all unspent utxos in a single batch operation.
   getwork                               Get mint work
   submitwork                            Submit mint work
   querystat                             Query statistical data
@@ -107,7 +112,6 @@ Commands:
 
 ## bigbang server
 ```
-
 Usage:
         bigbang-server (OPTIONS)
 
@@ -123,6 +127,8 @@ Options:
   -nowallet                             Launch server without wallet
   -version                              Get bigbang version
   -purge                                Purge database and blockfile
+  -checkrepair                          Check and repair database
+  -onlycheck                            Only check database and blockfile
   -blocknotify                          Execute command when the best block changes (%s in cmd is replaced by block hash)
   -logfilesize=<size>                   Log file size(M) (default: 10M)
   -loghistorysize=<size>                Log history size(M) (default: 2048M)
@@ -135,10 +141,12 @@ Options:
   -listen                               Accept IPv4 and IPv6 connections from outside (default: 0)
   -listen4                              Accept IPv4 connections from outside (default: 0)
   -listen6                              Accept IPv6 connections from outside (default: 0)
+  -listenaddressv4=<ip>                 listens for IPv4 addresses (default: 0.0.0.0)
+  -listenaddressv6=<ip>                 listens for IPv6 addresses (default: ::)
   -port=<port>                          Listen for connections on <port> (default: 9901 or testnet: 9903)
   -gateway=<ip>:<port>                  The form of <ip>:<port> of address of gateway(<ip> can be IPv4 or IPv6, default <port>: 9901, IPv6 format: [ip]:port)
   -maxconnections=<n>                   Maintain at most <n> connections to peers (default: 125)
-  -timeout=<n>                          Specify connection timeout (in milliseconds)
+  -timeout=<n>                          Specify connection timeout (in milliseconds, 5 by default)
   -addnode=<address>:<port>             Add a node to connect to and attempt to keep the connection open(<address> can be IPv4 or IPv6 or domain name, default <port>: 9901, IPv6 format: [ip]:port)
   -connect=<address>:<port>             Connect only to the specified node(<address> can be IPv4 or IPv6 or domain name, default <port>: 9901, IPv6 format: [ip]:port)
   -confidentAddress=<address>           Trust node address(<address> can be IPv4 or IPv6)
@@ -165,7 +173,6 @@ Options:
 
 ## bigbang miner
 ```
-
 Usage:
         bigbang-miner (OPTIONS)
 
@@ -181,6 +188,8 @@ Options:
   -nowallet                             Launch server without wallet
   -version                              Get bigbang version
   -purge                                Purge database and blockfile
+  -checkrepair                          Check and repair database
+  -onlycheck                            Only check database and blockfile
   -blocknotify                          Execute command when the best block changes (%s in cmd is replaced by block hash)
   -logfilesize=<size>                   Log file size(M) (default: 10M)
   -loghistorysize=<size>                Log history size(M) (default: 2048M)
