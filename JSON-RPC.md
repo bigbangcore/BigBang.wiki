@@ -10,6 +10,8 @@ This is the detailed BigBang JSON-RPC commands document, includes format, params
  - [help](#help): List commands, or get help for a command.
  - [stop](#stop): Stop bigbang server.
  - [version](#version): Get bigbang server version.
+ - [signrawtransactionwithwallet](#signrawtransactionwithwallet): Sign a raw transaction with wallet
+ - [sendrawtransaction](#sendrawtransaction): Submit raw transaction (serialized, hex-encoded) with offline signature to current node and broadcast it to p2p network.
 ### Network
  - [getpeercount](#getpeercount): Return the number of connections to other nodes.
  - [listpeer](#listpeer): Return data about each connected network node.
@@ -28,6 +30,8 @@ This is the detailed BigBang JSON-RPC commands document, includes format, params
  - [gettransaction](#gettransaction): Get transaction information
  - [sendtransaction](#sendtransaction): Submit raw transaction (serialized, hex-encoded) to local node and network.
  - [getforkheight](#getforkheight): Return the number of height in the given fork.
+ - [getvotes](#getvotes): Get votes
+ - [listdelegate](#listdelegate): List delegate
 ### Wallet
  - [listkey](#listkey): Return Object that has pubkey as keys, associated status as values.
  - [getnewkey](#getnewkey): Return a new pubkey for receiving payments.
@@ -60,7 +64,7 @@ This is the detailed BigBang JSON-RPC commands document, includes format, params
  - [gettemplateaddress](#gettemplateaddress): Return encoded address for the given template id.
  - [maketemplate](#maketemplate): Return encoded address for the given template id.
  - [decodetransaction](#decodetransaction): Return a JSON object representing the serialized, hex-encoded transaction.
- - [listunspent](#listunspent): Return a JSON object listing unspent utxo by user specifying arguments forkid and address
+ - [listunspent](#listunspent): Return a JSON object listing unspent utxo by user specifying arguments address, fork(optional, main fork by default), maximum unspents(optional, 3 by default) and an input file containing list of multiple addresses(optional, plain text file name must be absolute path, one line only contains one wallet address with maximum of 10,000 lines). You may specify one wallet address in RPC command line with or without a text file name, core wallet will return all unspent utxos in a single batch operation.
 ### Mint
  - [getwork](#getwork): Get mint work
  - [submitwork](#submitwork): Submit mint work
@@ -164,6 +168,89 @@ Get bigbang server version.
 **Errors:**
 ```
 	none
+```
+##### [Back to top](#commands)
+---
+### signrawtransactionwithwallet
+**Usage:**
+```
+        signrawtransactionwithwallet <"pubkey"> <"txdata">
+
+Return json object with signature:
+hex : raw transaction with signature(s) (hex-encoded string)
+completed : true if transaction has a completed set of signature (false if not)
+```
+**Arguments:**
+```
+ "pubkey"                               (string, required) hex string of pubkey used to sign raw transaction
+ "txdata"                               (string, required) raw transaction data(hex string)
+```
+**Request:**
+```
+ "param" :
+ {
+   "pubkey": "",                        (string, required) hex string of pubkey used to sign raw transaction
+   "txdata": ""                         (string, required) raw transaction data(hex string)
+ }
+```
+**Response:**
+```
+ "result" :
+ {
+   "hex": "",                           (string, required) hex string of transaction data
+   "completed": true|false              (bool, required) transaction completed or not
+ }
+```
+**Examples:**
+```
+>> bigbang-cli signrawtransactionwithwallet 8eb642ae260a8319cb79ff4f13ad9ad737b5dc828f39f8e0fc463a519e8646f4 010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c00000000000000
+<< {"hex":"010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c0000000000004041569011a7f6fbcc7854725179529bad72a0185add2288eeb43e6e7c9f174301c8ac34c2725ba9c6037cc41a3d3ae1ee856088ec3adf3d8457bdecba679d760c","completed":true}
+
+>> curl -d '{"id":2,"method":"signrawtransactionwithwallet","jsonrpc":"2.0","params":{"pubkey":"8eb642ae260a8319cb79ff4f13ad9ad737b5dc828f39f8e0fc463a519e8646f4","txdata":"010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c00000000000000"}}' http://127.0.0.1:19902
+<< {"id":2,"jsonrpc":"2.0","result":{"hex":"010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c0000000000004041569011a7f6fbcc7854725179529bad72a0185add2288eeb43e6e7c9f174301c8ac34c2725ba9c6037cc41a3d3ae1ee856088ec3adf3d8457bdecba679d760c","completed":true}}
+```
+**Errors:**
+```
+* {"code":-401,"message":"Not a pubkey used to sign"}
+* {"code":-8,"message":"Raw tx decode failed"}
+* {"code":-401,"message":"Failed to sign raw transaction"}
+```
+##### [Back to top](#commands)
+---
+### sendrawtransaction
+**Usage:**
+```
+        sendrawtransaction <"txdata">
+
+Submit raw transaction (serialized, hex-encoded) with offline signature to current node and broadcast it to p2p network.
+```
+**Arguments:**
+```
+ "txdata"                               (string, required) hex string of transaction binary data
+```
+**Request:**
+```
+ "param" :
+ {
+   "txdata": ""                         (string, required) hex string of transaction binary data
+ }
+```
+**Response:**
+```
+ "result": "data"                       (string, required) txid: hash of transaction raw data
+```
+**Examples:**
+```
+>> bigbang-cli sendrawtransaction 010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c0000000000004041569011a7f6fbcc7854725179529bad72a0185add2288eeb43e6e7c9f174301c8ac34c2725ba9c6037cc41a3d3ae1ee856088ec3adf3d8457bdecba679d760c
+<< 5e54ec2b2bf20773a05dad519160ff27fcd729260d4fbb6f83a0df819ebbe319
+
+>> curl -d '{"id":3,"method":"sendrawtransaction","jsonrpc":"2.0","params":{"txdata":"010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c0000000000004041569011a7f6fbcc7854725179529bad72a0185add2288eeb43e6e7c9f174301c8ac34c2725ba9c6037cc41a3d3ae1ee856088ec3adf3d8457bdecba679d760c"}}' http://127.0.0.1:19902
+<< {"id":3,"jsonrpc":"2.0","result":"5e54ec2b2bf20773a05dad519160ff27fcd729260d4fbb6f83a0df819ebbe319"}
+```
+**Errors:**
+```
+* {"code":-8,"message":"Raw tx decode failed"}
+* {"code":-10,"message":"Tx rejected : xxx"}
 ```
 ##### [Back to top](#commands)
 ---
@@ -681,6 +768,7 @@ Return details of a block with given block-hash.
      "time": 0,                         (uint, required) transaction timestamp
      "lockuntil": 0,                    (uint, required) unlock time
      "anchor": "",                      (string, required) anchor hash
+     "blockhash": "",                   (string, required) which block tx located in
      [
        "vin":                           (object, required) vin struct
        {
@@ -688,6 +776,7 @@ Return details of a block with given block-hash.
          "vout": 0                      (uint, required) pre-vout number
        }
      ]
+     "sendfrom": "",                    (string, required) send from address
      "sendto": "",                      (string, required) send to address
      "amount": 0.0,                     (double, required) amount
      "txfee": 0.0,                      (double, required) transaction fee
@@ -705,6 +794,7 @@ Return details of a block with given block-hash.
        "time": 0,                       (uint, required) transaction timestamp
        "lockuntil": 0,                  (uint, required) unlock time
        "anchor": "",                    (string, required) anchor hash
+       "blockhash": "",                 (string, required) which block tx located in
        [
          "vin":                         (object, required) vin struct
          {
@@ -712,6 +802,7 @@ Return details of a block with given block-hash.
            "vout": 0                    (uint, required) pre-vout number
          }
        ]
+       "sendfrom": "",                  (string, required) send from address
        "sendto": "",                    (string, required) send to address
        "amount": 0.0,                   (double, required) amount
        "txfee": 0.0,                    (double, required) transaction fee
@@ -726,11 +817,11 @@ Return details of a block with given block-hash.
 ```
 **Examples:**
 ```
->> bigbang-cli getblockdetail ca49b8d07ac2849c455a813dd967bb0b306b48406d787259f4ddb8f6a0e0cf4c
-<< {"hash":"ca49b8d07ac2849c455a813dd967bb0b306b48406d787259f4ddb8f6a0e0cf4c","version":1,"type":"primary-pow","time":1538138566,"prev":"47b86e794e7ce0546def4fe3603d58d9cc9fc87eeee676bd15ae90e45ab51f8a","fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0","height":31296,"txmint":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","tx":[]}
+>> bigbang-cli getblockdetail 0000497da49cf85b3f7faabe13716534b6dfd9e287b109356cb6bcb8c795f0d7
+<< {"hash":"0000497da49cf85b3f7faabe13716534b6dfd9e287b109356cb6bcb8c795f0d7","hashPrev":"0000497c07f9b1309dd48aa729ef8cea91dd2610b9e93fe6d5a210d035a7d6f0","version":1,"type":"primary-pow","time":1576134143,"bits":36,"fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","height":18813,"txmint":{"txid":"5df1e5ffc3bea8bb3e86f822e5072aa2843242f1889f3cdc5559f7201569079a","version":1,"type":"work","time":1576134143,"lockuntil":0,"anchor":"0000497c07f9b1309dd48aa729ef8cea91dd2610b9e93fe6d5a210d035a7d6f0","vin":[],"sendfrom":"000000000000000000000000000000000000000000000000000000000","sendto":"20g075m4mh5trbkdy8vbh74n9h7t3npe7tewpnvsfb19p57jnyf3kdh45","amount":1153.000800,"txfee":0.000000,"data":"","sig":"","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15},"tx":[{"txid":"5df1e5eb943a31136951da3afb491d4d6f4e3aeba5cfca9c4ef5ca00c30920b8","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e2d022709018117f93273ca192308776586916ba21ee7e513fe04fab9b2f","vout":0},{"txid":"5df1dee3e78e4526f90d15cdcc8e96fedfe1103eca7065772f2ac2bc41d4ad8f","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1xjzjhz5w0an635wngt5qyx8xbg9x2vg0wzkz1a9hx5c97w0b9k0wbzjt","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f99612f76c34f85b16bee2dd3c06e7cb876fb1ef7d6f7d2160de2d3fd9beb75c9b19e90ed9c46053ce81106e1e37717ad175489f30045180be1a2cc7ae524f790e","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15},{"txid":"5df1e5eb90ce47fceb3ace5e463f88db7ec98769e2a77571f5bc4b7e957aa69f","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e5eb943a31136951da3afb491d4d6f4e3aeba5cfca9c4ef5ca00c30920b8","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1c23w26d19h6sntvktzfycpgwfge4efy3zghdjc93mnxbptdw7yqwbwgy","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f9374f46f5caf72e9488a168a64c21744d3160b67d168376420945f9375dfda5a5967678db5f32e26ea17e990f9d00890ae0cc4b72ed0ed8a12f80c2aa6de40700","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15},{"txid":"5df1e5eb8208741b33a708a72a29a7380843789975e000dcc74eb31f857b691e","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e1ea583124fa957a4c995cdea702bbdea2e832f8b0fe9a2d1d32578b8869","vout":0},{"txid":"5df1e5eb90ce47fceb3ace5e463f88db7ec98769e2a77571f5bc4b7e957aa69f","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"11nf1cnwft7f2yhr3qnbx9qxsc0b75y4gn7v1rd1qza8khzjdv7623gmm","amount":999.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f95b134de0889f32099b50f354d754b34b4cebdfab6eaa150f0de465967c020a3f140713591b1faf03d4112fa0924a796aca54be26fb8091ba472e8e0632e7c600","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15},{"txid":"5df1e5eb17690dbeae0609370f87c30b490eaf123500fdd55f961780415d5d22","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e5eb8208741b33a708a72a29a7380843789975e000dcc74eb31f857b691e","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1eenpdhcyk5y3ma5pjzf3gp2drq344mc7vcdep170zmbafg5317ae044h","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f977497144b8d4fc40250ecfc7e007d03f1d6293decd0bb115a0b5939a92314282edce494dde0b992e2b503a1f9f50ae00f6f8bc850fd4cbd5e32771f54bea470f","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15},{"txid":"5df1e5eb3000e640a2bea70acdc4f994fb05c8a36e54480e5cdc0ccc578f9cc0","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e3e1bd39f2188ce116039c8af172b9a6b4a4ae464bef5734b496540d9db4","vout":0},{"txid":"5df1e5eb17690dbeae0609370f87c30b490eaf123500fdd55f961780415d5d22","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1q6xgeqaa9hzy19qhhfpmg7hhee05bnq6ha7ph2kvb1d2w6b8qe8hffcy","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f969d47d443711312df441072eca89c3cea44197bec0a7b709ad9d533684f051081c94ed71bea935a8f2eb224cf3a4cb6fa0c79e8925e68a6b8ff35a3fe196a80f","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15},{"txid":"5df1e5ebb45d6713d5048b73780a2e5e9e36a10c5b432bb409ff930b116ffef1","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e5eb3000e640a2bea70acdc4f994fb05c8a36e54480e5cdc0ccc578f9cc0","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1mp11457nha6830emx3mkv4r2zvtg6aebsacdd72x8gzkpqrpvcn6ygd9","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f9c517184e60c41bde9d504d48a02f815a6de60889175d0307b5810336d1c0eacc63978ff83338a5c7546c6e16d76336ac9c436f95cf9dc9e06928e3df80a7a00e","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15},{"txid":"5df1e5eb169ec81721b49ca9325b80afd950a685067aa003ae83b8d6d0d982b0","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e337d09b7d286885cd69c0da98c7d04cf740221019d70bcbbb313a159d2a","vout":0},{"txid":"5df1e5ebb45d6713d5048b73780a2e5e9e36a10c5b432bb409ff930b116ffef1","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1a2fse94fpjepygypmn7qwg8jv8jt2nybqdp2me317tn3t7qy20m9gqmt","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f98b71bda06c23d650ed07d3a0c743689583df2c7f0c26be9c8a75b26e20d3cdafd2bfc6653ce519bd2164ae5f1301b65a220b1a7a34fb0676850f26fcf567c30e","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15},{"txid":"5df1e5ebf4b068ad6775a68cb27a95abea0ee058b1d7c356e46fa04e006b255e","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e5eb169ec81721b49ca9325b80afd950a685067aa003ae83b8d6d0d982b0","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"161pk1rj8qkxmbwfcw4131b9qmxqcby7975vhe81h6k3wczg8r7dw7xg2","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f959d19b18b937ef40516e051d8e36a86d86291f2fb2f4db30ba465eb076154b294b0024ab95267f353f095053bd0160999eaeb902c7add7bf11f54ebce1166202","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":15}],"prev":"0000497c07f9b1309dd48aa729ef8cea91dd2610b9e93fe6d5a210d035a7d6f0"}
 
->> curl -d '{"id":10,"method":"getbgetblockdetaillock","jsonrpc":"2.0","params":{"block":"ca49b8d07ac2849c455a813dd967bb0b306b48406d787259f4ddb8f6a0e0cf4c"}}' http://127.0.0.1:9902
-<< {"id":10,"jsonrpc":"2.0","result":{"hash":"ca49b8d07ac2849c455a813dd967bb0b306b48406d787259f4ddb8f6a0e0cf4c","version":1,"type":"primary-pow","time":1538138566,"prev":"47b86e794e7ce0546def4fe3603d58d9cc9fc87eeee676bd15ae90e45ab51f8a","fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0","height":31296,"txmint":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","tx":[]}}
+>> curl -d '{"id":10,"method":"getblockdetail","jsonrpc":"2.0","params":{"block":"0000497da49cf85b3f7faabe13716534b6dfd9e287b109356cb6bcb8c795f0d7"}}' http://127.0.0.1:9902
+<< {"id":10,"jsonrpc":"2.0","result":{"hash":"0000497da49cf85b3f7faabe13716534b6dfd9e287b109356cb6bcb8c795f0d7","hashPrev":"0000497c07f9b1309dd48aa729ef8cea91dd2610b9e93fe6d5a210d035a7d6f0","version":1,"type":"primary-pow","time":1576134143,"bits":36,"fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","height":18813,"txmint":{"txid":"5df1e5ffc3bea8bb3e86f822e5072aa2843242f1889f3cdc5559f7201569079a","version":1,"type":"work","time":1576134143,"lockuntil":0,"anchor":"0000497c07f9b1309dd48aa729ef8cea91dd2610b9e93fe6d5a210d035a7d6f0","vin":[],"sendfrom":"000000000000000000000000000000000000000000000000000000000","sendto":"20g075m4mh5trbkdy8vbh74n9h7t3npe7tewpnvsfb19p57jnyf3kdh45","amount":1153.000800,"txfee":0.000000,"data":"","sig":"","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63},"tx":[{"txid":"5df1e5eb943a31136951da3afb491d4d6f4e3aeba5cfca9c4ef5ca00c30920b8","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e2d022709018117f93273ca192308776586916ba21ee7e513fe04fab9b2f","vout":0},{"txid":"5df1dee3e78e4526f90d15cdcc8e96fedfe1103eca7065772f2ac2bc41d4ad8f","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1xjzjhz5w0an635wngt5qyx8xbg9x2vg0wzkz1a9hx5c97w0b9k0wbzjt","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f99612f76c34f85b16bee2dd3c06e7cb876fb1ef7d6f7d2160de2d3fd9beb75c9b19e90ed9c46053ce81106e1e37717ad175489f30045180be1a2cc7ae524f790e","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63},{"txid":"5df1e5eb90ce47fceb3ace5e463f88db7ec98769e2a77571f5bc4b7e957aa69f","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e5eb943a31136951da3afb491d4d6f4e3aeba5cfca9c4ef5ca00c30920b8","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1c23w26d19h6sntvktzfycpgwfge4efy3zghdjc93mnxbptdw7yqwbwgy","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f9374f46f5caf72e9488a168a64c21744d3160b67d168376420945f9375dfda5a5967678db5f32e26ea17e990f9d00890ae0cc4b72ed0ed8a12f80c2aa6de40700","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63},{"txid":"5df1e5eb8208741b33a708a72a29a7380843789975e000dcc74eb31f857b691e","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e1ea583124fa957a4c995cdea702bbdea2e832f8b0fe9a2d1d32578b8869","vout":0},{"txid":"5df1e5eb90ce47fceb3ace5e463f88db7ec98769e2a77571f5bc4b7e957aa69f","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"11nf1cnwft7f2yhr3qnbx9qxsc0b75y4gn7v1rd1qza8khzjdv7623gmm","amount":999.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f95b134de0889f32099b50f354d754b34b4cebdfab6eaa150f0de465967c020a3f140713591b1faf03d4112fa0924a796aca54be26fb8091ba472e8e0632e7c600","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63},{"txid":"5df1e5eb17690dbeae0609370f87c30b490eaf123500fdd55f961780415d5d22","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e5eb8208741b33a708a72a29a7380843789975e000dcc74eb31f857b691e","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1eenpdhcyk5y3ma5pjzf3gp2drq344mc7vcdep170zmbafg5317ae044h","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f977497144b8d4fc40250ecfc7e007d03f1d6293decd0bb115a0b5939a92314282edce494dde0b992e2b503a1f9f50ae00f6f8bc850fd4cbd5e32771f54bea470f","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63},{"txid":"5df1e5eb3000e640a2bea70acdc4f994fb05c8a36e54480e5cdc0ccc578f9cc0","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e3e1bd39f2188ce116039c8af172b9a6b4a4ae464bef5734b496540d9db4","vout":0},{"txid":"5df1e5eb17690dbeae0609370f87c30b490eaf123500fdd55f961780415d5d22","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1q6xgeqaa9hzy19qhhfpmg7hhee05bnq6ha7ph2kvb1d2w6b8qe8hffcy","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f969d47d443711312df441072eca89c3cea44197bec0a7b709ad9d533684f051081c94ed71bea935a8f2eb224cf3a4cb6fa0c79e8925e68a6b8ff35a3fe196a80f","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63},{"txid":"5df1e5ebb45d6713d5048b73780a2e5e9e36a10c5b432bb409ff930b116ffef1","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e5eb3000e640a2bea70acdc4f994fb05c8a36e54480e5cdc0ccc578f9cc0","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1mp11457nha6830emx3mkv4r2zvtg6aebsacdd72x8gzkpqrpvcn6ygd9","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f9c517184e60c41bde9d504d48a02f815a6de60889175d0307b5810336d1c0eacc63978ff83338a5c7546c6e16d76336ac9c436f95cf9dc9e06928e3df80a7a00e","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63},{"txid":"5df1e5eb169ec81721b49ca9325b80afd950a685067aa003ae83b8d6d0d982b0","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e337d09b7d286885cd69c0da98c7d04cf740221019d70bcbbb313a159d2a","vout":0},{"txid":"5df1e5ebb45d6713d5048b73780a2e5e9e36a10c5b432bb409ff930b116ffef1","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"1a2fse94fpjepygypmn7qwg8jv8jt2nybqdp2me317tn3t7qy20m9gqmt","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f98b71bda06c23d650ed07d3a0c743689583df2c7f0c26be9c8a75b26e20d3cdafd2bfc6653ce519bd2164ae5f1301b65a220b1a7a34fb0676850f26fcf567c30e","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63},{"txid":"5df1e5ebf4b068ad6775a68cb27a95abea0ee058b1d7c356e46fa04e006b255e","version":1,"type":"token","time":1576134123,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df1e5eb169ec81721b49ca9325b80afd950a685067aa003ae83b8d6d0d982b0","vout":1}],"sendfrom":"20g07atym1beahmdk267hkqrgvhw1x0gj3bwth8q7yxcyfgcbszbpqgsr","sendto":"161pk1rj8qkxmbwfcw4131b9qmxqcby7975vhe81h6k3wczg8r7dw7xg2","amount":499.999900,"txfee":0.000100,"data":"","sig":"64f1a77bd0e00f8023ffa2f7e0a76eb795414d9a57eb2f4ce5e9cc730c8103c501e1cbd24fa95312b81d2dc5ef6f60c39a9485819d4fa11bcfdde5f99151c8a4f959d19b18b937ef40516e051d8e36a86d86291f2fb2f4db30ba465eb076154b294b0024ab95267f353f095053bd0160999eaeb902c7add7bf11f54ebce1166202","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":63}],"prev":"0000497c07f9b1309dd48aa729ef8cea91dd2610b9e93fe6d5a210d035a7d6f0"}}
 ```
 **Errors:**
 ```
@@ -831,6 +922,7 @@ Get transaction information
      "time": 0,                         (uint, required) transaction timestamp
      "lockuntil": 0,                    (uint, required) unlock time
      "anchor": "",                      (string, required) anchor hash
+     "blockhash": "",                   (string, required) which block tx located in
      [
        "vin":                           (object, required) vin struct
        {
@@ -838,6 +930,7 @@ Get transaction information
          "vout": 0                      (uint, required) pre-vout number
        }
      ]
+     "sendfrom": "",                    (string, required) send from address
      "sendto": "",                      (string, required) send to address
      "amount": 0.0,                     (double, required) amount
      "txfee": 0.0,                      (double, required) transaction fee
@@ -850,17 +943,17 @@ Get transaction information
 ```
 **Examples:**
 ```
->> bigbang-cli gettransaction 3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29
-<< {"transaction":{"txid":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","version":1,"type":"work","time":1547916097,"lockuntil":0,"anchor":"47b86e794e7ce0546def4fe3603d58d9cc9fc87eeee676bd15ae90e45ab51f8a","vin":[],"sendto":"20g00k7pe4krdbbxpn5swgbxc0w4a54w054stt1z107d9n3sk6q7js9gw","amount":15.00000000,"txfee":0.00000000,"data":"","sig":"","fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0","confirmations":785}}
+>> bigbang-cli gettransaction 5df09031322f99db08a4747d652e0733f60c9b523a6a489b5f72e0031a2b2a03
+<< {"transaction":{"txid":"5df09031322f99db08a4747d652e0733f60c9b523a6a489b5f72e0031a2b2a03","version":1,"type":"token","time":1576046641,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df088912a5a607904d8c69670a8b704c5739e847d2002c862f6b0cd712b797a","vout":0}],"sendfrom":"1n56xmva8131c4q0961anv5wdzfqtdctyg9e53fxp65f1jyhbtkfbxz6q","sendto":"1mkeeh3zeeejsvknz5d0bm78k81s585jbj5kf0rxjx3ah6ngh33b1erg9","amount":162.260000,"txfee":0.100000,"data":"","sig":"d6594d9215c58224f9707a84f773b00394561df0bba769a279dd065b98bc03a946928f8a6508a728eceff3e22d5181da16b78087c79b68532b31553bdc855000","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":1597}}
 
->> curl -d '{"id":13,"method":"gettransaction","jsonrpc":"2.0","params":{"txid":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","serialized":false}}' http://127.0.0.1:9902
-<< {"id":13,"jsonrpc":"2.0","result":{"transaction":{"txid":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","version":1,"type":"work","time":1547916097,"lockuntil":0,"anchor":"47b86e794e7ce0546def4fe3603d58d9cc9fc87eeee676bd15ae90e45ab51f8a","vin":[],"sendto":"20g00k7pe4krdbbxpn5swgbxc0w4a54w054stt1z107d9n3sk6q7js9gw","amount":15.00000000,"txfee":0.00000000,"data":"","sig":"","fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0","confirmations":785}}}
+>> curl -d '{"id":13,"method":"gettransaction","jsonrpc":"2.0","params":{"txid":"5df09031322f99db08a4747d652e0733f60c9b523a6a489b5f72e0031a2b2a03","serialized":false}}' http://127.0.0.1:9902
+<< {"id":13,"jsonrpc":"2.0","result":{"transaction":{"txid":"5df09031322f99db08a4747d652e0733f60c9b523a6a489b5f72e0031a2b2a03","version":1,"type":"token","time":1576046641,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df088912a5a607904d8c69670a8b704c5739e847d2002c862f6b0cd712b797a","vout":0}],"sendfrom":"1n56xmva8131c4q0961anv5wdzfqtdctyg9e53fxp65f1jyhbtkfbxz6q","sendto":"1mkeeh3zeeejsvknz5d0bm78k81s585jbj5kf0rxjx3ah6ngh33b1erg9","amount":162.260000,"txfee":0.100000,"data":"","sig":"d6594d9215c58224f9707a84f773b00394561df0bba769a279dd065b98bc03a946928f8a6508a728eceff3e22d5181da16b78087c79b68532b31553bdc855000","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","confirmations":1631}}}
 
->> bigbang-cli gettransaction -s 3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29
-<< {"serialization":"01000003000000008a1fb55ae490ae15bd76e6ee7ec89fccd9583d60e34fef6d54e07c4e796eb84700020400099ece24f0d5afb6a973c82fac0708a293802933ad07e101da9a8f3335cfc0e1e4000000000000000000000000000000"}
+>> bigbang-cli gettransaction -s 5df09031322f99db08a4747d652e0733f60c9b523a6a489b5f72e0031a2b2a03
+<< {"serialization":"010000003190f05d00000000701af4705c5e6fcb04efc3ca3c851c1e4d8948e10923025f54bea9b000000000017a792b71cdb0f662c802207d849e73c504b7a87096c6d80479605a2a9188f05d0001a4dce88fee73a59dcebf2b40ba1d13407254164b9166f063b2e8d513561118d620e4ab0900000000a0860100000000000040d6594d9215c58224f9707a84f773b00394561df0bba769a279dd065b98bc03a946928f8a6508a728eceff3e22d5181da16b78087c79b68532b31553bdc855000"}
 
->> curl -d '{"id":13,"method":"gettransaction","jsonrpc":"2.0","params":{"txid":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","serialized":false}}' http://127.0.0.1:9902
-<< {"id":14,"method":"gettransaction","jsonrpc":"2.0","params":{"txid":"3d4ed629c594b924d72480e29a332ca91915be685c85940a8c501f8248269e29","serialized":true}}
+>> curl -d '{"id":13,"method":"gettransaction","jsonrpc":"2.0","params":{"txid":"5df09031322f99db08a4747d652e0733f60c9b523a6a489b5f72e0031a2b2a03","serialized":true}}' http://127.0.0.1:9902
+<< {"id":13,"jsonrpc":"2.0","result":{"serialization":"010000003190f05d00000000701af4705c5e6fcb04efc3ca3c851c1e4d8948e10923025f54bea9b000000000017a792b71cdb0f662c802207d849e73c504b7a87096c6d80479605a2a9188f05d0001a4dce88fee73a59dcebf2b40ba1d13407254164b9166f063b2e8d513561118d620e4ab0900000000a0860100000000000040d6594d9215c58224f9707a84f773b00394561df0bba769a279dd065b98bc03a946928f8a6508a728eceff3e22d5181da16b78087c79b68532b31553bdc855000"}}
 ```
 **Errors:**
 ```
@@ -941,6 +1034,88 @@ Return the number of height in the given fork.
 ```
 * {"code":-6,"message":"Invalid fork"}
 * {"code":-6,"message":"Unknown fork"}
+```
+##### [Back to top](#commands)
+---
+### getvotes
+**Usage:**
+```
+        getvotes <"address">
+
+Get votes
+```
+**Arguments:**
+```
+ "address"                              (string, required) delegate template address or vote template address
+```
+**Request:**
+```
+ "param" :
+ {
+   "address": ""                        (string, required) delegate template address or vote template address
+ }
+```
+**Response:**
+```
+ "result": votes                        (double, required) number of votes
+```
+**Examples:**
+```
+>> bigbang-cli getvotes 20m04f7cbzcgqjtj6arnv65s9ap8f1setyezt34kg2q9vdvd1tgspy5r0
+<< 70000000.000000
+
+>> curl -d '{"id":1,"method":"getvotes","jsonrpc":"2.0","params":{"address":"20m04f7cbzcgqjtj6arnv65s9ap8f1setyezt34kg2q9vdvd1tgspy5r0"}}' http://127.0.0.1:9902
+<< {"id":0,"jsonrpc":"2.0","result":70000000.000000}
+```
+**Errors:**
+```
+* {"code" : -6, "message" : "Invalid address"}
+* {"code" : -32603, "message" : "Not a delegate template address"}
+* {"code" : -32603, "message" : "Vote template address not imported"}
+* {"code" : -32603, "message" : "Query failed"}
+```
+##### [Back to top](#commands)
+---
+### listdelegate
+**Usage:**
+```
+        listdelegate (-n=count)
+
+List delegate
+```
+**Arguments:**
+```
+ -n=count                               (uint, optional, default=0) list count, default 0 is all
+```
+**Request:**
+```
+ "param" :
+ {
+   "count": 0                           (uint, optional, default=0) list count, default 0 is all
+ }
+```
+**Response:**
+```
+ "result" :
+   [
+     "delegate":                        (object, required) 
+     {
+       "address": "",                   (string, required) delegate address
+       "votes": 0.0                     (double, required) number of votes
+     }
+   ]
+```
+**Examples:**
+```
+>> bigbang-cli listdelegate
+<< {"address":"20m01802pgptaswc5b2dq09kmj10ns88bn69q0msrnz64mtypx4xm5sff","votes":100002000.000000}
+
+>> curl -d '{"id":1,"method":"listdelegate","jsonrpc":"2.0","params":{}}' http://127.0.0.1:9902
+<< {"id":0,"jsonrpc":"2.0","result":"{"address":"20m01802pgptaswc5b2dq09kmj10ns88bn69q0msrnz64mtypx4xm5sff","votes":100002000.000000}"}
+```
+**Errors:**
+```
+* {"code" : -32603, "message" : "Query failed"}
 ```
 ##### [Back to top](#commands)
 ---
@@ -1315,7 +1490,7 @@ Reveal the serialized key corresponding to <pubkey>.
 ### addnewtemplate
 **Usage:**
 ```
-        addnewtemplate <"type"> <{delegate}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>
+        addnewtemplate <"type"> <{delegate}>|<{vote}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>|<{payment}>
 
 Return encoded address for the given template id.
 ```
@@ -1324,6 +1499,8 @@ Return encoded address for the given template id.
  "type"                                 (string, required) template type
   (if type=delegate)
  {delegate}                             (object, required) a delegate template
+  (if type=vote)
+ {vote}                                 (object, required) a vote template
   (if type=fork)
  {fork}                                 (object, required) a new fork template
   (if type=mint)
@@ -1334,6 +1511,8 @@ Return encoded address for the given template id.
  {weighted}                             (object, required) a weighted multiple sign template
   (if type=exchange)
  {exchange}                             (object, required) a exchange template
+  (if type=payment)
+ {payment}                              (object, required) a payment template
 ```
 **Request:**
 ```
@@ -1344,6 +1523,12 @@ Return encoded address for the given template id.
    "delegate":                          (object, required) a delegate template
    {
      "delegate": "",                    (string, required) delegate public key
+     "owner": ""                        (string, required) owner address
+   }
+   (if type=vote)
+   "vote":                              (object, required) a vote template
+   {
+     "delegate": "",                    (string, required) delegate template address
      "owner": ""                        (string, required) owner address
    }
    (if type=fork)
@@ -1387,6 +1572,16 @@ Return encoded address for the given template id.
      "height_s": 0,                     (int, required) height_s
      "fork_m": "",                      (string, required) fork_m hash
      "fork_s": ""                       (string, required) fork_s hash
+   }
+   (if type=payment)
+   "payment":                           (object, required) a payment template
+   {
+     "business": "",                    (string, required) business
+     "customer": "",                    (string, required) customer
+     "height_exec": 0,                  (int, required) height_exec
+     "height_end": 0,                   (int, required) height_end
+     "amount": 0,                       (int, required) amount
+     "pledge": 0                        (int, required) pledge
    }
  }
 ```
@@ -1541,6 +1736,12 @@ Return information about <address>.
          "delegate": "",                (string, required) delegate public key
          "owner": ""                    (string, required) owner address
        }
+       (if type=vote)
+       "vote":                          (object, required) vote template struct
+       {
+         "delegate": "",                (string, required) delegate template address
+         "owner": ""                    (string, required) owner address
+       }
        (if type=fork)
        "fork":                          (object, required) fork template struct
        {
@@ -1570,6 +1771,16 @@ Return information about <address>.
          "height_s": 0,                 (int, required) height s
          "fork_m": "",                  (string, required) fork m
          "fork_s": ""                   (string, required) fork s
+       }
+       (if type=payment)
+       "payment":                       (object, required) a payment template
+       {
+         "business": "",                (string, required) business
+         "customer": "",                (string, required) customer
+         "height_exec": 0,              (int, required) height_exec
+         "height_end": 0,               (int, required) height_end
+         "amount": 0,                   (int, required) amount
+         "pledge": 0                    (int, required) pledge
        }
        (if type=weighted)
        "weighted":                      (object, required) weighted template struct
@@ -1707,7 +1918,7 @@ If (address) is specified, return the balance in the address.
 ### listtransaction
 **Usage:**
 ```
-        listtransaction (-n=count) (-o=offset)
+        listtransaction (-n=count) (-o=offset) (-f="fork") (-a="address")
 
 If (offset) < 0,return last (count) transactions,
 If (offset) >= 0,return up to (count) most recent transactions skipping the first (offset) transactions.
@@ -1716,13 +1927,17 @@ If (offset) >= 0,return up to (count) most recent transactions skipping the firs
 ```
  -n=count                               (uint, optional) transaction count. If not set, return 10 tx
  -o=offset                              (int, optional) query offset. If not set, from 0
+ -f="fork"                              (string, optional) fork hash. If not set, return all local fork 10 tx
+ -a="address"                           (string, optional) from address or sendto address
 ```
 **Request:**
 ```
  "param" :
  {
    "count": 0,                          (uint, optional) transaction count. If not set, return 10 tx
-   "offset": 0                          (int, optional) query offset. If not set, from 0
+   "offset": 0,                         (int, optional) query offset. If not set, from 0
+   "fork": "",                          (string, optional) fork hash. If not set, return all local fork 10 tx
+   "address": ""                        (string, optional) from address or sendto address
  }
 ```
 **Response:**
@@ -2012,6 +2227,12 @@ List all of the addresses from pub keys and template ids
            "delegate": "",              (string, required) delegate public key
            "owner": ""                  (string, required) owner address
          }
+         (if type=vote)
+         "vote":                        (object, required) vote template struct
+         {
+           "delegate": "",              (string, required) delegate template address
+           "owner": ""                  (string, required) owner address
+         }
          (if type=fork)
          "fork":                        (object, required) fork template struct
          {
@@ -2041,6 +2262,16 @@ List all of the addresses from pub keys and template ids
            "height_s": 0,               (int, required) height s
            "fork_m": "",                (string, required) fork m
            "fork_s": ""                 (string, required) fork s
+         }
+         (if type=payment)
+         "payment":                     (object, required) a payment template
+         {
+           "business": "",              (string, required) business
+           "customer": "",              (string, required) customer
+           "height_exec": 0,            (int, required) height_exec
+           "height_end": 0,             (int, required) height_end
+           "amount": 0,                 (int, required) amount
+           "pledge": 0                  (int, required) pledge
          }
          (if type=weighted)
          "weighted":                    (object, required) weighted template struct
@@ -2397,7 +2628,7 @@ Return encoded address for the given template id.
 ### maketemplate
 **Usage:**
 ```
-        maketemplate <"type"> <{delegate}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>
+        maketemplate <"type"> <{delegate}>|<{vote}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>|<{payment}>
 
 Return encoded address for the given template id.
 ```
@@ -2406,6 +2637,8 @@ Return encoded address for the given template id.
  "type"                                 (string, required) template type
   (if type=delegate)
  {delegate}                             (object, required) a delegate template
+  (if type=vote)
+ {vote}                                 (object, required) a vote template
   (if type=fork)
  {fork}                                 (object, required) a new fork template
   (if type=mint)
@@ -2416,6 +2649,8 @@ Return encoded address for the given template id.
  {weighted}                             (object, required) a weighted multiple sign template
   (if type=exchange)
  {exchange}                             (object, required) a exchange template
+  (if type=payment)
+ {payment}                              (object, required) a payment template
 ```
 **Request:**
 ```
@@ -2426,6 +2661,12 @@ Return encoded address for the given template id.
    "delegate":                          (object, required) a delegate template
    {
      "delegate": "",                    (string, required) delegate public key
+     "owner": ""                        (string, required) owner address
+   }
+   (if type=vote)
+   "vote":                              (object, required) a vote template
+   {
+     "delegate": "",                    (string, required) delegate template address
      "owner": ""                        (string, required) owner address
    }
    (if type=fork)
@@ -2469,6 +2710,16 @@ Return encoded address for the given template id.
      "height_s": 0,                     (int, required) height_s
      "fork_m": "",                      (string, required) fork_m hash
      "fork_s": ""                       (string, required) fork_s hash
+   }
+   (if type=payment)
+   "payment":                           (object, required) a payment template
+   {
+     "business": "",                    (string, required) business
+     "customer": "",                    (string, required) customer
+     "height_exec": 0,                  (int, required) height_exec
+     "height_end": 0,                   (int, required) height_end
+     "amount": 0,                       (int, required) amount
+     "pledge": 0                        (int, required) pledge
    }
  }
 ```
@@ -2535,6 +2786,7 @@ Return a JSON object representing the serialized, hex-encoded transaction.
    "time": 0,                           (uint, required) transaction timestamp
    "lockuntil": 0,                      (uint, required) unlock time
    "anchor": "",                        (string, required) anchor hash
+   "blockhash": "",                     (string, required) which block tx located in
    [
      "vin":                             (object, required) vin struct
      {
@@ -2542,6 +2794,7 @@ Return a JSON object representing the serialized, hex-encoded transaction.
        "vout": 0                        (uint, required) pre-vout number
      }
    ]
+   "sendfrom": "",                      (string, required) send from address
    "sendto": "",                        (string, required) send to address
    "amount": 0.0,                       (double, required) amount
    "txfee": 0.0,                        (double, required) transaction fee
@@ -2553,11 +2806,11 @@ Return a JSON object representing the serialized, hex-encoded transaction.
 ```
 **Examples:**
 ```
->> bigbang-cli decodetransaction 01000000000000002b747e24738befccff4a05c21dba749632cb8eb410233fa110e3f58a779b4325010ef45be50157453a57519929052d0818c269dee60be98958d5ab65bc7e0919810001b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f440420f0000000000a08601000000000002123400
-<< {"txid":"b492ea1de2d540288f6e45fd21bc4ac2cd2fcfeb63ec43c50acdb69debfad10a","version":1,"type":"token","time":1547916097,"lockuntil":0,"anchor":"25439b778af5e310a13f2310b48ecb329674ba1dc2054affccef8b73247e742b","vin":[{"txid":"8119097ebc65abd55889e90be6de69c218082d05299951573a455701e55bf40e","vout":0}],"sendto":"1q71vfagprv5hqwckzbvhep0d0ct72j5j2heak2sgp4vptrtc2btdje3q","amount":1.00000000,"txfee":0.10000000,"data":"1234","sig":"","fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0"}
+>> bigbang-cli decodetransaction 010000003190f05d00000000701af4705c5e6fcb04efc3ca3c851c1e4d8948e10923025f54bea9b000000000017a792b71cdb0f662c802207d849e73c504b7a87096c6d80479605a2a9188f05d0001a4dce88fee73a59dcebf2b40ba1d13407254164b9166f063b2e8d513561118d620e4ab0900000000a0860100000000000040d6594d9215c58224f9707a84f773b00394561df0bba769a279dd065b98bc03a946928f8a6508a728eceff3e22d5181da16b78087c79b68532b31553bdc855000
+<< {"txid":"5df09031322f99db08a4747d652e0733f60c9b523a6a489b5f72e0031a2b2a03","version":1,"type":"token","time":1576046641,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df088912a5a607904d8c69670a8b704c5739e847d2002c862f6b0cd712b797a","vout":0}],"sendfrom":"1n56xmva8131c4q0961anv5wdzfqtdctyg9e53fxp65f1jyhbtkfbxz6q","sendto":"1mkeeh3zeeejsvknz5d0bm78k81s585jbj5kf0rxjx3ah6ngh33b1erg9","amount":162.260000,"txfee":0.100000,"data":"","sig":"d6594d9215c58224f9707a84f773b00394561df0bba769a279dd065b98bc03a946928f8a6508a728eceff3e22d5181da16b78087c79b68532b31553bdc855000","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70"}
 
->> curl -d '{"id":1,"method":"decodetransaction","jsonrpc":"2.0","params":{"txdata":"01000000000000002b747e24738befccff4a05c21dba749632cb8eb410233fa110e3f58a779b4325010ef45be50157453a57519929052d0818c269dee60be98958d5ab65bc7e0919810001b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f440420f0000000000a08601000000000002123400"}}' http://127.0.0.1:9902
-<< {"id":1,"jsonrpc":"2.0","result":{"txid":"b492ea1de2d540288f6e45fd21bc4ac2cd2fcfeb63ec43c50acdb69debfad10a","version":1,"type":"token","time":1547916097,"lockuntil":0,"anchor":"25439b778af5e310a13f2310b48ecb329674ba1dc2054affccef8b73247e742b","vin":[{"txid":"8119097ebc65abd55889e90be6de69c218082d05299951573a455701e55bf40e","vout":0}],"sendto":"1q71vfagprv5hqwckzbvhep0d0ct72j5j2heak2sgp4vptrtc2btdje3q","amount":1.00000000,"txfee":0.10000000,"data":"1234","sig":"","fork":"a63d6f9d8055dc1bd7799593fb46ddc1b4e4519bd049e8eba1a0806917dcafc0"}}
+>> curl -d '{"id":1,"method":"decodetransaction","jsonrpc":"2.0","params":{"txdata":"010000003190f05d00000000701af4705c5e6fcb04efc3ca3c851c1e4d8948e10923025f54bea9b000000000017a792b71cdb0f662c802207d849e73c504b7a87096c6d80479605a2a9188f05d0001a4dce88fee73a59dcebf2b40ba1d13407254164b9166f063b2e8d513561118d620e4ab0900000000a0860100000000000040d6594d9215c58224f9707a84f773b00394561df0bba769a279dd065b98bc03a946928f8a6508a728eceff3e22d5181da16b78087c79b68532b31553bdc855000"}}' http://127.0.0.1:9902
+<< {"id":1,"jsonrpc":"2.0","result":{"txid":"5df09031322f99db08a4747d652e0733f60c9b523a6a489b5f72e0031a2b2a03","version":1,"type":"token","time":1576046641,"lockuntil":0,"anchor":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70","vin":[{"txid":"5df088912a5a607904d8c69670a8b704c5739e847d2002c862f6b0cd712b797a","vout":0}],"sendfrom":"1n56xmva8131c4q0961anv5wdzfqtdctyg9e53fxp65f1jyhbtkfbxz6q","sendto":"1mkeeh3zeeejsvknz5d0bm78k81s585jbj5kf0rxjx3ah6ngh33b1erg9","amount":162.260000,"txfee":0.100000,"data":"","sig":"d6594d9215c58224f9707a84f773b00394561df0bba769a279dd065b98bc03a946928f8a6508a728eceff3e22d5181da16b78087c79b68532b31553bdc855000","fork":"00000000b0a9be545f022309e148894d1e1c853ccac3ef04cb6f5e5c70f41a70"}}
 ```
 **Errors:**
 ```
@@ -2569,15 +2822,16 @@ Return a JSON object representing the serialized, hex-encoded transaction.
 ### listunspent
 **Usage:**
 ```
-        listunspent <"address"> (-f="fork") (-n=max)
+        listunspent <"address"> (-f="fork") (-n=max) (-if="file")
 
-Return a JSON object listing unspent utxo by user specifying arguments forkid and address
+Return a JSON object listing unspent utxo by user specifying arguments address, fork(optional, main fork by default), maximum unspents(optional, 3 by default) and an input file containing list of multiple addresses(optional, plain text file name must be absolute path, one line only contains one wallet address with maximum of 10,000 lines). You may specify one wallet address in RPC command line with or without a text file name, core wallet will return all unspent utxos in a single batch operation.
 ```
 **Arguments:**
 ```
  "address"                              (string, required) address to receive the unspent
  -f="fork"                              (string, optional) fork hash
- -n=max                                 (uint, optional, default=3) maximum unspents(0 means unlimited)
+ -n=max                                 (uint, optional, default=10) maximum unspents(0 means unlimited)
+ -if="file"                             (string, optional) input file containing list of multiple addresses
 ```
 **Request:**
 ```
@@ -2585,7 +2839,8 @@ Return a JSON object listing unspent utxo by user specifying arguments forkid an
  {
    "address": "",                       (string, required) address to receive the unspent
    "fork": "",                          (string, optional) fork hash
-   "max": 0                             (uint, optional, default=3) maximum unspents(0 means unlimited)
+   "max": 0,                            (uint, optional, default=10) maximum unspents(0 means unlimited)
+   "file": ""                           (string, optional) input file containing list of multiple addresses
  }
 ```
 **Response:**
@@ -2593,22 +2848,32 @@ Return a JSON object listing unspent utxo by user specifying arguments forkid an
  "result" :
  {
    [
-     "unspent":                         (object, required) unspent data
+     "addr":                            (object, required) 
      {
-       "txid": "",                      (string, required) txid
-       "out": 0,                        (uint, required) tx output point
-       "amount": 0.0,                   (double, required) amount
-       "time": 0,                       (uint, required) time transaction made
-       "lockuntil": 0                   (uint, required) lockuntil
+       "address": "",                   (string, required) address to list unspent
+       [
+         "unspent":                     (object, required) unspent data
+         {
+           "txid": "",                  (string, required) txid
+           "out": 0,                    (uint, required) tx output point
+           "amount": 0.0,               (double, required) amount
+           "time": 0,                   (uint, required) time transaction made
+           "lockuntil": 0               (uint, required) lockuntil
+         }
+       ]
+       "sum": 0.0                       (double, required) sum of unspent amount
      }
    ]
-   "sum": 0.0                           (double, required) sum of unspent amount
+   "total": 0.0                         (double, required) total of unspent amount for list of addresses
  }
 ```
 **Examples:**
 ```
 >> bigbang-cli listunspent 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm -f=00000000beb6f9e2a8813f4778b26820a8649894de63624e65bc0ffa9562730b -n=1
 << {"unspents":[{"txid":"5dd4bb56b3d0aed9bb0e0a80d01ec1f70d7bd4d1fc200a48df330154b366ca8e","out":0,"amount":1000.000000,"time":1574222678,"lockuntil":0}],"sum":1000.000000}
+
+>> bigbang-cli listunspent 20g075m4mh5trbkdy8vbh74n9h7t3npe7tewpnvsfb19p57jnyf3kdh45 -if=/home/oijen/addr10
+<< {"addresses":[{"address":"1zbyhm9p0aa1wvebg3wch7xkhxsv5m9z32jsnjngpfnf7cgd778st8tds","unspents":[{"txid":"5de8bcce65733bbcfff18130de6f3f10cfd46ce94aa4775070f1634777029401","out":0,"amount":340.999900,"time":1575533774,"lockuntil":0},{"txid":"5e0423aadb07b4142abcf29e576e56d0eff594d5da18f6915155c1ece4c66309","out":0,"amount":11.999900,"time":1577329578,"lockuntil":0},{"txid":"5df7b69db367bfc7a9b40fea36e2459f99e214db9505a44f9dfa9052e1d6f411","out":0,"amount":10.999900,"time":1576515229,"lockuntil":0}],"sum":363.999700},{"address":"1z98n1sfbhtw3b5wrre69fh648e4res1g7r9bzcp0kf85hte75mv0zc01","unspents":[],"sum":0.000000},{"address":"1tbvg7cxbqg36rph6ymws856ms4j5e4cvbd4ssy0ejxn1h869g9hfwv4c","unspents":[],"sum":0.000000},{"address":"1j42adjfq37j9grmwsh4gnayfgg6kep59d78srpxg8zf8hdqv1yptjwzx","unspents":[{"txid":"5df58dcccb52641f3b9c090ba5760181a3999370137cc6b5bbacc30b7b4b5909","out":0,"amount":499.999900,"time":1576373708,"lockuntil":0},{"txid":"5df80dad00f53331757e19fae811308ec59d722ffb189958ecdb7cc4ad79b30d","out":0,"amount":499.999900,"time":1576537517,"lockuntil":0},{"txid":"5df7a4344d2d887c929cf6d08bf825bfacc14d8c86cf62ab3944caa142bc6c0f","out":0,"amount":499.999900,"time":1576510516,"lockuntil":0}],"sum":1499.999700},{"address":"1ztsgg3m6az2sm8t6ap6k3cw36z5ewd5sp05k7a62h6rqvpqp871aqpq6","unspents":[],"sum":0.000000},{"address":"1ny00y8whrser450hfw3d87h1p3emdeca4fq5xetddwfz9mb4e38ndxx0","unspents":[],"sum":0.000000},{"address":"1944eh1ysrjy1rgjyxcr9b0nvmbra2bmtm6v6kt1a3ag6wf07hfa0apgg","unspents":[],"sum":0.000000},{"address":"1rjcyqyzsf1p8b22fxdx79qwfcr7wzkx1n2xykc5chzd905jymbfd8j4n","unspents":[{"txid":"5df61f85cbe11a3ab7eedbc2929241aa10c27179ec0b4fef3cea9f803a9aad15","out":0,"amount":499.999900,"time":1576411013,"lockuntil":0},{"txid":"5e04142090815b50bf1688e5cbd3ceca550c8f2ad6e44d690fb7a5f21b478227","out":0,"amount":499.999900,"time":1577325600,"lockuntil":0},{"txid":"5dfa848c46ee3c4b3b468674433dad2b3d5531428e5b60ef3d827c020859f73a","out":0,"amount":499.999900,"time":1576699020,"lockuntil":0}],"sum":1499.999700},{"address":"1jvy4ys1yrz3rg6te1h70mt0t89v9d0pbr038d48wmyzyzvrxk7safdg2","unspents":[],"sum":0.000000},{"address":"1dq62d8y4fz20sfg63zzy4h4ayksswv1fgqjzvegde306bxxg5zygc27q","unspents":[{"txid":"5df31decea3f149fe53062fbdbc8ca4e42d54e348f9e3c482a1edfb0c5b34100","out":0,"amount":499.999900,"time":1576213996,"lockuntil":0},{"txid":"5df26e22ab57f87fa7f5ee931b09cdc550583ab7517afa18e5f68db1ee53fb02","out":0,"amount":499.999900,"time":1576168994,"lockuntil":0},{"txid":"5df235df6a0d575378361ba75560ffab8ee9c786a58e604f14c037d7ec2afd05","out":0,"amount":499.999900,"time":1576154591,"lockuntil":0}],"sum":1499.999700},{"address":"20g075m4mh5trbkdy8vbh74n9h7t3npe7tewpnvsfb19p57jnyf3kdh45","unspents":[{"txid":"5e032143eb0c23c13f2d422144f1337ecd467c2163c7758e5a00b4d6fbe7ba00","out":0,"amount":1153.000000,"time":1577263427,"lockuntil":0},{"txid":"5e046a5cae5ea2622a37ad737f53e9185b60ea010242191b75f276b8d50dc900","out":0,"amount":1153.000000,"time":1577347676,"lockuntil":0},{"txid":"5e0399615cb69be399d6b6fee2bc1aca10d9d4e222467f9eef76745334b8ad01","out":0,"amount":1153.000000,"time":1577294177,"lockuntil":0}],"sum":3459.000000}],"total":8322.998800}
 
 >> curl -d '{"id":0,"method":"listunspent","jsonrpc":"2.0","params":{"address":"1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm","fork":"00000000beb6f9e2a8813f4778b26820a8649894de63624e65bc0ffa9562730b","max":1}}' http://127.0.0.1:9902
 << {"id":0,"jsonrpc":"2.0","result":{"unspents":[{"txid":"5dd4bb56b3d0aed9bb0e0a80d01ec1f70d7bd4d1fc200a48df330154b366ca8e","out":0,"amount":1000.000000,"time":1574222678,"lockuntil":0}],"sum":1000.000000}}
@@ -2788,6 +3053,7 @@ Query statistical data
 ```
 ##### [Back to top](#commands)
 ---
+
 
 ## Error Code
 **Standard JSON-RPC 2.0 errors**
