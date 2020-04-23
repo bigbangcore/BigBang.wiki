@@ -20,8 +20,7 @@
 
 不用购买矿机，也不用承担高额电费，参与门槛更底
 
-EDPoS超级节点通过打包区块来获得奖励，与CPoW类似，每个区块奖励Token数量和CPoW⼀致，但EDPoS遵循公式[Pwork = Vwork / (Vd +Vwork)]的概率，因此EDPoS天⽣更
-占据优势，也是⽣态良性发展的⽬标
+EDPoS超级节点通过打包区块来获得奖励，与CPoW类似，每个区块奖励Token数量和CPoW一致，但EDPoS遵循公式[Pwork = Vwork / (Vd +Vwork)]的概率，因此EDPoS天生更占据优势，也是生态良性发展的目标
 
 ## 5、什么是EDPoS投票？
 
