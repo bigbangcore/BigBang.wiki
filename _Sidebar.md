@@ -55,3 +55,4 @@
  - [CPoW公测活动](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
  - [EDPoS FAQ](https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ)
  - [EDPoS 公测活动](https://github.com/bigbangcore/BigBang/wiki/EDPoS-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
+ - [EDPoS GUI投票教程](https://docs.qq.com/pdf/DU0t3dWRFU1dRQnFr)
