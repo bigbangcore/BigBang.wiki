@@ -25,17 +25,17 @@ EDPoS超级节点通过打包区块来获得奖励，与CPoW类似，每个区�
 
 ## 5、什么是EDPoS投票？
 
-与EOS类似，想成为超级节点的人或者组织，将自己的地址公布出来，让大家为其投票  
-投票的行为是转币的操作，投票比例为：1:1，即1票为1BBC
+与EOS类似，想成为超级节点的人或者组织，将自己的EDPoS地址公布出来(浏览器可查)，让大家为其投票  
+BBC的票比例为：1:1，如：1BBC即为1票，数量不限
 
 之后投票人如需使用BBC，可以自行进行将BBC赎回
 
-[（点我阅读EDPoS投票文档）](https://github.com/bigbangcore/BigBang/wiki/EDPoS投票指南)
+[（点我阅读EDPoS CLI投票文档）](https://github.com/bigbangcore/BigBang/wiki/EDPoS投票指南)
 
 ## 6、如何成为EDPoS超级节点？
 
 首先，您必须要有相对稳定的服务器和带宽
-其次，您需要有一定的技术维护能力，保证节点的稳定运行[（点我阅读EDPoS部署文档）](https://github.com/bigbangcore/BigBang/wiki/EDPoS投票指南)
+其次，您需要有一定的技术维护能力，保证节点的稳定运行[（点我阅读EDPoS节点部署文档）](https://github.com/bigbangcore/BigBang/wiki/EDPoS投票指南)
 
 最后，将节点部署好之后，您就可以去拉票啦  
 当您的地址总投票数超过**1000W**，即可以开始竞选超级节点  
