@@ -31,7 +31,7 @@ BBC的票比例为：1:1，如：1BBC即为1票，数量不限
 之后投票人如需使用BBC，可以自行进行将BBC赎回
 
 [（点我阅读EDPoS CLI投票文档）](https://github.com/bigbangcore/BigBang/wiki/EDPoS投票指南)
-[（点我阅读EDPoS GUI投票文档）](https://docs.qq.com/pdf/DU0t3dWRFU1dRQnFr)
+[（点我阅读EDPoS GUI投票文档）](https://shimo.im/docs/DjKJ3xvqc96RvPxC)
 
 ## 6、如何成为EDPoS超级节点？
 
