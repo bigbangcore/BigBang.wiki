@@ -35,6 +35,7 @@ BBC的投票比例为：1:1，如：1BBC即为1票，数量不限
 ## 6、如何成为EDPoS超级节点？
 
 首先，您必须要有相对稳定的服务器和带宽  
+
 硬件最低要求：8核CPU，16GB内存，512G硬盘  
 
 其次，您需要有一定的技术维护能力，保证节点的稳定运行[（点我阅读EDPoS节点部署文档）](https://github.com/bigbangcore/BigBang/wiki/EDPoS投票指南)
