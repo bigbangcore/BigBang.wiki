@@ -14,6 +14,7 @@ EDPoS super nodes receive rewards by packaging blocks. Similar to CPoW, the numb
 Similar to EOS, people or organizations who want to become super nodes will publish their addresses and let everyone vote for them.
 The voting behavior is the operation of currency conversion. The voting ratio is 1: 1, that is, 1 vote is 1BBC.
 If voters need to use the BBC, they can redeem the BBC on their own.
+[Click me to read the PockMine voting document](https://docs.qq.com/doc/DU1FrRmhmam5wUG9z)  
 [Click me to read the EDPoS voting document](https://github.com/bigbangcore/BigBang/wiki/EDPoS-Vote-Guide) 
 ## 6、How to become an EDPoS super node?
 First of all, you must have a relatively stable server and bandwidth. Then you need to have certain technical maintenance capabilities to ensure the stable operation of the node. [Click me to read the EDPoS deployment documentation](https://github.com/bigbangcore/BigBang/wiki/EDPoS-Vote-Guide)  
