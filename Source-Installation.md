@@ -19,10 +19,9 @@ git clone https://github.com/bigbangcore/BigBang.git
 sudo apt install -y g++ libboost-all-dev cmake openssl libreadline-dev pkg-config libncurses5-dev autoconf
 
 # Compile libsodium (version >= 1.0.18)
-  wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz
+  wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz --no-check-certificate
   tar -zxvf libsodium-1.0.18.tar.gz
   cd libsodium-1.0.18
-  ./autogen
   ./configure
   make -j8 && make check
   sudo make install
@@ -75,10 +74,9 @@ sudo ./b2 install
 ```
 
 #### libsodium (version >= 1.0.18)
- - wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz
+ - wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz --no-check-certificate
  - tar -zxvf libsodium-1.0.18.tar.gz
  - cd libsodium-1.0.18
- - ./autogen
  - ./configure
  - make -j8 && make check
  - sudo make install
@@ -106,10 +104,9 @@ bigbang -help
  - sudo make install
 
 #### libsodium (version >= 1.0.18)
- - wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz
+ - wget https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz --no-check-certificate
  - tar -zxvf libsodium-1.0.18.tar.gz
  - cd libsodium-1.0.18
- - ./autogen
  - ./configure
  - make -j8 && make check
  - sudo make install
