@@ -1335,12 +1335,13 @@ before being able to call any methods which require the key to be locked.
 ### importprivkey
 **Usage:**
 ```
-        importprivkey <"privkey"> <"passphrase">
+        importprivkey (-s=[true | false]) <"privkey"> <"passphrase">
 
 Add a private key to your wallet.
 ```
 **Arguments:**
 ```
+ -s=[true | false]                      (bool, optional)   sync tx or not               
  "privkey"                              (string, required) private key
  "passphrase"                           (string, required) passphrase
 ```
@@ -1414,12 +1415,13 @@ Add a public key to your wallet.
 ### importkey
 **Usage:**
 ```
-        importkey <"pubkey">
+        importkey (-s=[true | false]) <"pubkey">
 
 Reveal the serialized key corresponding to <pubkey>.
 ```
 **Arguments:**
 ```
+ -s=[true | false]                      (bool, optional) sync tx or not
  "pubkey"                               (string, required) public key data
 ```
 **Request:**
@@ -1513,6 +1515,7 @@ Return encoded address for the given template id.
  {exchange}                             (object, required) a exchange template
   (if type=payment)
  {payment}                              (object, required) a payment template
+ "synctx"                               (bool,   optional) sync tx or not
 ```
 **Request:**
 ```
@@ -1583,6 +1586,7 @@ Return encoded address for the given template id.
      "amount": 0,                       (int, required) amount
      "pledge": 0                        (int, required) pledge
    }
+   "synctx": [true | false]                      (bool, optional) sync tx or not
  }
 ```
 **Response:**
@@ -1620,12 +1624,13 @@ Return encoded address for the given template id.
 ### importtemplate
 **Usage:**
 ```
-        importtemplate <"data">
+        importtemplate (-s=[true | false]) <"data">
 
 Return encoded address for the given template.
 ```
 **Arguments:**
 ```
+ -s=[true | false]                                     (bool, optional) sync tx or not
  "data"                                 (string, required) template data
 ```
 **Request:**
