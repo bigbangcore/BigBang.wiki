@@ -1422,13 +1422,14 @@ Reveal the serialized key corresponding to <pubkey>.
 ```
 **Arguments:**
 ```
- -s=[true | false]                      (bool, optional) sync tx or not
+ "synctx"                               (bool, optional) sync tx or not
  "pubkey"                               (string, required) public key data
 ```
 **Request:**
 ```
  "param" :
  {
+   "synctx": false,                     (bool, optional) sync tx or not 
    "pubkey": ""                         (string, required) public key data
  }
 ```
@@ -1441,7 +1442,7 @@ Reveal the serialized key corresponding to <pubkey>.
 >> bigbang-cli importkey 642e19a647f9f2b795b8edf97c849ab1866855c9ac6b59d4cf2d9e63d23639de010000002f63a31bed90496a03bb58269e77b98751aa902be47ecbf9ac3adef221cbdcf6ecfba5a9c86e92323fb5af7a2df3f805caaf5dd80caf630e5eb206f0
 << de3936d2639e2dcfd4596bacc9556886b19a847cf9edb895b7f2f947a6192e64
 
->> curl -d '{"id":3,"method":"importkey","jsonrpc":"2.0","params":{"pubkey":"642e19a647f9f2b795b8edf97c849ab1866855c9ac6b59d4cf2d9e63d23639de010000002f63a31bed90496a03bb58269e77b98751aa902be47ecbf9ac3adef221cbdcf6ecfba5a9c86e92323fb5af7a2df3f805caaf5dd80caf630e5eb206f0"}}' http://127.0.0.1:9902
+>> curl -d '{"id":3,"method":"importkey","jsonrpc":"2.0","params":{"synctx":false, "pubkey":"642e19a647f9f2b795b8edf97c849ab1866855c9ac6b59d4cf2d9e63d23639de010000002f63a31bed90496a03bb58269e77b98751aa902be47ecbf9ac3adef221cbdcf6ecfba5a9c86e92323fb5af7a2df3f805caaf5dd80caf630e5eb206f0"}}' http://127.0.0.1:9902
 << {"id":3,"jsonrpc":"2.0","result":"de3936d2639e2dcfd4596bacc9556886b19a847cf9edb895b7f2f947a6192e64"}
 ```
 **Errors:**
