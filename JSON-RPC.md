@@ -1341,7 +1341,7 @@ Add a private key to your wallet.
 ```
 **Arguments:**
 ```
- -s=[true | false]                      (bool, optional)   sync tx or not               
+ "synctx"                               (bool, optional)  sync tx or not               
  "privkey"                              (string, required) private key
  "passphrase"                           (string, required) passphrase
 ```
@@ -1349,6 +1349,7 @@ Add a private key to your wallet.
 ```
  "param" :
  {
+   "synctx": false,                     (bool, optional) sync tx or not
    "privkey": "",                       (string, required) private key
    "passphrase": ""                     (string, required) passphrase
  }
@@ -1586,7 +1587,7 @@ Return encoded address for the given template id.
      "amount": 0,                       (int, required) amount
      "pledge": 0                        (int, required) pledge
    }
-   "synctx": [true | false]                      (bool, optional) sync tx or not
+   "synctx": [true | false]             (bool, optional) sync tx or not
  }
 ```
 **Response:**
@@ -1630,14 +1631,15 @@ Return encoded address for the given template.
 ```
 **Arguments:**
 ```
- -s=[true | false]                                     (bool, optional) sync tx or not
+ "synctx"                               (bool, optional) sync tx or not
  "data"                                 (string, required) template data
 ```
 **Request:**
 ```
  "param" :
  {
-   "data": ""                           (string, required) template data
+    "synctx": false,                     (bool, optional) sync tx or not
+    "data": ""                           (string, required) template data
  }
 ```
 **Response:**
@@ -1649,7 +1651,7 @@ Return encoded address for the given template.
 >> bigbang-cli importtemplate 0100010282e8a36441d116ce7a97f9a216d43a3dfc4280295874007b8ff5fd45eec9052e01b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f402
 << 21w2040000000000000000000000000000000000000000000000epcek
 
->> curl -d '{"id":52,"method":"importtemplate","jsonrpc":"2.0","params":{"data":"0100010282e8a36441d116ce7a97f9a216d43a3dfc4280295874007b8ff5fd45eec9052e01b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f402"}}' http://127.0.0.1:9902
+>> curl -d '{"id":52,"method":"importtemplate","jsonrpc":"2.0","params":{"synctx":false, "data":"0100010282e8a36441d116ce7a97f9a216d43a3dfc4280295874007b8ff5fd45eec9052e01b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f402"}}' http://127.0.0.1:9902
 << {"id":52,"jsonrpc":"2.0","result":"21w2040000000000000000000000000000000000000000000000epcek"}
 ```
 **Errors:**
