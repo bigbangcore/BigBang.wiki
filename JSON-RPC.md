@@ -1363,7 +1363,7 @@ Add a private key to your wallet.
 >> bigbang-cli importprivkey feb51e048380c0ade1cdb60b25e9f3e05cd4507553a97faadc8a94771fcb1a5b 123
 << d716e72ce58e649a57d54751a7707e325b522497da3a69ae8301a2cbec391c07
 
->> curl -d '{"id":9,"method":"importprivkey","jsonrpc":"2.0","params":{"privkey":"feb51e048380c0ade1cdb60b25e9f3e05cd4507553a97faadc8a94771fcb1a5b","passphrase":"123"}}' http://127.0.0.1:9902
+>> curl -d '{"id":9,"method":"importprivkey","jsonrpc":"2.0","params":{"synctx":false, "privkey":"feb51e048380c0ade1cdb60b25e9f3e05cd4507553a97faadc8a94771fcb1a5b","passphrase":"123"}}' http://127.0.0.1:9902
 << {"id":9,"jsonrpc":"2.0","result":"d716e72ce58e649a57d54751a7707e325b522497da3a69ae8301a2cbec391c07"}
 ```
 **Errors:**
