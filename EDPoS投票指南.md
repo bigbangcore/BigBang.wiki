@@ -98,6 +98,38 @@ bigbang sendfrom <自己的钱包地址> <自己生成的vote的地址> <投票�
 bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er 1000
 
 ```
+### 6.2 给别人投票（不需要导入vote模板地址）
+```
+说明：由于导入vote模板地址时需要加载全链的交易，所以需要时间，如果不需要导入vote模板地址，则可以采用以下方法：
+
+1） 生成 vote 模板地址
+命令：
+bigbang maketemplate vote '{"delegate": "DPOS节点地址", "owner": "自己的钱包地址"}'
+
+说明：
+该命令会立即返回，程序是根据参数生成模板地址，不需要导入钱包。
+
+示例：
+bigbang maketemplate vote '{"delegate": "20m0bk8tjwt73gtjb4jv8r6sa04fe22r3ns2era8zbnn20qfv8sz38vg6", "owner": "1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7"}'
+{
+    "address" : "20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er",
+    "hex" : "0700020500b9a352e68e386a4b24b68c1b2a011ee10b03ae44ec291f5d6a205dfb467e01d39f74d5d43d1b3c0490e8e8aa8b380af7bdbe2ef01dbdb3561e9b23608d11d3"
+}
+
+--- "address" : "20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er", --- 这个为vote模板地址，向该地址转帐，即可投票；
+---"hex" : "0700020500b9a352e68e386a4b24b68c1b2a011ee10b03ae44ec291f5d6a205dfb467e01d39f74d5d43d1b3c0490e8e8aa8b380af7bdbe2ef01dbdb3561e9b23608d11d3"    ---这个为该vote模板地址的数据，用于后面的sendfrom命令中的-td参数；
+
+2）投票
+命令：
+bigbang sendfrom <自己的钱包地址> <自己生成的vote的地址> <投票金额> -td=vote模板地址数据
+
+说明：
+-td：这个参数为maketemplate命令产生的hex数据，即模板地址数据；
+
+示例：
+bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er 1000 -td=0700020500b9a352e68e386a4b24b68c1b2a011ee10b03ae44ec291f5d6a205dfb467e01d39f74d5d43d1b3c0490e8e8aa8b380af7bdbe2ef01dbdb3561e9b23608d11d3
+
+```
 
 ## 7. Token赎回
 ```
