@@ -98,7 +98,7 @@ bigbang sendfrom <自己的钱包地址> <自己生成的vote的地址> <投票�
 bigbang sendfrom 1tefq9nem7mdkr14gx3man2sr1bvvvfhey0evvctp3tdj6r4d279sr9p7  20w0629r20911rwy0mfkqmcp8qqsghp1m4v8e3998s04xmcd6qb1dj9er 1000
 
 ```
-### 6.2 给别人投票（不需要导入vote模板地址）
+### 6.3 给别人投票（不需要导入vote模板地址）
 ```
 说明：由于导入vote模板地址时需要加载全链的交易，所以需要时间，如果不需要导入vote模板地址，则可以采用以下方法：
 
