@@ -16,6 +16,7 @@
  - [[Command Line Tool]]
  - [TX vchdata serialization definition](https://github.com/bigbangcore/BigBang/wiki/TX-vchdata-serialization-definition)
  - [Reward Distribution Of Blocks](https://github.com/bigbangcore/BigBang/wiki/Reward-Distribution-Of-Blocks)
+ - [[Tx signature field structure]]
  - [[Multisignature]]
  - [[IO Stream]]
  - [[Data Stream]]
@@ -46,6 +47,7 @@
  - [[通用Tx vchData系列化定义]]
  - [[出块奖励分布]] 
  - [[Distributed BLOB Protocol]]
+ - [[Tx签名字段结构说明]]
  - [[多重签名]]
  - [如何在主链上使用Vchdata](https://github.com/bigbangcore/BigBang/wiki/%E4%B8%BB%E9%93%BE%E4%B8%8A%E4%BD%BF%E7%94%A8Vchdata%E7%9A%84Demo)
 
