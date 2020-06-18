@@ -35,9 +35,9 @@ listen4
 connect=18.182.192.156:9955（测试链IP）
 connect=112.126.60.134:19901（测试链IP）
 
-# DPOS挖矿参数：奖励花费地址（花钱的--公钥地址--钱包地址）
+# DPOS挖矿参数：奖励花费地址（花费奖励的公钥地址（钱包地址））
 mpvssaddress=1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
-# DPOS挖矿参数：DPOS挖矿打包签名的私钥（赚钱的--私钥）
+# DPOS挖矿参数：DPOS挖矿打包签名的私钥
 mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 
 ```
