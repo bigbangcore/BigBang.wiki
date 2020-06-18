@@ -32,8 +32,8 @@ https://github.com/bigbangcore/BigBang/releases  <br>
 ```
 # 启动P2P监听（IPV4）
 listen4
-connect=18.182.192.156:9955
-connect=112.126.60.134:19901
+connect=18.182.192.156:9955（测试链IP）
+connect=112.126.60.134:19901（测试链IP）
 
 # DPOS挖矿参数：奖励花费地址（花钱的--公钥地址--钱包地址）
 mpvssaddress=1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
