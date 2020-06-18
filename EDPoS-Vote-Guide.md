@@ -41,8 +41,8 @@ Second key pairs (for mining):
 # Start P2P listening (IPv4)
 listen4   
 
-connect=18.182.192.156:9955
-connect=112.126.60.134:19901
+connect=18.182.192.156:9955(Test Net)
+connect=112.126.60.134:19901(Test Net)
 
 # Public key address for DPOS(spending address/wallet address)
 mpvssaddress=1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4
