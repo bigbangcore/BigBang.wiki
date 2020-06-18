@@ -53,7 +53,7 @@ mpvsskey=57bdb88a874facd3c1e5dada6b6ce4d7d271a101236523b9f0fd314576c96b4d
 ## 5. 添加DPOS挖矿模板地址（创建DPOS节点）
 ```
 命令：
-bigbang addnewtemplate delegate '{"delegate": "挖矿公钥", "owner": "花费公钥地址"}'
+bigbang addnewtemplate delegate '{"delegate": "挖矿公钥", "owner": "花费公钥【地址】"}'
 
 示例：
 bigbang addnewtemplate delegate '{"delegate": "928aa9ac6e67b094024ca2a59a228eb6fd45a26bc3ee02d53b7689903f6a7941", "owner": "1fyxnvvgvh6ry2znpj7z5adqt1dqce9mwz8wcj353zzahkwmm0p74y0t4"}'
