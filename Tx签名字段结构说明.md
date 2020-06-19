@@ -14,8 +14,7 @@
    + vote投票模板: 模板数据是`delegate(33字节) + owner(33字节)`, 签名地址是`owner`
 
 ### 特殊模板签名
-   + exchange跨链模板: `模板数据`+`特殊数据`+`签名`. 其中模板数据是`spend_m(33字节) + spend_s(33字节) + height_m(4字节) + height_s(4字节) + fork_m(32
-字节) + fork_s(32字节)`, 特殊数据是`vector(sign_s)` + `vector(sign_m)`, 签名地址是`spend_m`或`spend_s`
+   + exchange跨链模板: `模板数据`+`特殊数据`+`签名`. 其中模板数据是`spend_m(33字节) + spend_s(33字节) + height_m(4字节) + height_s(4字节) + fork_m(32字节) + fork_s(32字节)`, 特殊数据是`vector(sign_s)` + `vector(sign_m)`, 签名地址是`spend_m`或`spend_s`
 
 ### 模板嵌套签名
 一般是其他模板的签名地址是多签模板. 规则是依然是`模板数据`+`签名`, 只是`签名`字段又是一个模板签名。即：`一级模板数据` + `二级模板数据` + `二级模板签名`
