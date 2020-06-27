@@ -1,4 +1,4 @@
-## 1. 做好EDPOS投票前相关准备
+## 1. 本教程是搭建节点+投票教程，首先做好EDPOS投票前相关准备
 **说明：**  
 
  1） BigBang Core采用的是 CPoW + EDPoS 的共识模式，且BigBang Core没有预挖预投，所以需要通过 CPoW 挖出足够的Token后，才有Token用于EDPoS投票<br>
@@ -8,7 +8,7 @@ https://github.com/bigbangcore/BigBang/releases  <br>
 
 ## 2. 运行可执行程序，生成两组备用密钥  
 **说明：**  
- 1） 用于DPOS出块模板创建和相应钱包的使用  
+ 1） 用于EDPOS出块模板创建和相应钱包的使用  
  2） 使用命令bigbang makekeypair生成两组公私钥对，使用命令“bigbang getpubkeyaddress $pubkey”，通过公钥获得相应的公钥地址
 
 ```
