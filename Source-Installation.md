@@ -203,10 +203,25 @@ bigbang -help
 ```
 ## Windows 10
 There three manners to install BigBang source code on Windows 10.
- - [Cygwin](cygwin)
- - [visual studio 2019](visual-studio-2019)
+ - [Cygwin](#cygwin)
+ - [Visual Studio 2019](#visual-studio-2019)
 
-### Required tools and libraries
+If install with `Visual Studio 2019` and `PowerShell`, maybe pre-install some tools and libraries.
+In this document, we use [Scoop](https://scoop.sh/). `Scoop` is a command-line installer for Windows. More about Scoop see [Scoop on github](https://github.com/lukesampson/scoop)
+```
+Install Scoop:
+1. Open `PowerShell`
+2. Run `Invoke-Expression (New-Object System.Net.WebClient).DownloadString('https://get.scoop.sh')`
+
+If you get some error, try this:
+`Set-ExecutionPolicy RemoteSigned -scope CurrentUser`
+or
+Append `151.101.40.133 raw.githubusercontent.com` to `C:\Windows\System32\drivers\etc\hosts`
+```
+
+### Cygwin
+
+#### Required tools and libraries
  - Cygwin [download](https://cygwin.com/) (setup-x86_64.exe)
 
 #### cygwin install 
@@ -226,7 +241,7 @@ There three manners to install BigBang source code on Windows 10.
  - python2 2.7.16-1
  - git 2.21.0-1
 
-### Windows Build
+#### Windows Build
 ```shell
 git clone https://github.com/bigbangcore/BigBang.git
 
@@ -238,3 +253,20 @@ make bigbang
 cd src/bigbang
 ./bigbang help
 ```
+
+### Visual Studio 2019
+
+#### Install Visual Studio 2019
+Download from the official website of [VS2019](https://visualstudio.microsoft.com/)
+
+#### Install tools and libraries
+```
+scoop install git
+scoop update
+```
+
+### Clone source code of BigBang
+In vs2019, clone BigBang source code `https://github.com/bigbangcore/BigBang.git`
+
+### 
+
