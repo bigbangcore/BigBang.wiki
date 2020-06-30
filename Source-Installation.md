@@ -8,7 +8,7 @@ git clone https://github.com/bigbangcore/BigBang.git
 - [CentOS 6.5](#centos-65)
 - [CentOS 7](#centos-7)
 - [MacOSX](#macosx)
-- [Windows](#windows)
+- [Windows 10](#windows-10)
 
 ==========================================================
 
@@ -201,7 +201,10 @@ cd BigBang
 ./INSTALL.sh
 bigbang -help
 ```
-## Windows
+## Windows 10
+There three manners to install BigBang source code on Windows 10.
+ - [Cygwin](cygwin)
+ - [visual studio 2019](visual-studio-2019)
 
 ### Required tools and libraries
  - Cygwin [download](https://cygwin.com/) (setup-x86_64.exe)
@@ -224,7 +227,6 @@ bigbang -help
  - git 2.21.0-1
 
 ### Windows Build
-  open Cygwin64 Terminal and compile
 ```shell
 git clone https://github.com/bigbangcore/BigBang.git
 
