@@ -259,10 +259,22 @@ cd src/bigbang
 #### Install Visual Studio 2019
 Download from the official website of [VS2019](https://visualstudio.microsoft.com/)
 
+#### Install boost
+There are two manners to install boost:
+ - Download source and compile, See [Boost 1.73 Getting Started on Windows](https://www.boost.org/doc/libs/1_72_0/more/getting_started/windows.html)
+ - Download pre-built binary and install. In [Boost 1.73 binaries](https://sourceforge.net/projects/boost/files/boost-binaries/1.72.0/) download the boost binary corresponding to the version of MSVC. If using Visual Studio 2019, download [boost_1_72_0-msvc-14.2-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.72.0/boost_1_72_0-msvc-14.2-64.exe/download)
+
+Set system variables(If install path is 'D:\boost'):
+```shell
+$env:Boost_ROOT="D:\boost"
+[Environment]::SetEnvironmentVariable('Boost_ROOT', $env:Boost_ROOT, 'User')
+```
+
 #### Install tools and libraries
 ```
 scoop install git
 scoop update
+scoop install openssl
 ```
 
 ### Clone source code of BigBang
