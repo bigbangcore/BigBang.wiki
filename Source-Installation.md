@@ -320,6 +320,9 @@ vcpkg.exe install readline-win32:x64-windows-static
 [Environment]::SetEnvironmentVariable("Readline_ROOT", "D:\readline", "User")
 ```
 
+#### Install python
+If no `python.exe` in $PATH, type `python.exe` in PowerShell to install python from Microsoft Store.
+
 #### Clone source code of BigBang
 In vs2019, clone BigBang source code `https://github.com/bigbangcore/BigBang.git`
 
