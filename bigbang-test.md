@@ -2,8 +2,8 @@
 
 ## 编译分支
 使用v2.1-testnet-met分支  
-切换到指定分支后编译出可执行文件，
-./INSTALL.sh testnet
+切换到指定分支后编译出可执行文件   
+./INSTALL.sh testnet   
 详细步骤请参考 [获得源码](https://github.com/bigbangcore/BigBang/wiki/Source-Installation)  
 
 ## 配置文件
