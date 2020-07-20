@@ -6,7 +6,7 @@
 ```
 git clone https://github.com/bigbangcore/BigBang.git
 cd  BigBang
-git checkout v2.1-testnet-met
+git checkout  fork-check-test
 ./INSTALL.sh testnet
 ```   
 详细步骤请参考 [获得源码](https://github.com/bigbangcore/BigBang/wiki/Source-Installation)  
