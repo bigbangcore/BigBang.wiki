@@ -18,9 +18,8 @@ listen4
 statdata
 logfilesize=200
 addfork=000038731942c3096b32df1c39e1dae1c163a392158d666582a7abf751cca2d0
-addnode=18.182.192.156
-addnode=18.138.93.175:9905
-addnode=18.139.37.48:9905
+connect=18.182.192.156:9904
+connect=18.138.93.175:9904
 dbpallowip=*
 prcallpwip=*
 ```
