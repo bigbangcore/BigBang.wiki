@@ -17,7 +17,6 @@ bigbang.conf
 listen4
 statdata
 logfilesize=200
-addfork=000038731942c3096b32df1c39e1dae1c163a392158d666582a7abf751cca2d0
 connect=18.182.192.156:9903
 connect=18.138.93.175:9903
 dbpallowip=*
