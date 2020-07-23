@@ -260,7 +260,7 @@ Set system environment variables(If the installation path is "D:\vchpkg"):
 There are three manners to install boost:
  - Install boost by vcpkg:
 ```
-vcpkg.exe install boost:x64-windows-static
+vcpkg.exe install boost:x64-windows
 ```
 
  - Download the source and compile it, See [Boost 1.73 Getting Started on Windows](https://www.boost.org/doc/libs/1_72_0/more/getting_started/windows.html)
@@ -275,7 +275,7 @@ Set system environment variables(If the installation path is "D:\boost"):
 There are three manners to install libsodium:
  - Install libsodium by vcpkg:
 ```
-vcpkg.exe install libsodium:x64-windows-static
+vcpkg.exe install libsodium:x64-windows
 ```
 
  - Download the source and compile it. See [compilation libsodium on windows](https://libsodium.gitbook.io/doc/installation#compilation-on-windows). Then Set system environment variables
@@ -288,7 +288,7 @@ vcpkg.exe install libsodium:x64-windows-static
 There are two manners to install openssl:
  - Install openssl by vcpkg:
 ```
-vcpkg.exe install openssl:x64-windows-static
+vcpkg.exe install openssl:x64-windows
 ```
 
  - Download the pre-built binary [openssl v1.1.1g on Win64](https://slproweb.com/download/Win64OpenSSL-1_1_1g.msi) and install it. Then set system environment variables(If the installation path is "D:\OpenSSL"):
@@ -297,10 +297,10 @@ vcpkg.exe install openssl:x64-windows-static
 ```
 
 #### Install protobuf
-There are two manners to install openssl:
- - Install openssl by vcpkg:
+There are two manners to install protobuf:
+ - Install protobuf by vcpkg:
 ```
-vcpkg.exe install openssl:x64-windows-static
+vcpkg.exe install protobuf:x64-windows
 ```
 
  - Download the pre-built binary [protobuf-cpp-3.12.3.zip](https://github.com/protocolbuffers/protobuf/releases/download/v3.12.3/protobuf-cpp-3.12.3.zip) and install it. Then set system environment variables(If the installation path is "D:\protobuf"):
@@ -312,7 +312,7 @@ vcpkg.exe install openssl:x64-windows-static
 There are two manners to install readline:
  - Install readline by vcpkg:
 ```
-vcpkg.exe install readline-win32:x64-windows-static
+vcpkg.exe install readline-win32:x64-windows
 ```
 
  - Get [readline for windows](http://gnuwin32.sourceforge.net/packages/readline.htm) from its official website. Install it, then set system environment variables(If the installation path is "D:\readline"):
@@ -326,3 +326,20 @@ If no `python.exe` in $PATH, type `python.exe` in PowerShell to install python f
 #### Clone source code of BigBang
 In vs2019, clone BigBang source code `https://github.com/bigbangcore/BigBang.git`
 
+#### Install BigBang
+There are two ways to install BigBang.
+ - Install by command-line
+ - Install in Visual Studio
+
+##### Install by command-line
+ - Open `x64 Native Tools Command Prompt for VS 2019`
+ - Go to the BigBang folder. For example `D:\BigBang`
+ - Run `INSTALL.bat`
+ - If no error, run `build\bin\bigbang.exe -help`
+
+##### Install in Visual Studio
+ - Open BigBang folder in Visual Studio
+ - `Project` - `Generate Cache for Bigbang`
+ - `Build` - `Build all`
+ - If no error, run `out\build\x64-Debug\src\bigbang\bigbang.exe -help`
+ - If generate with release mode, `Project` - `Cmake Setting for Bigbang` - Add a x64-Release mode
