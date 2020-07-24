@@ -207,7 +207,7 @@ cd BigBang
 bigbang -help
 ```
 ## Windows 10
-There three manners to install BigBang source code on Windows 10.
+There two manners to install BigBang source code on Windows 10.
  - [Cygwin](#cygwin)
  - [Visual Studio 2019](#visual-studio-2019)
 
