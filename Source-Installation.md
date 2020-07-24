@@ -333,7 +333,7 @@ There are two ways to install BigBang.
 
 ##### Install by command-line
  - Open `x64 Native Tools Command Prompt for VS 2019`
- - Go to the BigBang folder. For example `D:\BigBang`
+ - Go to the BigBang folder.
  - Run `INSTALL.bat`
  - If no error, run `build\bin\bigbang.exe -help`
 
