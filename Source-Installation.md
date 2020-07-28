@@ -262,67 +262,28 @@ Set system environment variables(If the installation path is "D:\vchpkg"):
 ```
 
 #### Install boost
-There are three manners to install boost:
- - Install boost by vcpkg:
 ```
 vcpkg.exe install boost:x64-windows
 ```
 
- - Download the source and compile it, See [Boost 1.73 Getting Started on Windows](https://www.boost.org/doc/libs/1_72_0/more/getting_started/windows.html)
- - Download the pre-built binary and install it. In [Boost 1.73 binaries](https://sourceforge.net/projects/boost/files/boost-binaries/1.72.0/) download the boost binary corresponding to the version of MSVC. If using Visual Studio 2019, download [boost_1_72_0-msvc-14.2-64.exe](https://sourceforge.net/projects/boost/files/boost-binaries/1.72.0/boost_1_72_0-msvc-14.2-64.exe/download)
-
-Set system environment variables(If the installation path is "D:\boost"):
-```shell
-[Environment]::SetEnvironmentVariable("Boost_ROOT", "D:\boost", "User")
-```
-
 #### Install libsodium
-There are three manners to install libsodium:
- - Install libsodium by vcpkg:
 ```
 vcpkg.exe install libsodium:x64-windows
 ```
 
- - Download the source and compile it. See [compilation libsodium on windows](https://libsodium.gitbook.io/doc/installation#compilation-on-windows). Then Set system environment variables
- - Download the pre-built binary and install it. It requires `Visual Studio 2017 or 2019`. Download [libsodium-1.0.18-stable-msvc.zip](https://download.libsodium.org/libsodium/releases/libsodium-1.0.18-stable-msvc.zip). Then Set system environment variables(If the installation path is "D:\libsodium"):
-```
-[Environment]::SetEnvironmentVariable("sodium_ROOT", "D:\libsodium", "User")
-```
-
 #### Install openssl
-There are two manners to install openssl:
- - Install openssl by vcpkg:
 ```
 vcpkg.exe install openssl:x64-windows
 ```
 
- - Download the pre-built binary [openssl v1.1.1g on Win64](https://slproweb.com/download/Win64OpenSSL-1_1_1g.msi) and install it. Then set system environment variables(If the installation path is "D:\OpenSSL"):
-```
-[Environment]::SetEnvironmentVariable("OpenSSL_ROOT", "D:\OpenSSL", "User")
-```
-
 #### Install protobuf
-There are two manners to install protobuf:
- - Install protobuf by vcpkg:
 ```
 vcpkg.exe install protobuf:x64-windows
 ```
 
- - Download the pre-built binary [protobuf-cpp-3.12.3.zip](https://github.com/protocolbuffers/protobuf/releases/download/v3.12.3/protobuf-cpp-3.12.3.zip) and install it. Then set system environment variables(If the installation path is "D:\protobuf"):
-```
-[Environment]::SetEnvironmentVariable("OpenSSL_ROOT", "D:\protobuf", "User")
-```
-
 #### Install readline
-There are two manners to install readline:
- - Install readline by vcpkg:
 ```
 vcpkg.exe install readline-win32:x64-windows
-```
-
- - Get [readline for windows](http://gnuwin32.sourceforge.net/packages/readline.htm) from its official website. Install it, then set system environment variables(If the installation path is "D:\readline"):
-```
-[Environment]::SetEnvironmentVariable("Readline_ROOT", "D:\readline", "User")
 ```
 
 #### Install python
