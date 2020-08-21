@@ -177,7 +177,7 @@ brew install cmake pkg-config openssl boost libsodium readline protobuf ncurses
 #### sodium (version >= 1.0.18)
  - Test sodium version : 
   ```
-  pkg-config --exists libsodium && pkg-config --version libsodium
+  pkg-config --exists libsodium && pkg-config --modversion libsodium
   ```
  - If `no sodium` error occured, set enviroment variable : 
   ```
