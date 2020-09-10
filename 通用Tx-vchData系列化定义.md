@@ -12,6 +12,7 @@
 * byte16 ~ byte19 : timestamp (UTC in second);
 * byte20 : szDesc ， strDescription长度，0表明没有strDescription段；
 * 如果 szDesc 不为0, 从byte21开始为strDescription，长度szDesc；strDescription应经过base64进行编码，编码后长度不超过255字节；
-* 随后是用户定义数据段，建议采用MessagePack/BSON封装。
+* 随后是用户定义数据段，建议采用MsgPack/BSON/JSON封装。
+* szDesc 大于0时，读取szDesc段之后对应字节长度的数据，可获得对应x~E数据段的编码类型——"TXNnUGFjaw=="对应MsgPack编码，"QlNPTg=="对应BSON编码，"SlNPTg=="对应JSON编码。
 
 应用按UUID建立索引，可以通过UUID、timestamp进行Tx查询检索。
