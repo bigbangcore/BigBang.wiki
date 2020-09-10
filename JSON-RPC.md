@@ -5,13 +5,51 @@ This is the detailed BigBang JSON-RPC commands document, includes format, params
  - [Error code](#error-code)
  - [Workflow](#workflow)
 
+## command line format:
+```
+Usage:
+        bigbang-cli (OPTIONS) COMMAND
+
+Run bigbang RPC client
+
+Options:
+  -help                                 Get more information
+  -daemon                               Run server in background
+  -debug                                Run in debug mode
+  -datadir=<path>                       Root directory of resources
+  -conf=<file>                          Configuration file name
+  -testnet                              Use the test network
+  -nowallet                             Launch server without wallet
+  -version                              Get bigbang version
+  -purge                                Purge database and blockfile
+  -checkrepair                          Check and repair database
+  -onlycheck                            Only check database and blockfile
+  -blocknotify                          Execute command when the best block changes (%s in cmd is replaced by block hash)
+  -logfilesize=<size>                   Log file size(M) (default: 10M)
+  -loghistorysize=<size>                Log history size(M) (default: 2048M)
+  -rpcport=port                         Listen for JSON-RPC connections on <port> (default: 9902 or testnet: 9904))
+  -rpclisten                            Accept RPC IPv4 and IPv6 connections (default: 0)
+  -rpclisten4                           Accept RPC IPv4 connections (default: 0)
+  -rpclisten6                           Accept RPC IPv6 connections (default: 0)
+  -rpcuser=<user>                       <user> name for JSON-RPC connections
+  -rpcpassword=<password>               <password> for JSON-RPC connections
+  -rpcssl                               Use OpenSSL (https) for JSON-RPC connections or not (default false)
+  -norpcsslverify                       Verify SSL or not (default yes)
+  -rpccafile=<file.crt>                 SSL CA file name (default ca.crt)
+  -rpccertfile=<file.crt>               Server certificate file (default: server.crt)
+  -rpcpkfile=<file.pem>                 Server private key (default: server.pem)
+  -rpcciphers=<ciphers>                 Acceptable ciphers (default: TLSv1+HIGH:!SSLv2:!aNULL:!eNULL:!AH:!3DES:@STRENGTH)
+  -statdata                             Enable statistical data or not (default false)
+  -rpclog                               Enable write RPC log (default true)
+  -rpchost=<ip>                         Send commands to node running on <ip> (default: 127.0.0.1)
+  -rpctimeout=<time>                    Connection timeout <time> seconds (default: 120)
+```
+
 ## commands
 ### System
  - [help](#help): List commands, or get help for a command.
  - [stop](#stop): Stop bigbang server.
  - [version](#version): Get bigbang server version.
- - [signrawtransactionwithwallet](#signrawtransactionwithwallet): Sign a raw transaction with wallet
- - [sendrawtransaction](#sendrawtransaction): Submit raw transaction (serialized, hex-encoded) with offline signature to current node and broadcast it to p2p network.
 ### Network
  - [getpeercount](#getpeercount): Return the number of connections to other nodes.
  - [listpeer](#listpeer): Return data about each connected network node.
@@ -64,11 +102,14 @@ This is the detailed BigBang JSON-RPC commands document, includes format, params
  - [gettemplateaddress](#gettemplateaddress): Return encoded address for the given template id.
  - [maketemplate](#maketemplate): Return encoded address for the given template id.
  - [decodetransaction](#decodetransaction): Return a JSON object representing the serialized, hex-encoded transaction.
+ - [gettxfee](#gettxfee): Return TxFee for vchData Hex data
  - [listunspent](#listunspent): Return a JSON object listing unspent utxo by user specifying arguments address, fork(optional, main fork by default), maximum unspents(optional, 3 by default) and an input file containing list of multiple addresses(optional, plain text file name must be absolute path, one line only contains one wallet address with maximum of 10,000 lines). You may specify one wallet address in RPC command line with or without a text file name, core wallet will return all unspent utxos in a single batch operation.
 ### Mint
  - [getwork](#getwork): Get mint work
  - [submitwork](#submitwork): Submit mint work
  - [querystat](#querystat): Query statistical data
+ - [signrawtransactionwithwallet](#signrawtransactionwithwallet): Sign a transaction offline.
+ - [sendrawtransaction](#sendrawtransaction): Submit transaction raw data(serialized, hex-encoded) with offline signature using pubkey or template address.
 ---
 
 ### help
@@ -168,89 +209,6 @@ Get bigbang server version.
 **Errors:**
 ```
 	none
-```
-##### [Back to top](#commands)
----
-### signrawtransactionwithwallet
-**Usage:**
-```
-        signrawtransactionwithwallet <"pubkey"> <"txdata">
-
-Return json object with signature:
-hex : raw transaction with signature(s) (hex-encoded string)
-completed : true if transaction has a completed set of signature (false if not)
-```
-**Arguments:**
-```
- "pubkey"                               (string, required) hex string of pubkey used to sign raw transaction
- "txdata"                               (string, required) raw transaction data(hex string)
-```
-**Request:**
-```
- "param" :
- {
-   "pubkey": "",                        (string, required) hex string of pubkey used to sign raw transaction
-   "txdata": ""                         (string, required) raw transaction data(hex string)
- }
-```
-**Response:**
-```
- "result" :
- {
-   "hex": "",                           (string, required) hex string of transaction data
-   "completed": true|false              (bool, required) transaction completed or not
- }
-```
-**Examples:**
-```
->> bigbang-cli signrawtransactionwithwallet 8eb642ae260a8319cb79ff4f13ad9ad737b5dc828f39f8e0fc463a519e8646f4 010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c00000000000000
-<< {"hex":"010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c0000000000004041569011a7f6fbcc7854725179529bad72a0185add2288eeb43e6e7c9f174301c8ac34c2725ba9c6037cc41a3d3ae1ee856088ec3adf3d8457bdecba679d760c","completed":true}
-
->> curl -d '{"id":2,"method":"signrawtransactionwithwallet","jsonrpc":"2.0","params":{"pubkey":"8eb642ae260a8319cb79ff4f13ad9ad737b5dc828f39f8e0fc463a519e8646f4","txdata":"010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c00000000000000"}}' http://127.0.0.1:19902
-<< {"id":2,"jsonrpc":"2.0","result":{"hex":"010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c0000000000004041569011a7f6fbcc7854725179529bad72a0185add2288eeb43e6e7c9f174301c8ac34c2725ba9c6037cc41a3d3ae1ee856088ec3adf3d8457bdecba679d760c","completed":true}}
-```
-**Errors:**
-```
-* {"code":-401,"message":"Not a pubkey used to sign"}
-* {"code":-8,"message":"Raw tx decode failed"}
-* {"code":-401,"message":"Failed to sign raw transaction"}
-```
-##### [Back to top](#commands)
----
-### sendrawtransaction
-**Usage:**
-```
-        sendrawtransaction <"txdata">
-
-Submit raw transaction (serialized, hex-encoded) with offline signature to current node and broadcast it to p2p network.
-```
-**Arguments:**
-```
- "txdata"                               (string, required) hex string of transaction binary data
-```
-**Request:**
-```
- "param" :
- {
-   "txdata": ""                         (string, required) hex string of transaction binary data
- }
-```
-**Response:**
-```
- "result": "data"                       (string, required) txid: hash of transaction raw data
-```
-**Examples:**
-```
->> bigbang-cli sendrawtransaction 010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c0000000000004041569011a7f6fbcc7854725179529bad72a0185add2288eeb43e6e7c9f174301c8ac34c2725ba9c6037cc41a3d3ae1ee856088ec3adf3d8457bdecba679d760c
-<< 5e54ec2b2bf20773a05dad519160ff27fcd729260d4fbb6f83a0df819ebbe319
-
->> curl -d '{"id":3,"method":"sendrawtransaction","jsonrpc":"2.0","params":{"txdata":"010000002bec545e00000000d4a8f445791e35471b69254e444a4eac2e2448f57b420a6535f935c300000000017ce5f6359c021294863e5a84ec873b2fdbbe9833b31ec7e0fc91c1ee41eb545e0001b84ac4218ecd8e54173a42ebf93fba72246e007a75b43fa996f717a9fe754dac000e270700000000404b4c0000000000004041569011a7f6fbcc7854725179529bad72a0185add2288eeb43e6e7c9f174301c8ac34c2725ba9c6037cc41a3d3ae1ee856088ec3adf3d8457bdecba679d760c"}}' http://127.0.0.1:19902
-<< {"id":3,"jsonrpc":"2.0","result":"5e54ec2b2bf20773a05dad519160ff27fcd729260d4fbb6f83a0df819ebbe319"}
-```
-**Errors:**
-```
-* {"code":-8,"message":"Raw tx decode failed"}
-* {"code":-10,"message":"Tx rejected : xxx"}
 ```
 ##### [Back to top](#commands)
 ---
@@ -1335,23 +1293,23 @@ before being able to call any methods which require the key to be locked.
 ### importprivkey
 **Usage:**
 ```
-        importprivkey (-s=[true | false]) <"privkey"> <"passphrase">
+        importprivkey <"privkey"> <"passphrase"> (-s|-nos*synctx*)
 
 Add a private key to your wallet.
 ```
 **Arguments:**
 ```
- "synctx"                               (bool, optional)  sync tx or not               
  "privkey"                              (string, required) private key
  "passphrase"                           (string, required) passphrase
+ -s|-nos*synctx*                        (bool, optional, default=true) sync tx or not
 ```
 **Request:**
 ```
  "param" :
  {
-   "synctx": false,                     (bool, optional) sync tx or not
    "privkey": "",                       (string, required) private key
-   "passphrase": ""                     (string, required) passphrase
+   "passphrase": "",                    (string, required) passphrase
+   "synctx": true|false                 (bool, optional, default=true) sync tx or not
  }
 ```
 **Response:**
@@ -1363,7 +1321,7 @@ Add a private key to your wallet.
 >> bigbang-cli importprivkey feb51e048380c0ade1cdb60b25e9f3e05cd4507553a97faadc8a94771fcb1a5b 123
 << d716e72ce58e649a57d54751a7707e325b522497da3a69ae8301a2cbec391c07
 
->> curl -d '{"id":9,"method":"importprivkey","jsonrpc":"2.0","params":{"synctx":false, "privkey":"feb51e048380c0ade1cdb60b25e9f3e05cd4507553a97faadc8a94771fcb1a5b","passphrase":"123"}}' http://127.0.0.1:9902
+>> curl -d '{"id":9,"method":"importprivkey","jsonrpc":"2.0","params":{"privkey":"feb51e048380c0ade1cdb60b25e9f3e05cd4507553a97faadc8a94771fcb1a5b","passphrase":"123"}}' http://127.0.0.1:9902
 << {"id":9,"jsonrpc":"2.0","result":"d716e72ce58e649a57d54751a7707e325b522497da3a69ae8301a2cbec391c07"}
 ```
 **Errors:**
@@ -1416,21 +1374,21 @@ Add a public key to your wallet.
 ### importkey
 **Usage:**
 ```
-        importkey (-s=[true | false]) <"pubkey">
+        importkey <"pubkey"> (-s|-nos*synctx*)
 
 Reveal the serialized key corresponding to <pubkey>.
 ```
 **Arguments:**
 ```
- "synctx"                               (bool, optional) sync tx or not
  "pubkey"                               (string, required) public key data
+ -s|-nos*synctx*                        (bool, optional, default=true) sync tx or not
 ```
 **Request:**
 ```
  "param" :
  {
-   "synctx": false,                     (bool, optional) sync tx or not 
-   "pubkey": ""                         (string, required) public key data
+   "pubkey": "",                        (string, required) public key data
+   "synctx": true|false                 (bool, optional, default=true) sync tx or not
  }
 ```
 **Response:**
@@ -1442,7 +1400,7 @@ Reveal the serialized key corresponding to <pubkey>.
 >> bigbang-cli importkey 642e19a647f9f2b795b8edf97c849ab1866855c9ac6b59d4cf2d9e63d23639de010000002f63a31bed90496a03bb58269e77b98751aa902be47ecbf9ac3adef221cbdcf6ecfba5a9c86e92323fb5af7a2df3f805caaf5dd80caf630e5eb206f0
 << de3936d2639e2dcfd4596bacc9556886b19a847cf9edb895b7f2f947a6192e64
 
->> curl -d '{"id":3,"method":"importkey","jsonrpc":"2.0","params":{"synctx":false, "pubkey":"642e19a647f9f2b795b8edf97c849ab1866855c9ac6b59d4cf2d9e63d23639de010000002f63a31bed90496a03bb58269e77b98751aa902be47ecbf9ac3adef221cbdcf6ecfba5a9c86e92323fb5af7a2df3f805caaf5dd80caf630e5eb206f0"}}' http://127.0.0.1:9902
+>> curl -d '{"id":3,"method":"importkey","jsonrpc":"2.0","params":{"pubkey":"642e19a647f9f2b795b8edf97c849ab1866855c9ac6b59d4cf2d9e63d23639de010000002f63a31bed90496a03bb58269e77b98751aa902be47ecbf9ac3adef221cbdcf6ecfba5a9c86e92323fb5af7a2df3f805caaf5dd80caf630e5eb206f0"}}' http://127.0.0.1:9902
 << {"id":3,"jsonrpc":"2.0","result":"de3936d2639e2dcfd4596bacc9556886b19a847cf9edb895b7f2f947a6192e64"}
 ```
 **Errors:**
@@ -1494,7 +1452,7 @@ Reveal the serialized key corresponding to <pubkey>.
 ### addnewtemplate
 **Usage:**
 ```
-        addnewtemplate <"type"> <{delegate}>|<{vote}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>|<{payment}>
+        addnewtemplate <"type"> <{delegate}>|<{vote}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>|<{payment}> (*synctx*)
 
 Return encoded address for the given template id.
 ```
@@ -1517,7 +1475,7 @@ Return encoded address for the given template id.
  {exchange}                             (object, required) a exchange template
   (if type=payment)
  {payment}                              (object, required) a payment template
- "synctx"                               (bool,   optional) sync tx or not
+ *synctx*                               (bool, optional, default=true) sync tx or not
 ```
 **Request:**
 ```
@@ -1588,7 +1546,7 @@ Return encoded address for the given template id.
      "amount": 0,                       (int, required) amount
      "pledge": 0                        (int, required) pledge
    }
-   "synctx": [true | false]             (bool, optional) sync tx or not
+   "synctx": true|false                 (bool, optional, default=true) sync tx or not
  }
 ```
 **Response:**
@@ -1626,21 +1584,21 @@ Return encoded address for the given template id.
 ### importtemplate
 **Usage:**
 ```
-        importtemplate (-s=[true | false]) <"data">
+        importtemplate <"data"> (-s|-nos*synctx*)
 
 Return encoded address for the given template.
 ```
 **Arguments:**
 ```
- "synctx"                               (bool, optional) sync tx or not
  "data"                                 (string, required) template data
+ -s|-nos*synctx*                        (bool, optional, default=true) sync tx or not
 ```
 **Request:**
 ```
  "param" :
  {
-    "synctx": false,                     (bool, optional) sync tx or not
-    "data": ""                           (string, required) template data
+   "data": "",                          (string, required) template data
+   "synctx": true|false                 (bool, optional, default=true) sync tx or not
  }
 ```
 **Response:**
@@ -1652,7 +1610,7 @@ Return encoded address for the given template.
 >> bigbang-cli importtemplate 0100010282e8a36441d116ce7a97f9a216d43a3dfc4280295874007b8ff5fd45eec9052e01b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f402
 << 21w2040000000000000000000000000000000000000000000000epcek
 
->> curl -d '{"id":52,"method":"importtemplate","jsonrpc":"2.0","params":{"synctx":false, "data":"0100010282e8a36441d116ce7a97f9a216d43a3dfc4280295874007b8ff5fd45eec9052e01b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f402"}}' http://127.0.0.1:9902
+>> curl -d '{"id":52,"method":"importtemplate","jsonrpc":"2.0","params":{"data":"0100010282e8a36441d116ce7a97f9a216d43a3dfc4280295874007b8ff5fd45eec9052e01b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f402"}}' http://127.0.0.1:9902
 << {"id":52,"jsonrpc":"2.0","result":"21w2040000000000000000000000000000000000000000000000epcek"}
 ```
 **Errors:**
@@ -1994,7 +1952,7 @@ If (offset) >= 0,return up to (count) most recent transactions skipping the firs
 ### sendfrom
 **Usage:**
 ```
-        sendfrom <"from"> <"to"> <$amount$> ($txfee$) (-f="fork") (-d="data") (-sm="sign_m") (-ss="sign_s")
+        sendfrom <"from"> <"to"> <$amount$> ($txfee$) (-f="fork") (-d="data") (-sm="sign_m") (-ss="sign_s") (-td="sendtodata")
 
 <amount> and <txfee> are real and rounded to the nearest 0.000001
 Return transaction id
@@ -2009,6 +1967,7 @@ Return transaction id
  -d="data"                              (string, optional) output data
  -sm="sign_m"                           (string, optional) exchange sign m
  -ss="sign_s"                           (string, optional) exchange sign s
+ -td="sendtodata"                       (string, optional) If the 'to' address of transaction is a template, this option allows to save the template hex data. The hex data is equal output of RPC 'exporttemplate'
 ```
 **Request:**
 ```
@@ -2021,7 +1980,8 @@ Return transaction id
    "fork": "",                          (string, optional) fork hash
    "data": "",                          (string, optional) output data
    "sign_m": "",                        (string, optional) exchange sign m
-   "sign_s": ""                         (string, optional) exchange sign s
+   "sign_s": "",                        (string, optional) exchange sign s
+   "sendtodata": ""                     (string, optional) If the 'to' address of transaction is a template, this option allows to save the template hex data. The hex data is equal output of RPC 'exporttemplate'
  }
 ```
 **Response:**
@@ -2115,7 +2075,7 @@ Return serialized tx.
 ### signtransaction
 **Usage:**
 ```
-        signtransaction <"txdata">
+        signtransaction <"txdata"> (-td="sendtodata")
 
 Return json object with keys:
 hex : raw transaction with signature(s) (hex-encoded string)
@@ -2124,12 +2084,14 @@ completed : true if transaction has a completed set of signature (false if not)
 **Arguments:**
 ```
  "txdata"                               (string, required) transaction data(hex string)
+ -td="sendtodata"                       (string, optional) If the 'to' address of transaction is a template, this option allows to save the template hex data. The hex data is equal output of RPC 'exporttemplate'
 ```
 **Request:**
 ```
  "param" :
  {
-   "txdata": ""                         (string, required) transaction data(hex string)
+   "txdata": "",                        (string, required) transaction data(hex string)
+   "sendtodata": ""                     (string, optional) If the 'to' address of transaction is a template, this option allows to save the template hex data. The hex data is equal output of RPC 'exporttemplate'
  }
 ```
 **Response:**
@@ -2636,7 +2598,7 @@ Return encoded address for the given template id.
 ### maketemplate
 **Usage:**
 ```
-        maketemplate <"type"> <{delegate}>|<{vote}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>|<{payment}>
+        maketemplate <"type"> <{delegate}>|<{vote}>|<{fork}>|<{mint}>|<{multisig}>|<{weighted}>|<{exchange}>|<{payment}> (*synctx*)
 
 Return encoded address for the given template id.
 ```
@@ -2659,6 +2621,7 @@ Return encoded address for the given template id.
  {exchange}                             (object, required) a exchange template
   (if type=payment)
  {payment}                              (object, required) a payment template
+ *synctx*                               (bool, optional, default=true) sync tx or not
 ```
 **Request:**
 ```
@@ -2729,6 +2692,7 @@ Return encoded address for the given template id.
      "amount": 0,                       (int, required) amount
      "pledge": 0                        (int, required) pledge
    }
+   "synctx": true|false                 (bool, optional, default=true) sync tx or not
  }
 ```
 **Response:**
@@ -2824,6 +2788,42 @@ Return a JSON object representing the serialized, hex-encoded transaction.
 ```
 * {"code":-8,"message":"TX decode failed"}
 * {"code":-6,"message":"Unknown anchor block"}
+```
+##### [Back to top](#commands)
+---
+### gettxfee
+**Usage:**
+```
+        gettxfee <"hexdata">
+
+Return TxFee for vchData Hex data
+```
+**Arguments:**
+```
+ "hexdata"                              (string, required) Hex encoded vchData in transaction
+```
+**Request:**
+```
+ "param" :
+ {
+   "hexdata": ""                        (string, required) Hex encoded vchData in transaction
+ }
+```
+**Response:**
+```
+ "result": txfee                        (double, required) transaction Fee
+```
+**Examples:**
+```
+>> bigbang-cli gettxfee feeda13f124bbc
+<< 0.01
+
+>> curl -d '{"id":1,"method":"gettxfee","jsonrpc":"2.0","params":{"hexdata":"feeda13f124bbc"}}' http://127.0.0.1:9902
+<< {"id":1,"jsonrpc":"2.0","result":"0.01"}
+```
+**Errors:**
+```
+	none
 ```
 ##### [Back to top](#commands)
 ---
@@ -3061,173 +3061,92 @@ Query statistical data
 ```
 ##### [Back to top](#commands)
 ---
+### signrawtransactionwithwallet
+**Usage:**
+```
+        signrawtransactionwithwallet <"addrIn"> <"txdata">
 
+Return json object with keys:
+hex : raw transaction with signature(s) (hex-encoded string)
+completed : true if transaction has a completed set of signature (false if not)
+```
+**Arguments:**
+```
+ "addrIn"                               (string, required) hex address string of pubkey or templateid used to sign offline transaction
+ "txdata"                               (string, required) raw transaction data(hex string)
+```
+**Request:**
+```
+ "param" :
+ {
+   "addrIn": "",                        (string, required) hex address string of pubkey or templateid used to sign offline transaction
+   "txdata": ""                         (string, required) raw transaction data(hex string)
+ }
+```
+**Response:**
+```
+ "result" :
+ {
+   "hex": "",                           (string, required) hex of transaction data
+   "completed": true|false              (bool, required) transaction completed or not
+ }
+```
+**Examples:**
+```
+>> bigbang-cli signrawtransactionwithwallet 20m0fetg8ypthr01xxyxmdxbr27bt0fp8j151d321w72ht9ywfkzxxnf5 01000000e0d2cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e8506000000000195a751b8eaef2e9a2337be86b4e892e15d723ff992501c82c5a6d2aa7bcbcc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f57c0cf6a000000000010270000000000000000
+<< {"hex":"01000000e0d2cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e8506000000000195a751b8eaef2e9a2337be86b4e892e15d723ff992501c82c5a6d2aa7bcbcc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f57c0cf6a0000000000102700000000000000ee75b03705c7e9f66feed2338df515ee8826ff991258d0f9786203ce2d3445958d0202004bb6c84b2311f42905ea3749fe0ea2ae2ed79c950daa53d1dd899e99622c02030000000000000013f64ef0eb65bd1846bbe2835937868e8f76cc6ec1d15c18bfe41b5d6b38b3b5014eb8d334d9a93c1c51c31d300050fdf5fa8b9f6029af7354331b87a2300ec2c90106587926a76ffed40f884b39396fdbe4c0ca0a72e6499caecd130073117da5fb01014b4b4efd5425e102e7d13b089bb1c5387c877a4bd147251ad241a21246a443a9e46b18b24d8ae6a22faf6d6c79f3acd014e17f79491f42dd0f5d001d4a294b08","completed":false}
 
-## Error Code
-**Standard JSON-RPC 2.0 errors**
- - `-32600`: Invalid request
- - `-32601`: Method not found
- - `-32602`: Invalid params
- - `-32603`: Internal error
- - `-32700`: Parse error
+>> curl -d '{"id":62,"method":"signrawtransactionwithwallet","jsonrpc":"2.0","params":{"addrIn":"20m0fetg8ypthr01xxyxmdxbr27bt0fp8j151d321w72ht9ywfkzxxnf5","txdata":"01000000000000002b747e24738befccff4a05c21dba749632cb8eb410233fa110e3f58a779b4325010ef45be50157453a57519929052d0818c269dee60be98958d5ab65bc7e0919810001b9c3b7aa16c6cb1bf193faf717580d03347148b2145ca98b30b1376d634c12f440420f0000000000a08601000000000002123400"}}' http://127.0.0.1:9902
+<< {"id":62,"jsonrpc":"2.0","result":{"hex":"01000000e0d2cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e8506000000000195a751b8eaef2e9a2337be86b4e892e15d723ff992501c82c5a6d2aa7bcbcc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f57c0cf6a0000000000102700000000000000fd2e0175b03705c7e9f66feed2338df515ee8826ff991258d0f9786203ce2d3445958d0202004bb6c84b2311f42905ea3749fe0ea2ae2ed79c950daa53d1dd899e99622c02030000000000000013f64ef0eb65bd1846bbe2835937868e8f76cc6ec1d15c18bfe41b5d6b38b3b5014eb8d334d9a93c1c51c31d300050fdf5fa8b9f6029af7354331b87a2300ec2c90106587926a76ffed40f884b39396fdbe4c0ca0a72e6499caecd130073117da5fb01054b4b4efd5425e102e7d13b089bb1c5387c877a4bd147251ad241a21246a443a9e46b18b24d8ae6a22faf6d6c79f3acd014e17f79491f42dd0f5d001d4a294b087f54c5679e286e77d07c6f9df1e3084daab9bb8accd5725b9146c4fe99f645c177e4d0079dacca1d85afb4f70044eb64e803054dbe150d7c4e6bb5c2bcc78007","completed":true}}
 
-**General application defined errors**
- - `-1`: std::exception thrown in command handling
- - `-2`: Server is in safe mode, and command
-                                        //!< is not allowed in safe mode
- - `-3`: Unexpected type was passed as parameter
- - `-4`: Invalid address or key
- - `-5`: Ran out of memory during operation
- - `-6`: Invalid, missing or duplicate parameter
- - `-7`: Database error
- - `-8`: Error parsing or validating structure in raw format
- - `-9`: General error during transaction or block submission
- - `-10`: Transaction or block was rejected by network rules
- - `-11`: Transaction already in chain
- - `-12`: Client still warming up
- - `-13`: Request id is missing when get response
+>> bigbang-cli signrawtransactionwithwallet 16g92n3v2p04htxgck0r3awk878d9x7gx60kp3wmc47wwdp6b491pxa9x 0100000065d5cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e85060000000001a4df918abd7a55a7296e22b6dbfd1be7fd09651003387456fa59d3d11f96cc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f5720aa44000000000010270000000000000000
+<< {"hex":"0100000065d5cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e85060000000001a4df918abd7a55a7296e22b6dbfd1be7fd09651003387456fa59d3d11f96cc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f5720aa44000000000010270000000000000040844cfb574ada0ea0c37a76042c25b7fc82756deefc8a6150ef5babb54bf1ab3de3eba03cc3bc7ab74051ca5986ed83c2286fbcf0ab120ec4491425cef0d25502","completed":true}
 
-**P2P client errors**
- - `-201`: Bitcoin is not connected
- - `-202`: Still downloading initial blocks
- - `-203`: Node is already added
- - `-204`: Node has not been added before
- - `-205`: Node to disconnect not found in connected nodes
- - `-206`: Invalid IP/Subnet
- - `-207`: No valid connection manager instance found
+>> curl -d '{"id":62,"method":"signrawtransactionwithwallet","jsonrpc":"2.0","params":{"addrIn":"16g92n3v2p04htxgck0r3awk878d9x7gx60kp3wmc47wwdp6b491pxa9x","txdata":"0100000065d5cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e85060000000001a4df918abd7a55a7296e22b6dbfd1be7fd09651003387456fa59d3d11f96cc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f5720aa44000000000010270000000000000000"}}' http://127.0.0.1:9902
+<< {"id":62,"jsonrpc":"2.0","result":{"hex":"0100000065d5cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e85060000000001a4df918abd7a55a7296e22b6dbfd1be7fd09651003387456fa59d3d11f96cc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f5720aa44000000000010270000000000000040844cfb574ada0ea0c37a76042c25b7fc82756deefc8a6150ef5babb54bf1ab3de3eba03cc3bc7ab74051ca5986ed83c2286fbcf0ab120ec4491425cef0d25502","completed":true}}
+```
+**Errors:**
+```
+* {"code":-8,"message":"TX decode failed"}
+* {"code":-401,"message":"Failed to sign offline transaction"}
+```
+##### [Back to top](#commands)
+---
+### sendrawtransaction
+**Usage:**
+```
+        sendrawtransaction <"txdata">
 
-**Wallet errors**
- - `-401`: Unspecified problem with wallet (key not found etc.)
- - `-402`: Not enough funds in wallet or account
- - `-403`: Invalid account name
- - `-404`: Keypool ran out, call keypoolrefill first
- - `-405`: Enter the wallet passphrase with walletpassphrase first
- - `-406`: The wallet passphrase entered was incorrect
- - `-407`: Command given in wrong wallet encryption state (encrypting an //!< encrypted wallet etc.)
- - `-408`: Failed to encrypt the wallet
- - `-409`: Wallet is already unlocked
- - `-410`: Invalid label name
- - `-411`: Invalid passphrase
+Submit transaction raw data(serialized, hex-encoded) with offline signature using pubkey or template address.
+```
+**Arguments:**
+```
+ "txdata"                               (string, required) hex string of transaction binary data
+```
+**Request:**
+```
+ "param" :
+ {
+   "txdata": ""                         (string, required) hex string of transaction binary data
+ }
+```
+**Response:**
+```
+ "result": "data"                       (string, required) txid: hash of transaction raw data
+```
+**Examples:**
+```
+>> bigbang-cli sendrawtransaction 01000000e0d2cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e8506000000000195a751b8eaef2e9a2337be86b4e892e15d723ff992501c82c5a6d2aa7bcbcc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f57c0cf6a0000000000102700000000000000fd2e0175b03705c7e9f66feed2338df515ee8826ff991258d0f9786203ce2d3445958d0202004bb6c84b2311f42905ea3749fe0ea2ae2ed79c950daa53d1dd899e99622c02030000000000000013f64ef0eb65bd1846bbe2835937868e8f76cc6ec1d15c18bfe41b5d6b38b3b5014eb8d334d9a93c1c51c31d300050fdf5fa8b9f6029af7354331b87a2300ec2c90106587926a76ffed40f884b39396fdbe4c0ca0a72e6499caecd130073117da5fb01054b4b4efd5425e102e7d13b089bb1c5387c877a4bd147251ad241a21246a443a9e46b18b24d8ae6a22faf6d6c79f3acd014e17f79491f42dd0f5d001d4a294b087f54c5679e286e77d07c6f9df1e3084daab9bb8accd5725b9146c4fe99f645c177e4d0079dacca1d85afb4f70044eb64e803054dbe150d7c4e6bb5c2bcc78007
+<< 5eccd2e09fe34ae041d9a90d896759041b2bc2844f43ed6929889b53e826386b
 
-##### [Back to top](#introduction)
+>> curl -d '{"id":3,"method":"sendrawtransaction","jsonrpc":"2.0","params":{"txdata":"0100000065d5cc5e0000000091d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e85060000000001a4df918abd7a55a7296e22b6dbfd1be7fd09651003387456fa59d3d11f96cc5e010139d9d6ac592bb962578d52aac4b0755e5fd59d2d10bb20914896047741205f5720aa44000000000010270000000000000040844cfb574ada0ea0c37a76042c25b7fc82756deefc8a6150ef5babb54bf1ab3de3eba03cc3bc7ab74051ca5986ed83c2286fbcf0ab120ec4491425cef0d25502"}}' http://127.0.0.1:19902
+<< {"id":3,"jsonrpc":"2.0","result":"5eccd565e410131217f89ade75e3f89a5a17627edaa7da7638babc94e331ea49"}
+```
+**Errors:**
+```
+* {"code":-8,"message":"Raw tx decode failed"}
+* {"code":-10,"message":"Tx rejected : xxx"}
+```
+##### [Back to top](#commands)
 ---
 
-## Workflow
-### Create Key
- - One key create
-   1. [getnewkey](#getnewkey)
- - Step by step create(Could receive private key)
-   1. [makekeypair](#makekeypair)
-   2. [importprivkey](#importprivkey)
-
-### Create Transaction
- 1. If no key, [Create Key](#create-key)
- 2. If key is locked, [unlockkey](#unlockkey)
- 3. If no public key address, [getpubkeyaddress](#getpubkeyaddress)
- 4. Create transaction:
-   - One key create
-     1. [sendfrom](#sendfrom)
-   - Step by step create(could take custom data)
-     1. [createtransaction](#createtransaction)
-     2. [signtransaction](#signtransaction)
-     3. [sendtransaction](#sendtransaction)
-
-### Create template
- - One key create
-   1. [addnewtemplate](#addnewtemplate)
- - Step by step create
-   1. [maketemplate](#maketemplate)
-   2. [importtemplate](#importtemplate)
-
-### Create fork
- 1. Create fork data： [makeorigin](#makeorigin), will return a new fork origin **BLOCK HASH** and a **DATA**
- 2. Create fork template: [Create template](#create-template)(`type` = **"fork"**, `fork` = **BLOCK HASH** in step 1), will return a **TEMPLATE ADDRESS**
- 3. Create transaction: [Create Transaction](#create-transaction)(`to` = **TEMPLATE ADDRESS** in step 2, `data` = **DATA** in step 1)
-
-### Create DPOS
- 1. Create a new key by [getnewkey](#getnewkey) called **DPOS OWNER KEY**
- 2. Create a pair of key by [makekeypair](#makekeypair) called **DPOS SIGNATURE KEY**
- 3. If **DPOS OWNER KEY** is locked, [unlockkey](#unlockkey)
- 4. Get address of **DPOS OWNER KEY** by [getpubkeyaddress](#getpubkeyaddress) called **DPOS OWNER ADDRESS**
- 5. In `multiverse.conf` or your custom config file, set `mpvsskey` = the private key of **DPOS SIGNATURE KEY** in step 2, `mpvssaddress` = **DPOS OWNER ADDRESS** in step 4(**NOTICE**: `mpvsskey` must **not** be the private key of `mpvssaddress`)
- 6. Create delegate template: [Create template](#create-template)(`type` = **"delegate"**, `delegate` = the public key of **DPOS SIGNATURE KEY** in step 2, `owner` = **DPOS OWNER ADDRESS** in step 4), will return a **TEMPLATE ADDRESS**
- 7. Create transaction: [Create Transaction](#create-transaction)(`from` = **DPOS OWNER ADDRESS** in step 2, `to` = **TEMPLATE ADDRESS** in step 5, `amount` >= 2% of 300000000)
-
-### Create multisig
- 1. Prepare at least two public key by [Create Key](#create-key) or from other wallet, called **KEY SET**
- 2. Create multisig template: [Create template](#create-template)(`type` = **"multisig"**, `required` = a number means how many weight of signature at least could send a transaction(the number is between 1 and min(255, the sum of **KEY SET**)), `pubkeys` = array of **KEY SET** in step 1), will return a **TEMPLATE ADDRESS**(**NOTICE**: the weight of every key in **KEY SET** is step 1)
- 3. Send a transaction to the **TEMPLATE ADDRESS** like common transaction.
- 4. Send a transaction from the **TEMPLATE ADDRESS**:  
-   4.1 Create a transaction by [createtransaction](#createtransaction)(`from` = **TEMPLATE ADDRESS**), will return a **TRANSACTION RAW DATA**  
-   4.2 Ensure there exists at least one key of **KEY SET** in wallet, and [unlocked](#unlockkey). Sign the transaction by [signtransaction](#signtransaction)(`txdata` = **TRANSACTION RAW DATA**), will return a **SIGNED TRANSACTION RAW DATA** and bool value **COMPLATE** means the sum of signed keys weight is equal or greater than `required` of template.
-   4.3 If **COMPLATE** is `false`, take **SIGNED TRANSACTION RAW DATA** as **TRANSACTION RAW DATA** to another wallet which exists another key of **KEY SET** to repeat from previous step. If **COMPLATE** is `true`, send transaction by [sendtransaction](#sendtransaction)(`txdata` = **SIGNED TRANSACTION RAW DATA**)
-
-### Create weighted-multisig
- 1. like step 1 of [Create multisig](#create-multisig)
- 2. Create weighed template: [Create template](#create-template)(`type` = **"weighted"**, `required` like the step 2 of [Create multisig](#create-multisig), `pubkeys` = array of `key`(in **KEY SET** in step 1) and it's `weighted`(between [1, 255]), will return a **TEMPLATE ADDRESS**
- 3. like step 3 of [Create multisig](#create-multisig)
- 4. like step 4 of [Create multisig](#create-multisig)
-
-### Exchange tokens between two chains
- 1. If no key, [Create Key](#create-key)
- 2. If key is locked, [unlockkey](#unlockkey)
- 3. If no public key address, [getpubkeyaddress](#getpubkeyaddress)
- 4. [Create DPOS](#create-dpos)
- 5. [Create fork](#create-fork)
- 6. Create Exchange template: [Create template](#create-template)(`type` = **"Exchange"**, `fork` = **BLOCK HASH** in step 1), will return a **TEMPLATE ADDRESS**
-```
- - Note
- * addr_m:Address of the main wallet participating in cross-chain transactions "1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm"  
- * addr_s:Another wallet address involved in cross-chain transactions "1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h"  
- * height_m:The locked block height on a specific fork of the Block Chain  
- * height_s:The locked block height on a specific fork of the Block Chain  
- * fork_m:The fork_m hash "92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"  
- * fork_s:The fork_s hash "557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783" 
-
- >> bigbang addnewtemplate exchange "{\"addr_m\":\"1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm\",\"addr_s\":\"1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h\",\"height_m\":400,\"height_s\":410,\"fork_m\":\"92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f\",\"fork_s\":\"557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783\"}"  
- << 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
-```
- 7. Transactors transfer money to the template address of cross-chain transactions,remember to take the fork parameter -f later to specify which branch chain to operate on
-```
- >> bigbang sendfrom 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 13.345 1 -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"  
- << 5ce76b63c1d8b3cc62db8b794c51988daa2b45b50043a0099c6975125e19ed05  
-
- >> bigbang sendfrom 1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 9.875 1 -f="557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783"  
- << 5ce76b9825f8a09616c709fc2298cde2ed95631d85e74659a38529c7d5174083
-```
- 8. Verify the Exchange template to see if the information is normal
-```
- >> bigbang validateaddress 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
-```
- 9. The exchange template address will be signed with the public key, and the wallet must be unlocked at this time, otherwise the signature is unsuccessful. -a represents the signature for the address.
-```
- - the main signature
- >> bigbang signmessage da915f7d9e1b1f6ed99fd816ff977a7d1f17cc95ba0209eef770fb9d00638b49 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 -a
- << 1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103
-
- - the other signature
- >> bigbang signmessage 5a8c3b6c9c82508f47084f3d2b55ed29ffbf3ab4f5709f9fca2e6052ac191de2 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 -a
- << a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c
-```
- 10. Verify each other's signature and return true to indicate that the information is correc.-a represents the signature for the address.
-```
- >> bigbang verifymessage 5a8c3b6c9c82508f47084f3d2b55ed29ffbf3ab4f5709f9fca2e6052ac191de2 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c -a  
-
- >> bigbang verifymessage da915f7d9e1b1f6ed99fd816ff977a7d1f17cc95ba0209eef770fb9d00638b49 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103 -a  
-```
- 11. Transfer Token from the exchange template to the specified wallet address
-```
- * command:bigbang sendfrom "exchange templete address" "wallet address" "Tokens" "fees" "-sm:main signature" "-ss:the other signature" "-f:the fork of the trading object located"
- * note:When transferring tokens from the exchange template address, it should be noted that transaction costs need to be deducted from the template address balance. 
- 
- - User m:
- >> bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h 13.345 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f" 
- << 5ce79ba78b44f8710710c8e35b8d3b725c2f994d4038b74fda84f0b061c01a76
-
- - User s:
- >> bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 8.875 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783"  
- << 5ce79c872d1aee489291fd97270639a4631014334feb37a5df7fcb27904c0b9f
-```
-
-
-##### [Back to top](#introduction)
