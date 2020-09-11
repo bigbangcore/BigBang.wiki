@@ -59,4 +59,3 @@
  - [EDPoS 公测活动](https://github.com/bigbangcore/BigBang/wiki/EDPoS-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
  - [EDPoS GUI投票教程](https://shimo.im/docs/DjKJ3xvqc96RvPxC)
  - [BigBang 测试网](https://github.com/bigbangcore/BigBang/wiki/bigbang-test)
- - [DeFi 奖励测试](https://github.com/bigbangcore/BigBang/wiki/DeFi-%E5%A5%96%E5%8A%B1%E6%B5%8B%E8%AF%95%E6%96%87%E6%A1%A3)
