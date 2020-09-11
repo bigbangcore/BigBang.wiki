@@ -3150,3 +3150,185 @@ Submit transaction raw data(serialized, hex-encoded) with offline signature usin
 ##### [Back to top](#commands)
 ---
 
+## Error Code
+
+**Standard JSON-RPC 2.0 errors**
+
+ - `-32601`: Method not found
+
+ - `-32602`: Invalid params
+
+ - `-32603`: Internal error
+
+ - `-32700`: Parse error
+
+**General application defined errors**
+
+ - `-1`: std::exception thrown in command handling
+
+ - `-2`: Server is in safe mode, and command
+                                       
+ - `-3`: Unexpected type was passed as parameter
+ - `-4`: Invalid address or key
+ - `-5`: Ran out of memory during operation
+ - `-6`: Invalid, missing or duplicate parameter
+ - `-7`: Database error
+ - `-8`: Error parsing or validating structure in raw format
+ - `-9`: General error during transaction or block submission
+ - `-10`: Transaction or block was rejected by network rules
+ - `-11`: Transaction already in chain
+ - `-12`: Client still warming up
+ - `-13`: Request id is missing when get response
+
+**P2P client errors**
+ - `-201`: Bitcoin is not connected
+ - `-202`: Still downloading initial blocks
+ - `-203`: Node is already added
+ - `-204`: Node has not been added before
+ - `-205`: Node to disconnect not found in connected nodes
+ - `-206`: Invalid IP/Subnet
+ - `-207`: No valid connection manager instance found
+
+**Wallet errors**
+ - `-401`: Unspecified problem with wallet (key not found etc.)
+ - `-402`: Not enough funds in wallet or account
+ - `-403`: Invalid account name
+ - `-404`: Keypool ran out, call keypoolrefill first
+ - `-405`: Enter the wallet passphrase with walletpassphrase first
+ - `-406`: The wallet passphrase entered was incorrect
+ - `-407`: Command given in wrong wallet encryption state (encrypting an //!< encrypted wallet etc.)
+ - `-408`: Failed to encrypt the wallet
+ - `-409`: Wallet is already unlocked
+ - `-410`: Invalid label name
+ - `-411`: Invalid passphrase
+
+## Workflow
+
+### Create Key
+
+ - One key create
+
+   1. [getnewkey](#getnewkey)
+
+ - Step by step create(Could receive private key)
+ "txdata"                               (string, required) hex string of transaction binary data
+   1. [makekeypair](#makekeypair)
+
+   2. [importprivkey](#importprivkey)
+
+### Create Transaction
+ 
+ 1. If no key, [Create Key](#create-key)
+ 
+ 2. If key is locked, [unlockkey](#unlockkey)
+   "txdata": ""                         (string, required) hex string of transaction binary data
+ 3. If no public key address, [getpubkeyaddress](#getpubkeyaddress)
+ 
+ 4. Create transaction:
+
+   - One key create
+
+     1. [sendfrom](#sendfrom)
+
+   - Step by step create(could take custom data)
+ 
+     1. [createtransaction](#createtransaction)
+     2. [signtransaction](#signtransaction)
+     3. [sendtransaction](#sendtransaction)
+
+
+### Create template
+
+ - One key create
+   1. [addnewtemplate](#addnewtemplate)
+ - Step by step create
+   1. [maketemplate](#maketemplate)
+   2. [importtemplate](#importtemplate)
+
+### Create fork
+ 1. Create fork data： [makeorigin](#makeorigin), will return a new fork origin **BLOCK HASH** and a **DATA**
+ 2. Create fork template: [Create template](#create-template)(`type` = **"fork"**, `fork` = **BLOCK HASH** in step 1), will return a **TEMPLATE ADDRESS**
+ 3. Create transaction: [Create Transaction](#create-transaction)(`to` = **TEMPLATE ADDRESS** in step 2, `data` = **DATA** in step 1)
+
+### Create DPOS
+ 1. Create a new key by [getnewkey](#getnewkey) called **DPOS OWNER KEY**
+ 2. Create a pair of key by [makekeypair](#makekeypair) called **DPOS SIGNATURE KEY**
+ 3. If **DPOS OWNER KEY** is locked, [unlockkey](#unlockkey)
+ 4. Get address of **DPOS OWNER KEY** by [getpubkeyaddress](#getpubkeyaddress) called **DPOS OWNER ADDRESS**
+ 5. In `multiverse.conf` or your custom config file, set `mpvsskey` = the private key of **DPOS SIGNATURE KEY** in step 2, `mpvssaddress` = **DPOS OWNER ADDRESS** in step 4(**NOTICE**: `mpvsskey` must **not** be the private key of `mpvssaddress`)
+ 6. Create delegate template: [Create template](#create-template)(`type` = **"delegate"**, `delegate` = the public key of **DPOS SIGNATURE KEY** in step 2, `owner` = **DPOS OWNER ADDRESS** in step 4), will return a **TEMPLATE ADDRESS**
+ 7. Create transaction: [Create Transaction](#create-transaction)(`from` = **DPOS OWNER ADDRESS** in step 2, `to` = **TEMPLATE ADDRESS** in step 5, `amount` >= 2% of 300000000)
+
+### Create multisig
+ 1. Prepare at least two public key by [Create Key](#create-key) or from other wallet, called **KEY SET**
+ 2. Create multisig template: [Create template](#create-template)(`type` = **"multisig"**, `required` = a number means how many weight of signature at least could send a transaction(the number is between 1 and min(255, the sum of **KEY SET**)), `pubkeys` = array of **KEY SET** in step 1), will return a **TEMPLATE ADDRESS**(**NOTICE**: the weight of every key in **KEY SET** is step 1)
+ 3. Send a transaction to the **TEMPLATE ADDRESS** like common transaction.
+ 4. Send a transaction from the **TEMPLATE ADDRESS**:  
+   4.1 Create a transaction by [createtransaction](#createtransaction)(`from` = **TEMPLATE ADDRESS**), will return a **TRANSACTION RAW DATA**  
+   4.2 Ensure there exists at least one key of **KEY SET** in wallet, and [unlocked](#unlockkey). Sign the transaction by [signtransaction](#signtransaction)(`txdata` = **TRANSACTION RAW DATA**), will return a **SIGNED TRANSACTION RAW DATA** and bool value **COMPLATE** means the sum of signed keys weight is equal or greater than `required` of template.
+   4.3 If **COMPLATE** is `false`, take **SIGNED TRANSACTION RAW DATA** as **TRANSACTION RAW DATA** to another wallet which exists another key of **KEY SET** to repeat from previous step. If **COMPLATE** is `true`, send transaction by [sendtransaction](#sendtransaction)(`txdata` = **SIGNED TRANSACTION RAW DATA**)
+
+### Create weighted-multisig
+ 1. like step 1 of [Create multisig](#create-multisig)
+ 2. Create weighed template: [Create template](#create-template)(`type` = **"weighted"**, `required` like the step 2 of [Create multisig](#create-multisig), `pubkeys` = array of `key`(in **KEY SET** in step 1) and it's `weighted`(between [1, 255]), will return a **TEMPLATE ADDRESS**
+ 3. like step 3 of [Create multisig](#create-multisig)
+ 4. like step 4 of [Create multisig](#create-multisig)
+
+### Exchange tokens between two chains
+ 1. If no key, [Create Key](#create-key)
+ 2. If key is locked, [unlockkey](#unlockkey)
+ 3. If no public key address, [getpubkeyaddress](#getpubkeyaddress)
+ 4. [Create DPOS](#create-dpos)
+ 5. [Create fork](#create-fork)
+ 6. Create Exchange template: [Create template](#create-template)(`type` = **"Exchange"**, `fork` = **BLOCK HASH** in step 1), will return a **TEMPLATE ADDRESS**
+```
+ - Note
+ * addr_m:Address of the main wallet participating in cross-chain transactions "1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm"  
+ * addr_s:Another wallet address involved in cross-chain transactions "1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h"  
+ * height_m:The locked block height on a specific fork of the Block Chain  
+ * height_s:The locked block height on a specific fork of the Block Chain  
+ * fork_m:The fork_m hash "92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"  
+ * fork_s:The fork_s hash "557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783" 
+ >> bigbang addnewtemplate exchange "{\"addr_m\":\"1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm\",\"addr_s\":\"1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h\",\"height_m\":400,\"height_s\":410,\"fork_m\":\"92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f\",\"fork_s\":\"557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783\"}"  
+ << 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
+```
+ 7. Transactors transfer money to the template address of cross-chain transactions,remember to take the fork parameter -f later to specify which branch chain to operate on
+```
+ >> bigbang sendfrom 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 13.345 1 -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f"  
+ << 5ce76b63c1d8b3cc62db8b794c51988daa2b45b50043a0099c6975125e19ed05  
+ >> bigbang sendfrom 1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 9.875 1 -f="557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783"  
+ << 5ce76b9825f8a09616c709fc2298cde2ed95631d85e74659a38529c7d5174083
+```
+ 8. Verify the Exchange template to see if the information is normal
+```
+ >> bigbang validateaddress 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3
+```
+ 9. The exchange template address will be signed with the public key, and the wallet must be unlocked at this time, otherwise the signature is unsuccessful. -a represents the signature for the address.
+```
+ - the main signature
+ >> bigbang signmessage da915f7d9e1b1f6ed99fd816ff977a7d1f17cc95ba0209eef770fb9d00638b49 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 -a
+ << 1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103
+ - the other signature
+ >> bigbang signmessage 5a8c3b6c9c82508f47084f3d2b55ed29ffbf3ab4f5709f9fca2e6052ac191de2 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 -a
+ << a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c
+```
+ 10. Verify each other's signature and return true to indicate that the information is correc.-a represents the signature for the address.
+```
+ >> bigbang verifymessage 5a8c3b6c9c82508f47084f3d2b55ed29ffbf3ab4f5709f9fca2e6052ac191de2 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c -a  
+ >> bigbang verifymessage da915f7d9e1b1f6ed99fd816ff977a7d1f17cc95ba0209eef770fb9d00638b49 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103 -a  
+```
+ 11. Transfer Token from the exchange template to the specified wallet address
+```
+ * command:bigbang sendfrom "exchange templete address" "wallet address" "Tokens" "fees" "-sm:main signature" "-ss:the other signature" "-f:the fork of the trading object located"
+ * note:When transferring tokens from the exchange template address, it should be noted that transaction costs need to be deducted from the template address balance. 
+ 
+ - User m:
+ >> bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1w8ehkb2jc0qcn7wze3tv8enzzwmytn9b7n7gghwfa219rv1vhhd82n6h 13.345 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="92099485ffec67128fe4dbaca96ed8faf54ccc0b4760cd0d78a3d1e051a2498f" 
+ << 5ce79ba78b44f8710710c8e35b8d3b725c2f994d4038b74fda84f0b061c01a76
+ - User s:
+ >> bigbang sendfrom 20r07rwj0032jssv0d3xaes1kq6z1cvjmz1jwhme0m1jf23vx48v683s3 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 8.875 1 -sm="1b8c6b0807472627cec2f77b2a33428539b64493f7f1b9f7be4dfbdee72f9aeb3b5763fa39ce5df2425d8d530698de9c1cea993bccfce6596901b6b8cb054103" -ss="a51a925a50a7101ca25c8165050b61421f9e54aad5b0cfb4a4947da82f5fb62fec8e96fb80bd697db33f391bf1f875179d446ac08829f85cf8fe6483ec9acf0c" -f="557384528669a894e14afe48725ef2b243f6dba3d0735b71effc21adf3bbc783"  
+ << 5ce79c872d1aee489291fd97270639a4631014334feb37a5df7fcb27904c0b9f
+```
+
+
+
