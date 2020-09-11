@@ -5,7 +5,7 @@ This is the detailed BigBang JSON-RPC commands document, includes format, params
  - [Error code](#error-code)
  - [Workflow](#workflow)
 
-## command line format:
+### command line format:
 ```
 Usage:
         bigbang-cli (OPTIONS) COMMAND
@@ -3149,6 +3149,8 @@ Submit transaction raw data(serialized, hex-encoded) with offline signature usin
 ```
 ##### [Back to top](#commands)
 ---
+
+
 
 ## Error Code
 
