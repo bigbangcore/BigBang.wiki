@@ -1,3 +1,42 @@
 # DeFi奖励测试文档
 
-to be continued
+## 创建一个DeFi的测试子链(侧链)
+
+因为要出子链块，所以要投票先启动DPoS，才可以创建相应的Fork。
+
+- 单机启动DPoS节点
+
+```bash
+importprivkey 9df809804369829983150491d1086b99f6493356f91ccc080e661a76a976a4ee 123
+addnewtemplate delegate '{"delegate":"fe8455584d820639d140dad74d2644d742616ae2433e61c0423ec350c2226b78","owner":"1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm"}'
+
+unlockkey 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 123
+sendfrom 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm [addnew template 返回的delegate模板地址] 280000000
+```
+
+sendfrom是给delegate模板转账，达到一定数额，DPoS自动开启。详情请看 https://github.com/bigbangcore/BigBang/wiki/JSON-RPC#create-dpos 。 
+
+- 创建分支子链
+
+```bash
+makeorigin 0000000006854ebdc236f48dbbe5c87312ea0abd7398888374b5ee9a5eb1d291 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 21000000 fork1 fork1 0 0 defi '{"mintheight": 250, "decaycycle": 8, "coinbasedecaypercent": 50, "initcoinbasepercent": 10, "rewardcycle": 2, "supplycycle": 4, "maxsupply": 2100000000, "stakerewardpercent": 50, "promotionrewardpercent": 50, "stakemintoken": 100, "mappromotiontokentimes": [{"key":10000, "value":10}]}'
+
+sendfrom 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm  100000 -d=[makeorigin返回的Hex字符串]
+```
+
+以上就是创建DeFi类型的分支，mintheight为DeFi奖励的计算开始高度，比如大于子链origin块的高度。然后传递的json字符串就是DeFi子链需要的一些参数，包括发放周期，衰减等等。详细参考JSON RPC。
+
+另外，如果要多节点环境测试，只要对应节点订阅相应的子链分支就可以了。
+
+- 在该分支子链上转账，建立一定数量的地址，持币并创建邀请关系
+
+由于邀请关系是比较特殊的行为，所以邀请交易也是有特定的类型，type类型为2，通过上级向下级转账，来确定邀请关系，上级邀请下级。
+
+```
+sendfrom [上级地址] [下级地址] -type=2
+```
+
+
+## 观察DeFi发放的奖励
+
+观察日志，或者关注相应的地址有没有到账奖励。奖励额度与DeFi算法结果比较正不正确。
