@@ -15,7 +15,6 @@
  - [[JSON RPC]]
  - [[Command Line Tool]]
  - [TX vchdata serialization definition](https://github.com/bigbangcore/BigBang/wiki/TX-vchdata-serialization-definition)
- - [Reward Distribution Of Blocks](https://github.com/bigbangcore/BigBang/wiki/Reward-Distribution-Of-Blocks)
  - [[Tx signature field structure]]
  - [[Multisignature]]
  - [[IO Stream]]
@@ -23,10 +22,6 @@
 
 ## Collaborator
  - [BigBang Open-source Style Guides](https://github.com/bigbangcore/BigBang/wiki/BigBang-Open-source-Style-Guides)
- - [[Common Test Command Document]]
- - [Bigbang Core Public Beta Activities](https://github.com/bigbangcore/BigBang/wiki/Bigbang-Core-Public-Beta-Activities)
- - [EDPoS F&Q](https://github.com/bigbangcore/BigBang/wiki/EDPoS-F&Q)
- - [[EDPoS Event for Open Testing]]
 
 # 中文文档
 
@@ -46,7 +41,6 @@
  - [[JSON RPC]]
  - [[Command Line Tool]]
  - [[通用Tx vchData系列化定义]]
- - [[出块奖励分布]] 
  - [[Distributed BLOB Protocol]]
  - [[Tx签名字段结构说明]]
  - [[多重签名]]
@@ -54,9 +48,3 @@
 
 ## 社区参与
  - [[BigBang开源项目风格指南]]
- - [[通用测试命令文件]]
- - [CPoW公测活动](https://github.com/bigbangcore/BigBang/wiki/BigBang-Core-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
- - [EDPoS FAQ](https://github.com/bigbangcore/BigBang/wiki/EDPoS-FAQ)
- - [EDPoS 公测活动](https://github.com/bigbangcore/BigBang/wiki/EDPoS-%E5%85%AC%E6%B5%8B%E6%B4%BB%E5%8A%A8)
- - [EDPoS GUI投票教程](https://shimo.im/docs/DjKJ3xvqc96RvPxC)
- - [BigBang 测试网](https://github.com/bigbangcore/BigBang/wiki/bigbang-test)
